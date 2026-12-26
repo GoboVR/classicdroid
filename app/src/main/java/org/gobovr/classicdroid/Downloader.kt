@@ -78,7 +78,7 @@ class Downloader(private val context: Context) {
             }
         }
 
-    private data class Candidate(val label: String, val url: String, val referer: String?)
+    private data class Candidate(val label: String, val url: String, val referer: String?, val member: String? = null)
 
     private fun encodeUrl(raw: String): String =
         raw.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
@@ -145,7 +145,7 @@ class Downloader(private val context: Context) {
                 when (s.type) {
                     "archive" -> {
                         if (s.url.isBlank()) error("no URL")
-                        out.add(Candidate("archive.org", s.url, "https://archive.org/"))
+                        out.add(Candidate("archive.org", s.url, "https://archive.org/", s.member.ifBlank { null }))
                     }
                     "apkmirror" -> {
                         if (s.page.isBlank()) error("no page")
@@ -211,17 +211,40 @@ class Downloader(private val context: Context) {
                         }
                     }
                 }
-                if (part.length() != ver.size) error("size mismatch: got ${part.length()} bytes, catalog says ${ver.size}")
-                val got = sha256(part)
-                if (!got.equals(ver.sha256, ignoreCase = true)) error("SHA-256 mismatch")
-                if (out.exists()) out.delete()
-                if (!part.renameTo(out)) error("could not save the file")
+                var produced = part
+                if (!c.member.isNullOrBlank()) {
+                    val extracted = File(dir, "$name.extracted")
+                    extracted.delete()
+                    try {
+                        ZipFile(part).use { z ->
+                            val entry = z.getEntry(c.member)
+                                ?: z.entries().toList().firstOrNull { it.name.equals(c.member, true) }
+                                ?: error("zip member not found: ${c.member}")
+                            z.getInputStream(entry).use { ins -> extracted.outputStream().use { os -> ins.copyTo(os) } }
+                        }
+                    } catch (t: Throwable) {
+                        extracted.delete()
+                        throw t
+                    }
+                    produced = extracted
+                }
+                try {
+                    if (produced.length() != ver.size) error("size mismatch: got ${produced.length()} bytes, catalog says ${ver.size}")
+                    val got = sha256(produced)
+                    if (!got.equals(ver.sha256, ignoreCase = true)) error("SHA-256 mismatch")
+                    if (out.exists()) out.delete()
+                    if (!produced.renameTo(out)) error("could not save the file")
+                } finally {
+                    if (produced != part) produced.delete()
+                }
+                part.delete()
                 return@withContext out
             } catch (t: Throwable) {
                 failures.add("${c.label}: ${t.message ?: "failed"}")
             }
         }
         part.delete()
+        File(dir, "$name.extracted").delete()
         throw error("Download failed. " + (misses + failures).joinToString("; "))
     }
 

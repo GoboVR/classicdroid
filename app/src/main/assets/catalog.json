@@ -1455,6 +1455,781 @@
       },
       "verified": true,
       "availability": "available"
+    },
+    {
+      "id": "subway-surfers",
+      "title": "Subway Surfers",
+      "package": "com.kiloo.subwaysurf",
+      "category": 3,
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "port": false,
+      "release_year": 2012,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2012. The 2012-2013 era APKs are 32-bit only; this is the verified arm64 build (1.112.0).",
+      "notes": "Verified download 2026-12-26 from APKMirror: Subway Surfers 1.112.0 (versionCode 1270, 96,947,853 bytes, sha256 b5b37887...8bbdb36), package com.kiloo.subwaysurf, arm64-v8a only, minSdk 16, targetSdk 28, single APK. This is an arm64 build. The 2012-2013 releases (for example 1.12.1) are armeabi-v7a only and target API 17, so they cannot run on the S25 Ultra. The game has ads/in-app purchases; not tested on the phone.",
+      "tags": [
+        "arm64",
+        "endless-runner",
+        "apkmirror",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/kiloo/subwaysurfers/subwaysurfers-1-112-0-release/subway-surfers-1-112-0-android-apk-download/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (1.112.0, targetSdk 28, minSdk 16). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.112.0",
+          "version_code": 1270,
+          "date": "",
+          "file": "subway-surfers-1.112.0.apk",
+          "url": "",
+          "sha256": "b5b37887c03e55f09dcf42387f7dfea3868ad0a60a5909e639e702e5f8bbdb36",
+          "size": 96947853,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 28,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from APKMirror. Single arm64-v8a APK, targetSdk 28.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/kiloo/subwaysurfers/subwaysurfers-1-112-0-release/subway-surfers-1-112-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 1.112.0 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "temple-run",
+      "title": "Temple Run",
+      "package": "com.imangi.templerun",
+      "category": 3,
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "port": false,
+      "release_year": 2011,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2011. This is the current arm64 build of the original Temple Run.",
+      "notes": "Verified download 2026-12-26 from APKMirror: Temple Run 1.43.0 (versionCode 29864577, 151,868,406 bytes, sha256 8f2c9072...aeba85), package com.imangi.templerun, Android App Bundle with 3 APKs (base, split_config.arm64_v8a, split_config.armeabi_v7a), arm64-v8a + armeabi-v7a, minSdk 24, targetSdk 36. The app installs the base plus the arm64-v8a split and drops the 32-bit split. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "bundle",
+        "endless-runner",
+        "apkmirror",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/imangi-studios/temple-run/temple-run-1-43-0-release/temple-run-1-43-0-android-apk-download/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: Android App Bundle with arm64-v8a split, minSdk 24, targetSdk 36. The app downloads the bundle, validates the arm64 split and opens a split install session. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.43.0",
+          "version_code": 29864577,
+          "date": "",
+          "file": "temple-run-1.43.0.apk",
+          "url": "",
+          "sha256": "8f2c907263d283f197a5da562e9a0b991c24189ef52b816a167f806669aeba85",
+          "size": 151868406,
+          "kind": "bundle",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "splits": 3,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from APKMirror. Bundle: base + arm64-v8a split + armeabi-v7a split; app installs base + arm64-v8a split.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/imangi-studios/temple-run/temple-run-1-43-0-release/temple-run-1-43-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed; the bundle includes an arm64-v8a split and the app installs it as a split session."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "temple-run-2",
+      "title": "Temple Run 2",
+      "package": "com.imangi.templerun2",
+      "category": 3,
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "port": false,
+      "release_year": 2013,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2013. This is the current arm64 build of Temple Run 2.",
+      "notes": "Verified download 2026-12-26 from APKMirror: Temple Run 2 1.137.0 (versionCode 29853048, 160,858,085 bytes, sha256 28d19d84...d481867), package com.imangi.templerun2, Android App Bundle with 3 APKs (base, split_config.arm64_v8a, split_config.armeabi_v7a), arm64-v8a + armeabi-v7a, minSdk 24, targetSdk 36. The app installs the base plus the arm64-v8a split and drops the 32-bit split. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "bundle",
+        "endless-runner",
+        "apkmirror",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/imangi-studios/temple-run-2/temple-run-2-1-137-0-release/temple-run-2-1-137-0-android-apk-download/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: Android App Bundle with arm64-v8a split, minSdk 24, targetSdk 36. The app downloads the bundle, validates the arm64 split and opens a split install session. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.137.0",
+          "version_code": 29853048,
+          "date": "",
+          "file": "temple-run-2-1.137.0.apk",
+          "url": "",
+          "sha256": "28d19d840d34d71900d5b53e60ee4c05f930c74b380c64251b79a5dedb481867",
+          "size": 160858085,
+          "kind": "bundle",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "splits": 3,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from APKMirror. Bundle: base + arm64-v8a split + armeabi-v7a split; app installs base + arm64-v8a split.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/imangi-studios/temple-run-2/temple-run-2-1-137-0-release/temple-run-2-1-137-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed; the bundle includes an arm64-v8a split and the app installs it as a split session."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "jetpack-joyride",
+      "title": "Jetpack Joyride",
+      "package": "com.halfbrick.jetpackjoyride",
+      "category": 3,
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "port": false,
+      "release_year": 2011,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2011. This is the arm64 build 1.75.1 from archive.org.",
+      "notes": "Verified download 2026-12-26 from archive.org item jetpack-joyride-1.75.1: Jetpack Joyride 1.75.1 (versionCode 638909000, 161,851,651 bytes, sha256 c06b69a6...ec41bfaf), package com.halfbrick.jetpackjoyride, arm64-v8a + armeabi-v7a + x86 + x86_64, minSdk 21, targetSdk 31, single APK. It contains arm64-v8a libraries. APKMirror's newer 1.104.2 page was blocked by a Cloudflare challenge during verification, so this verified archive.org build is used. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "endless-runner",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/jetpack-joyride-1.75.1",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (1.75.1, targetSdk 31, minSdk 21). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.75.1",
+          "version_code": 638909000,
+          "date": "",
+          "file": "jetpack-joyride-1.75.1.apk",
+          "url": "",
+          "sha256": "c06b69a64b0ef033f573c67e016050cf99dd35543819d5dcf4dcd317ec41bfaf",
+          "size": 161851651,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86",
+            "x86_64"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 31,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from archive.org. Single APK with arm64-v8a libraries, targetSdk 31.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/jetpack-joyride-1.75.1/Jetpack%20Joyride_1.75.1.apk"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 1.75.1 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "fruit-ninja-classic",
+      "title": "Fruit Ninja Classic",
+      "package": "com.halfbrick.fruitninja",
+      "category": 3,
+      "genres": [
+        "Arcade",
+        "Casual"
+      ],
+      "port": false,
+      "release_year": 2010,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2010. This is the arm64 build 3.0.1 (Fruit Ninja Classic) from archive.org.",
+      "notes": "Verified download 2026-12-26 from archive.org item com.halfbrick.fruitninja-66564900: Fruit Ninja Classic 3.0.1 (versionCode 66564900, 170,932,367 bytes, sha256 1962ec31...225fbe8), package com.halfbrick.fruitninja, arm64-v8a + armeabi-v7a, minSdk 23, targetSdk 32, single APK. APKMirror's newer 3.39.6 page was blocked by a Cloudflare challenge during verification; this archive.org file is the verified arm64 classic. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "arcade",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/com.halfbrick.fruitninja-66564900",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (3.0.1, targetSdk 32, minSdk 23). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "3.0.1",
+          "version_code": 66564900,
+          "date": "",
+          "file": "fruit-ninja-classic-3.0.1.apk",
+          "url": "",
+          "sha256": "1962ec31a85e004b76ba00b7eb29722040466fa6126ecc3e7abaa1208225fbe8",
+          "size": 170932367,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 23,
+          "target_sdk": 32,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from archive.org. Single APK with arm64-v8a + armeabi-v7a libraries, targetSdk 32.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/com.halfbrick.fruitninja-66564900/com.halfbrick.fruitninja_3.0.1_minAPI23%28arm64-v8a%2Carmeabi-v7a%29%28nodpi%29.apk"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 3.0.1 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "cut-the-rope",
+      "title": "Cut the Rope",
+      "package": "com.zeptolab.ctr.ads",
+      "category": 3,
+      "genres": [
+        "Puzzle",
+        "Casual"
+      ],
+      "port": false,
+      "release_year": 2010,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2010. This is the verified arm64 build 3.62.0.",
+      "notes": "Verified download 2026-12-26 from APKMirror: Cut the Rope 3.62.0 (versionCode 2149617, 74,829,367 bytes, sha256 60293814...f6db), package com.zeptolab.ctr.ads, arm64-v8a only, minSdk 19, targetSdk 33, single APK. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "puzzle",
+        "apkmirror",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/zeptolab/cut-the-rope/cut-the-rope-3-62-0-release/cut-the-rope-3-62-0-android-apk-download/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (3.62.0, targetSdk 33, minSdk 19). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "3.62.0",
+          "version_code": 2149617,
+          "date": "",
+          "file": "cut-the-rope-3.62.0.apk",
+          "url": "",
+          "sha256": "60293814db00b4227972253024d0444f7ea9022c8e82cdade4798a7aa593f6db",
+          "size": 74829367,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 19,
+          "target_sdk": 33,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from APKMirror. Single arm64-v8a APK, targetSdk 33.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/zeptolab/cut-the-rope/cut-the-rope-3-62-0-release/cut-the-rope-3-62-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 3.62.0 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "bad-piggies",
+      "title": "Bad Piggies",
+      "package": "com.rovio.BadPiggies",
+      "category": 3,
+      "genres": [
+        "Puzzle",
+        "Casual"
+      ],
+      "port": false,
+      "release_year": 2012,
+      "engine": "Unity",
+      "era_note": "Original release 2012. This is the verified arm64 Android App Bundle 2.4.3442.",
+      "notes": "Verified download 2026-12-26 from APKMirror: Bad Piggies 2.4.3442 (versionCode 3442, 177,325,792 bytes, sha256 2a05e697...d53ff91), package com.rovio.BadPiggies, Android App Bundle with 4 APKs (base, split_config.arm64_v8a, split_config.armeabi_v7a, split_UnityDataAssetPack), arm64-v8a + armeabi-v7a, minSdk 23, targetSdk 34. The bundle layout confirms Unity. The app installs base + arm64-v8a + UnityDataAssetPack and drops the 32-bit split. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "bundle",
+        "unity",
+        "puzzle",
+        "apkmirror",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/bad-piggies/bad-piggies-2-4-3442-release/bad-piggies-2-4-3442-android-apk-download/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: Android App Bundle with arm64-v8a split and UnityDataAssetPack, minSdk 23, targetSdk 34. The app downloads the bundle, validates the arm64 split and opens a split install session. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "2.4.3442",
+          "version_code": 3442,
+          "date": "",
+          "file": "bad-piggies-2.4.3442.apk",
+          "url": "",
+          "sha256": "2a05e697c32de83e9facd7b154504d28d97f9581b7754a9e62bac6ef5d53ff91",
+          "size": 177325792,
+          "kind": "bundle",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 23,
+          "target_sdk": 34,
+          "splits": 4,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from APKMirror. Bundle: base + arm64-v8a + armeabi-v7a + UnityDataAssetPack; app installs base + arm64-v8a + UnityDataAssetPack.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/bad-piggies/bad-piggies-2-4-3442-release/bad-piggies-2-4-3442-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed; the bundle includes an arm64-v8a split and the app installs it as a split session."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "hill-climb-racing",
+      "title": "Hill Climb Racing",
+      "package": "com.fingersoft.hillclimb",
+      "category": 3,
+      "genres": [
+        "Arcade",
+        "Simulation"
+      ],
+      "port": false,
+      "release_year": 2012,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2012. This is the verified arm64 build 1.48.1 from archive.org.",
+      "notes": "Verified download 2026-12-26 from archive.org item hill-climb-racing-1-android-archive: Hill Climb Racing 1.48.1 (versionCode 441, 61,064,765 bytes, sha256 e96bbc82...208f44), package com.fingersoft.hillclimb, arm64-v8a + armeabi-v7a, minSdk 17, targetSdk 29, single APK. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "racing",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/hill-climb-racing-1-android-archive",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (1.48.1, targetSdk 29, minSdk 17). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.48.1",
+          "version_code": 441,
+          "date": "",
+          "file": "hill-climb-racing-1.48.1.apk",
+          "url": "",
+          "sha256": "e96bbc82f05b918234708bce69f6f5d8253e77c6efc4424bd4f844f0bc208f44",
+          "size": 61064765,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 17,
+          "target_sdk": 29,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from archive.org. Single APK with arm64-v8a + armeabi-v7a libraries, targetSdk 29.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/hill-climb-racing-1-android-archive/Hill%20Climb%20Racing%20v1.48.1-android4.2.apk"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 1.48.1 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "wheres-my-water",
+      "title": "Where's My Water?",
+      "package": "com.disney.WMW",
+      "category": 3,
+      "genres": [
+        "Puzzle",
+        "Casual"
+      ],
+      "port": false,
+      "release_year": 2011,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2011. This is the verified arm64 build 1.18.9 (paid original) from archive.org.",
+      "notes": "Verified download 2026-12-26 from archive.org item wheres-my-water: Where's My Water? 1.18.9 (versionCode 66, 84,973,229 bytes, sha256 893b16ec...f9d63), package com.disney.WMW, arm64-v8a + armeabi-v7a, minSdk 26, targetSdk 33, single APK. This is the paid original, not the Free/Lite build. The uploader says the APK was extracted/resigned only to fit archive.org and the game files were not modified. APKMirror's Free 1.11.1 build is armeabi-v7a only and cannot run on the S25 Ultra. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "puzzle",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/wheres-my-water",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (1.18.9, targetSdk 33, minSdk 26). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.18.9",
+          "version_code": 66,
+          "date": "",
+          "file": "wheres-my-water-1.18.9.apk",
+          "url": "",
+          "sha256": "893b16ecbb5aeb003aa292b6f4e206639557a810bf5063a463e02a82332f9d63",
+          "size": 84973229,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 26,
+          "target_sdk": 33,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from archive.org. Single APK with arm64-v8a + armeabi-v7a libraries, targetSdk 33. Uploader repacked/resigned the Play Store file for archive.org.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/wheres-my-water/android/wmw-1.18.9.apk"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 1.18.9 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "plants-vs-zombies",
+      "title": "Plants vs. Zombies Free",
+      "package": "com.ea.game.pvzfree_row",
+      "category": 3,
+      "genres": [
+        "Strategy",
+        "Tower Defense",
+        "Casual"
+      ],
+      "port": false,
+      "release_year": 2009,
+      "engine": "Native Android app (engine not verified)",
+      "era_note": "Original release 2009 (Android 2011). This is the verified arm64 Android App Bundle 3.8.0 from archive.org.",
+      "notes": "Verified download 2026-12-26 from archive.org item pv-z-free-android: Plants vs. Zombies Free 3.8.0 (versionCode 365, 116,609,061 bytes, sha256 2419df7c...8fdafc5), package com.ea.game.pvzfree_row, Android App Bundle mirrored from APKMirror with 3 APKs (base, split_config.arm64_v8a, split_config.armeabi_v7a), arm64-v8a + armeabi-v7a, minSdk 21, targetSdk 34. The app installs base + arm64-v8a split and drops the 32-bit split. APKMirror's newer 3.19.0 bundle hit a rate limit during verification. Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "bundle",
+        "strategy",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/pv-z-free-android",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: Android App Bundle with arm64-v8a split, minSdk 21, targetSdk 34. The app downloads the bundle, validates the arm64 split and opens a split install session. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "3.8.0",
+          "version_code": 365,
+          "date": "",
+          "file": "plants-vs-zombies-3.8.0.apk",
+          "url": "",
+          "sha256": "2419df7cae2137a6e7d78b989d449c1aa834563952b6ce54742c266688fdafc5",
+          "size": 116609061,
+          "kind": "bundle",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 34,
+          "splits": 3,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from archive.org. Bundle: base + arm64-v8a split + armeabi-v7a split; app installs base + arm64-v8a split.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/pv-z-free-android/042%20Plants%20vs.%20Zombies%20Free%203.8.0%20%28365%29.zip"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed; the bundle includes an arm64-v8a split and the app installs it as a split session."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "sonic-the-hedgehog",
+      "title": "Sonic the Hedgehog (Classic)",
+      "package": "com.sega.sonic1px",
+      "category": 3,
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "port": false,
+      "release_year": 1991,
+      "engine": "SEGA Retro Engine / native (not verified)",
+      "era_note": "Original game 1991; Android release 2013. This is SEGA's verified arm64 Classic remaster 3.12.2 from archive.org.",
+      "notes": "Verified download 2026-12-26 from archive.org item sonic-the-hedgehog-3-12-2: Sonic The Hedgehog Classic 3.12.2 (versionCode 220, 82,338,238 bytes, sha256 3d7507e4...14dd), package com.sega.sonic1px, arm64-v8a + armeabi-v7a, minSdk 21, targetSdk 33, single APK. This is SEGA's remaster of the original 1991 game (the 2013 initial Android build is 32-bit only). Not tested on the phone.",
+      "tags": [
+        "arm64",
+        "platformer",
+        "sega",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/sonic-the-hedgehog-3-12-2",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: arm64-v8a build (3.12.2, targetSdk 33, minSdk 21). Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "3.12.2",
+          "version_code": 220,
+          "date": "",
+          "file": "sonic-the-hedgehog-3.12.2.apk",
+          "url": "",
+          "sha256": "3d7507e422904693993838eef98b6ff9ae1c76ae276937acee9bbe087d2914dd",
+          "size": 82338238,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 33,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from archive.org. Single APK with arm64-v8a + armeabi-v7a libraries, targetSdk 33.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/sonic-the-hedgehog-3-12-2/sonic-the-hedgehog-3-12-2.apk"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the verified 3.12.2 arm64 build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "minecraft-pe",
+      "title": "Minecraft Pocket Edition",
+      "package": "com.mojang.minecraftpe",
+      "category": 3,
+      "genres": [
+        "Simulation",
+        "Strategy"
+      ],
+      "port": false,
+      "release_year": 2011,
+      "engine": "Bedrock C++ engine",
+      "era_note": "Pocket Edition launched 2011. This is the 2020 arm64 build of Bedrock 1.14.60.5, the earliest arm64 build found in the archive.",
+      "notes": "Verified download 2026-12-26 from archive.org item minecraft-pe-release-archive, zip 'Minecraft PE 1.14.60.5 arm64.zip' -> member 'Minecraft PE 1.14.60.5 arm64.apk': Minecraft Pocket Edition (Bedrock) 1.14.60.5 (versionCode 943146005, 171,244,587 bytes, sha256 bc8fac85...b4695), package com.mojang.minecraftpe, arm64-v8a only, minSdk 21, targetSdk 28, single APK. This is the earliest arm64 build in that archive; the older 1.2.13.60 build there is armeabi-v7a only and cannot run on the S25 Ultra. Local single-player worlds work offline; a Microsoft/Xbox sign-in is optional and only needed for online/marketplace features, but we did not test launch or offline play on a phone. The archive.org file is a 92,196,577-byte zip containing the APK; the app downloads the zip and extracts the APK member before the size and SHA-256 check.",
+      "tags": [
+        "arm64",
+        "sandbox",
+        "archive-org",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/minecraft-pe-release-archive",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-26: single arm64-v8a APK (inside an archive.org zip), minSdk 21, targetSdk 28. Local single-player works offline; Microsoft sign-in is optional for online features. Not yet installed or launched on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.14.60.5",
+          "version_code": 943146005,
+          "date": "2020-04-15",
+          "file": "minecraft-pe-1.14.60.5-arm64.apk",
+          "url": "",
+          "sha256": "bc8fac85a7cafb7d95c9078f1082cf7d632251d5d4214f40e5681969f94b4695",
+          "size": 171244587,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 28,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-26 from the inner APK in archive.org zip Minecraft PE 1.14.60.5 arm64.zip. Single arm64-v8a APK, targetSdk 28; app downloads the zip and extracts this member.",
+          "sources": [
+            {
+              "type": "archive",
+              "url": "https://archive.org/download/minecraft-pe-release-archive/Minecraft%20PE%201.14.60.5%20arm64.zip",
+              "member": "Minecraft PE 1.14.60.5 arm64.apk"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the arm64 APK. The app extracts the APK from the archive.org zip before checking and installing it."
+      },
+      "verified": true,
+      "availability": "available"
     }
   ],
   "genres": [

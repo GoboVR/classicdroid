@@ -16,8 +16,8 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 
 ## Install the app
 
-- Latest APK: [classicdroid-release.apk v0.8.0](https://github.com/GoboVR/classicdroid/releases/download/v0.8.0/classicdroid-release.apk) (app 1.4.0, versionCode 6).
-- SHA-256: `e73a6b260b4aaacefbde8dfd5a7a4b80b279f3446e3b4259ad0d5bc98107b62f`
+- Latest APK: [classicdroid-release.apk v0.9.0](https://github.com/GoboVR/classicdroid/releases/download/v0.9.0/classicdroid-release.apk) (app 1.5.0, versionCode 7).
+- SHA-256: `9f0841d7fa8f164ade9a4c6d326fe7ca6b87d0ea3f09ee53d68e7f256951710b`
 - Over USB: `adb install -r classicdroid-release.apk`
 - Allow "Install unknown apps" on first install. InstallerX and the normal Android installer both work.
 - All builds are on the [GitHub releases page](https://github.com/GoboVR/classicdroid/releases).
@@ -28,22 +28,56 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 2. Tap **Download and install**. The app resolves the link and downloads into its own `downloads` folder.
 3. It checks size, SHA-256, package name, version and ABIs. A wrong file stops before install.
 4. It installs through Shizuku when Shizuku is on and permitted, otherwise through Android's normal installer.
-5. Split bundles work. A 32-bit file is checked and saved, not installed, because the S25 Ultra cannot run 32-bit code.
+5. Split bundles work. Archive.org zip downloads can name a member APK (used for Minecraft Pocket Edition); the app extracts the member before the hash check. A 32-bit file is checked and saved, not installed, because the S25 Ultra cannot run 32-bit code.
 6. **Import file** is only a fallback for Paper Toss v1 and the arm32-revive Rio output.
 
 ## What is in the store
 
-The catalog has **23 games, all downloadable**. Sources are APKMirror, archive.org,
+The catalog has **35 games, all downloadable**. Sources are APKMirror, archive.org,
 GitHub releases and a few direct links (F-Droid, GitHub raw).
 
 | Category | Games | What it has |
 |---|---:|---|
 | Community ports and open source | 9 | Open source games and community ARM64 ports |
 | Pure Java classics | 2 | No native `.so` files; old Java games |
-| Engine / native libraries | 12 | Engine/native classics, including 11 arm32-revive APKs |
+| Engine / native libraries | 24 | Arm64 classics from APKMirror and archive.org, including 11 arm32-revive APKs |
 
-Every game card has a working **Download and install** button. The app also has a **Tools & guides**
-tab with two guides, plus search, category and Port/Original filters, and a light/dark theme.
+Every game card has a working **Download and install** button and shows its source and version.
+The app also has a **Tools & guides** tab with two guides, plus search, category and
+Port/Original filters, and a light/dark theme.
+
+## New arm64 classics (v0.9.0)
+
+Release `v0.9.0` adds **12 arm64 classic games**. All 12 files were downloaded and checked on
+2026-12-26 (size, SHA-256, package, version, ABIs, min/target SDK). They have not been installed
+on the S25 Ultra yet.
+
+| Game | Version | Source | File |
+|---|---|---|---|
+| Subway Surfers | 1.112.0 | APKMirror | Single arm64-v8a APK (`targetSdk 28`); the 2012-2013 builds are 32-bit only |
+| Temple Run | 1.43.0 | APKMirror | Bundle with base + arm64-v8a split (`targetSdk 36`) |
+| Temple Run 2 | 1.137.0 | APKMirror | Bundle with base + arm64-v8a split (`targetSdk 36`) |
+| Jetpack Joyride | 1.75.1 | archive.org | Single APK with arm64-v8a libs (`targetSdk 31`) |
+| Fruit Ninja Classic | 3.0.1 | archive.org | Single APK with arm64-v8a libs (`targetSdk 32`) |
+| Cut the Rope | 3.62.0 | APKMirror | Single arm64-v8a APK (`targetSdk 33`) |
+| Bad Piggies | 2.4.3442 | APKMirror | Unity bundle with base + arm64-v8a + UnityDataAssetPack (`targetSdk 34`) |
+| Hill Climb Racing | 1.48.1 | archive.org | Single APK with arm64-v8a libs (`targetSdk 29`) |
+| Where's My Water? | 1.18.9 | archive.org | Single APK with arm64-v8a libs (`targetSdk 33`, paid original) |
+| Plants vs. Zombies Free | 3.8.0 | archive.org | Bundle with base + arm64-v8a split (`targetSdk 34`) |
+| Sonic the Hedgehog (Classic) | 3.12.2 | archive.org | Single APK with arm64-v8a libs (`targetSdk 33`) |
+| Minecraft Pocket Edition | 1.14.60.5 | archive.org | Arm64-only APK inside a zip; the app extracts the member (`targetSdk 28`) |
+
+Doodle Jump (`3.11.40`, arm64, APKMirror) and Paper Toss v1 (pure Java, GitHub release)
+were already in the catalog with one-tap downloads, so they did not get new cards.
+
+Temple Run Brave was **not added**: the only file found (archive.org, 1.6.0) has
+`armeabi-v7a` + `x86` libs only and `targetSdk 21`, with no arm64 build and no arm32-revive
+profile. Subway Surfers' 2012-2013 versions are also 32-bit only, so its card uses the arm64
+1.112.0 build. Minecraft PE's older 1.2.13.60 build in the same archive is 32-bit only; the
+1.14.60.5 arm64 build is the oldest arm64 one there. Where's My Water?'s Free 1.11.1 APKMirror
+build is 32-bit only, so the card uses the paid 1.18.9 arm64 build from archive.org. APKMirror
+blocked a few newer pages with Cloudflare or rate limits during checks, so verified archive.org
+files were used for Jetpack Joyride, Fruit Ninja, Hill Climb Racing and Sonic instead.
 
 ## arm32-revive
 
@@ -53,7 +87,8 @@ arm32-revive source is in this MIT repo.
 
 Release `v0.8.0` has **11 signed revive APKs** built on the laptop from the matching original
 32-bit APKs. Each game card now points at its revive APK, so one tap downloads a file the phone
-can install. The plain 32-bit original downloads are hidden.
+can install. The plain 32-bit original downloads are hidden. Release `v0.9.0` has the app APK
+(1.5.0) with the 12 new arm64 game cards; the 11 revive APKs stay on `v0.8.0`.
 
 | Game | Revive APK asset |
 |---|---|
@@ -80,7 +115,9 @@ The other 11 32-bit-only catalog entries (older Rovio builds, Cut the Rope, Frui
 Jetpack Joyride, Paper Toss 2.1.1, Flappy Bird 1.3 and both Bad Piggies entries) were removed:
 they have no profile in arm32-revive and cannot be built cheaply from the existing host
 bridge set (most need missing Java-to-native exports; both Bad Piggies entries use a different
-Unity runtime layout). None were tested on the phone yet.
+Unity runtime layout). None were tested on the phone yet. Several of these titles now have
+separate arm64 entries from v0.9.0 (Cut the Rope, Fruit Ninja Classic, Jetpack Joyride, Bad
+Piggies); the old 32-bit entries were not re-added.
 
 ## Build it yourself
 

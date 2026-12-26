@@ -183,6 +183,26 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def inspect_source_file(path, src):
+    """Inspect the downloaded file, extracting an archive.org zip member first when listed."""
+    if src.get("type") == "archive" and src.get("member"):
+        member = src["member"]
+        tmp = path + ".member"
+        try:
+            with zipfile.ZipFile(path) as z:
+                names = z.namelist()
+                name = member if member in names else next((n for n in names if n.lower() == member.lower()), None)
+                if name is None:
+                    raise RuntimeError("archive zip member not found: %s" % member)
+                with z.open(name) as zin, open(tmp, "wb") as fout:
+                    shutil.copyfileobj(zin, fout)
+            return inspect_local(tmp)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+    return inspect_local(path)
+
+
 def inspect_local(path):
     hdr = open(path, "rb").read(4)
     if hdr[:2] != b"PK":
@@ -261,7 +281,7 @@ def main():
                             try:
                                 time.sleep(DELAY)
                                 download_to(download_url, referer, dst)
-                                info = inspect_local(dst)
+                                info = inspect_source_file(dst, src)
                                 break
                             except Exception as e:
                                 last = e

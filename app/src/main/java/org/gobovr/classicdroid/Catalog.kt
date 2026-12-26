@@ -118,6 +118,7 @@ data class DownloadSource(
     val type: String = "",              // apkmirror | uptodown | archive
     val page: String = "",              // apkmirror / uptodown page
     val url: String = "",               // archive
+    val member: String = "",            // optional zip member inside an archive.org zip
 )
 
 @Serializable
