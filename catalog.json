@@ -466,73 +466,6 @@
       "availability": "available"
     },
     {
-      "id": "abduction",
-      "title": "Abduction! (classic)",
-      "package": "au.com.phil",
-      "category": 2,
-      "release_year": 2011,
-      "engine": "Java (reported; .so not verified by us)",
-      "era_note": "Android release 2011-07-19 by Phil Hassey (CNET).",
-      "notes": "No public direct download source without a browser check or login was found on 2026-12-26. Verified file facts from 2026-12-25: version 1.52, versionCode 42, 1,410,484 bytes, pure Java (no .so), minSdk 1, no targetSdk. Import your own copy with Import file; it checks SHA-256, size, package, version and ABIs. Needs the modernize patch before install on Android 15.",
-      "tags": [
-        "pure-java",
-        "platformer",
-        "classic",
-        "unverified"
-      ],
-      "source": {
-        "upstream": "",
-        "download_page": "",
-        "license": "Commercial (original); not open source"
-      },
-      "compatibility": {
-        "status": "needs_patch",
-        "notes": "Verified file is pure Java (no .so files) with version 1.52 (versionCode 42). The manifest has no targetSdk, so Android 15 will refuse the unpatched APK. Patch it with the modernize recipe first."
-      },
-      "versions": [
-        {
-          "version": "1.52",
-          "version_code": 42,
-          "date": "",
-          "file": "au.com.phil_latest.apk",
-          "url": "",
-          "sha256": "1eaf6c51b745e648d3e8e3dcf39b16b7b16fc457ee6dd3effb7fb3f10c51beab",
-          "size": 1410484,
-          "kind": "apk",
-          "abis": [],
-          "min_sdk": 1,
-          "target_sdk": null,
-          "splits": 0,
-          "verified": true,
-          "note": "File facts verified 2026-12-25. Pure Java, minSdk 1, no targetSdk (0); patch with modernize before install. No public download source; use Import file.",
-          "sources": [],
-          "import_fallback": true
-        }
-      ],
-      "patch": {
-        "recipe": "modernize",
-        "steps": [
-          {
-            "op": "set_target_sdk",
-            "value": "28"
-          },
-          {
-            "op": "set_exported"
-          },
-          {
-            "op": "strip_32bit_so"
-          }
-        ],
-        "note": "Needed on Android 15 because the manifest has no targetSdk."
-      },
-      "verified": true,
-      "genres": [
-        "Platformer",
-        "Arcade"
-      ],
-      "availability": "unavailable"
-    },
-    {
       "id": "robo-defense",
       "title": "Robo Defense (classic)",
       "package": "com.magicwach.rdefense",
@@ -540,7 +473,7 @@
       "release_year": 2009,
       "engine": "Java (reported; .so not verified by us)",
       "era_note": "Android release 2009-09-16 (GameFAQs), one of the earliest Android tower-defense games.",
-      "notes": "No verified free download source found for the paid package com.magicwach.rdefense on 2026-12-25 (not on APKMirror or archive.org; the game is paid on Google Play). Marked unavailable. The free edition is listed as a separate entry, Robo Defense FREE.",
+      "notes": "No verified free download source found for the paid package com.magicwach.rdefense on 2026-12-25 (not on APKMirror or archive.org; the game is paid on Google Play). Marked unavailable.",
       "tags": [
         "pure-java",
         "tower-defense",
@@ -554,7 +487,7 @@
       },
       "compatibility": {
         "status": "unavailable",
-        "notes": "No download source for the paid package. The free edition entry has a verified source."
+        "notes": "No download source for the paid package."
       },
       "versions": [],
       "patch": {
@@ -567,61 +500,6 @@
         "Tower Defense",
         "Strategy"
       ],
-      "availability": "unavailable"
-    },
-    {
-      "id": "robo-defense-free",
-      "title": "Robo Defense FREE",
-      "package": "com.magicwach.rdefense_free",
-      "category": 2,
-      "release_year": 2009,
-      "engine": "Java (reported; read from the APK after download)",
-      "genres": [
-        "Tower Defense",
-        "Strategy"
-      ],
-      "era_note": "Free edition of the 2009 tower-defense classic by Lupis Labs.",
-      "notes": "Free edition of Robo Defense. No public direct download source without a browser check or login was found on 2026-12-26. Verified file facts from 2026-12-25: version 2.6.3, versionCode 2948, 7,529,876 bytes, pure Java (no .so), minSdk 14, targetSdk 37. Import your own copy with Import file; it checks SHA-256, size, package, version and ABIs.",
-      "tags": [
-        "tower-defense",
-        "classic",
-        "free-edition"
-      ],
-      "source": {
-        "upstream": "",
-        "download_page": "",
-        "license": "Commercial (original); not open source"
-      },
-      "compatibility": {
-        "status": "works",
-        "notes": "Verified file is pure Java (no .so files), version 2.6.3 (versionCode 2948), minSdk 14, targetSdk 37. No patch needed."
-      },
-      "versions": [
-        {
-          "version": "2.6.3",
-          "version_code": 2948,
-          "date": "",
-          "file": "com.magicwach.rdefense_free_latest.apk",
-          "url": "",
-          "sha256": "3396d30faede0c0c1f698c6aa98109127b36729486040f082ba7c3b727352c4e",
-          "size": 7529876,
-          "kind": "apk",
-          "abis": [],
-          "min_sdk": 14,
-          "target_sdk": 37,
-          "splits": 0,
-          "verified": true,
-          "note": "File facts verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). Pure Java, minSdk 14, targetSdk 37. No public download source; use Import file.",
-          "sources": [],
-          "import_fallback": true
-        }
-      ],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": "No patch needed; targetSdk 37."
-      },
-      "verified": true,
       "availability": "unavailable"
     },
     {
@@ -2391,66 +2269,6 @@
       "availability": "available"
     },
     {
-      "id": "99-bricks-2.5.0-arm32",
-      "title": "99 Bricks Wizard Academy 2.5.0 (32-bit original, arm32-revive)",
-      "package": "nl.weirdbeard.brickswizardacademy",
-      "category": 3,
-      "release_year": null,
-      "engine": "Unity (32-bit native)",
-      "genres": [
-        "Puzzle"
-      ],
-      "port": false,
-      "era_note": "Original 32-bit 99 Bricks Wizard Academy 2.5.0. Needed by the arm32-revive profile games/99-bricks.",
-      "notes": "No public direct download source without a browser check or login was found on 2026-12-26. Verified file facts from 2026-12-26: package nl.weirdbeard.brickswizardacademy, version 2.5.0, versionCode 18, 48,954,883 bytes, sha256 7bb96a2b...019b0. Matches the arm32-revive games/99-bricks profile original APK hash; guest libraries libmain.so, libmono.so and libunity.so match too. Import your own copy with Import file; it checks SHA-256, size, package, version and ABIs. Not redistributed by ClassicDroid.",
-      "tags": [
-        "original",
-        "32-bit",
-        "arm32-revive",
-        "99-bricks",
-        "unity"
-      ],
-      "source": {
-        "upstream": "",
-        "download_page": "",
-        "license": "Commercial game; not redistributed. For personal use with arm32-revive."
-      },
-      "compatibility": {
-        "status": "needs_arm32_revive",
-        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
-      },
-      "versions": [
-        {
-          "version": "2.5.0",
-          "version_code": 18,
-          "date": "",
-          "file": "99Bricks-2.5.0-arm32.apk",
-          "url": "",
-          "sha256": "7bb96a2b0f6f3dc45556199ef35d60ba222fa17f6eaf427ee46e2ff2f55019b0",
-          "size": 48954883,
-          "kind": "apk",
-          "abis": [
-            "armeabi-v7a",
-            "x86"
-          ],
-          "min_sdk": 10,
-          "target_sdk": 21,
-          "splits": 0,
-          "verified": true,
-          "note": "File facts verified 2026-12-26: SHA-256, package, versionName 2.5.0, versionCode 18, ABIs and manifest read from the file. Matches the arm32-revive games/99-bricks profile APK sha256 and guest libs libmain.so / libmono.so / libunity.so. No public download source; use Import file.",
-          "sources": [],
-          "import_fallback": true
-        }
-      ],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
-      },
-      "verified": true,
-      "availability": "unavailable"
-    },
-    {
       "id": "doodle-jump-spongebob-1.02-arm32",
       "title": "Doodle Jump SpongeBob 1.02 (32-bit original, arm32-revive)",
       "package": "com.mtvn.SpongeBobDoodleJump",
@@ -2549,68 +2367,6 @@
       },
       "verified": false,
       "availability": "unavailable"
-    },
-    {
-      "id": "minecraft-story-mode-1.37-arm32",
-      "title": "Minecraft: Story Mode 1.37 (32-bit original, arm32-revive)",
-      "package": "com.telltalegames.minecraft100",
-      "category": 3,
-      "release_year": null,
-      "engine": "Telltale engine (SDL2 + FMOD, 32-bit native)",
-      "genres": [
-        "Action",
-        "Simulation"
-      ],
-      "port": false,
-      "era_note": "Original 32-bit Minecraft: Story Mode 1.37 (Telltale, 2015). Needed by the arm32-revive profile games/mcsm.",
-      "notes": "No public direct download source for the full 1.37 XAPK without a browser check or login was found on 2026-12-26. APKMirror has no listing and archive.org has only an unrelated 18.7 MB APK, not this 800 MB XAPK. Import your own XAPK with Import file; it checks SHA-256, size, package, version and ABIs. The XAPK is 800,147,921 bytes, sha256 8872a42f...441651. Inside: base APK com.telltalegames.minecraft100.apk (19,659,383 bytes, sha256 023db60c...0dd8) with package com.telltalegames.minecraft100, version 1.37, versionCode 10137, minSdk 10, targetSdk 23, ABIs armeabi-v7a + x86, plus OBB main.10129 (777,022,337 bytes) and patch.10135 (3,402,570 bytes). Guest libraries libmain.so, libSDL2.so, libfmod.so, libfmodstudio.so and libGameEngine.so all match the arm32-revive games/mcsm profile. The profile also uses a separate owner data tree (Android/data episodes, Telltale manifests) that is not in this XAPK. The XAPK is saved whole in the app downloads folder; its OBB files are not installed by the app. Not redistributed by ClassicDroid.",
-      "tags": [
-        "original",
-        "32-bit",
-        "arm32-revive",
-        "minecraft",
-        "telltale",
-        "xapk"
-      ],
-      "source": {
-        "upstream": "",
-        "download_page": "",
-        "license": "Commercial game (Telltale); not redistributed. For personal use with arm32-revive."
-      },
-      "compatibility": {
-        "status": "needs_arm32_revive",
-        "notes": "32-bit original for arm32-revive. ClassicDroid downloads the XAPK, verifies its size/SHA-256 and the base APK package, version, ABIs and manifest, then saves the whole XAPK in the app downloads folder. The S25 Ultra cannot install it directly. The OBB files inside are not installed by the app."
-      },
-      "versions": [
-        {
-          "version": "1.37",
-          "version_code": 10137,
-          "date": "",
-          "file": "MinecraftStoryMode-1.37-arm32.apk",
-          "url": "",
-          "sha256": "8872a42f00dd05b4480797bac29976affc26c012433f904f8ba63882d5441651",
-          "size": 800147921,
-          "kind": "bundle",
-          "abis": [
-            "armeabi-v7a",
-            "x86"
-          ],
-          "min_sdk": 10,
-          "target_sdk": 23,
-          "splits": 1,
-          "verified": true,
-          "note": "File facts read from the verified XAPK on 2026-12-26: SHA-256, size, split list and OBB list; base APK com.telltalegames.minecraft100.apk (19,659,383 bytes, sha256 023db60c116a5da77cf19dbbc81a3164bf00548a075093b61af6d381b76c0dd8) has package com.telltalegames.minecraft100, versionName 1.37, versionCode 10137, minSdk 10, targetSdk 23, ABIs armeabi-v7a + x86. Guest libs libmain.so sha256 e0b49842...ca5 and deps libSDL2/libfmod/libfmodstudio/libGameEngine match arm32-revive games/mcsm/profile.toml. XAPK also contains Android/obb/.../main.10129 (777,022,337 b) and patch.10135 (3,402,570 b). No public download source; use Import file.",
-          "sources": [],
-          "import_fallback": true
-        }
-      ],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": "No ClassicDroid patch needed. Use this original APK/XAPK data with the matching arm32-revive profile."
-      },
-      "verified": true,
-      "availability": "unavailable"
     }
   ],
   "genres": [
@@ -2632,7 +2388,7 @@
       "url": "https://github.com/ShredRum/arm32-revive",
       "license": "GPL-3.0",
       "summary": "Runs unmodified 32-bit classic APKs on 64-bit-only phones through a Dynarmic translator. Built on the laptop on 2026-12-25 with the repo's own scripts; the first output is an Angry Birds Rio 2.6.13 port APK.",
-      "note": "GPL-3.0. ClassicDroid does not use or copy its code; it was built in a temp folder outside this MIT repo. Supported profiles: Angry Birds Classic 8.0.3, Rio 2.6.13 and 1.0.0, Seasons 6.6.2 and 3.1.1, Space HD 2.2.14, Star Wars HD 1.5.13, Star Wars II 1.9.25 (Amazon) and 2.1, Stella 1.1.5, 99 Bricks Wizard Academy 2.5.0, Doodle Jump SpongeBob SquarePants 1.02, Minecraft: Story Mode 1.37. Each game needs its own matching original 32-bit APK (checked by SHA-256). Android 10+ phone; Android 7-9 needs the --sandbox library build. The built output APK below is published as a GitHub release asset on GoboVR/classicdroid v0.3.0; the GPL-3.0 source stays in its own repo and is not in this MIT repo.",
+      "note": "GPL-3.0. ClassicDroid does not use or copy its code; it was built in a temp folder outside this MIT repo. Supported profiles: Angry Birds Classic 8.0.3, Rio 2.6.13 and 1.0.0, Seasons 6.6.2 and 3.1.1, Space HD 2.2.14, Star Wars HD 1.5.13, Star Wars II 1.9.25 (Amazon) and 2.1, Stella 1.1.5 and Doodle Jump SpongeBob SquarePants 1.02. Each game needs its own matching original 32-bit APK (checked by SHA-256). Android 10+ phone; Android 7-9 needs the --sandbox library build. The built output APK below is published as a GitHub release asset on GoboVR/classicdroid v0.3.0; the GPL-3.0 source stays in its own repo and is not in this MIT repo.",
       "output": {
         "file": "arm32-revive-rio-2.6.13.apk",
         "sha256": "37ec2c7738bf9c83ce49d252ee7b45e02d2c4cecd7d45cbf8edef474e6c939a3",

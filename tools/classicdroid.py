@@ -115,8 +115,7 @@ def cmd_lint(args):
         if g.get("availability") not in VALID_AVAILABILITY:
             errors.append("%s: availability must be available or unavailable" % gid)
         if g.get("availability") == "unavailable" and g.get("versions") and not all(
-                v.get("local_build") or (v.get("import_fallback") and not v.get("url") and not v.get("sources"))
-                for v in g.get("versions")):
+                v.get("local_build") for v in g.get("versions")):
             warnings.append("%s: marked unavailable but has version entries" % gid)
         if g.get("availability") == "available" and not g.get("versions"):
             errors.append("%s: marked available but has no version entries" % gid)
@@ -131,10 +130,8 @@ def cmd_lint(args):
             name = "%s %s" % (gid, v.get("version", "?"))
             has_source = bool(v.get("url")) or bool(v.get("sources"))
             local_build = v.get("local_build") is True
-            import_fallback = v.get("import_fallback") is True
-            needs_file = import_fallback and not has_source
-            req = ["version", "file", "sha256", "size", "kind"] + (["url_or_sources"] if v.get("verified") and not has_source and not local_build and not needs_file else [])
-            if v.get("verified") and not has_source and not local_build and not needs_file:
+            req = ["version", "file", "sha256", "size", "kind"] + (["url_or_sources"] if v.get("verified") and not has_source and not local_build else [])
+            if v.get("verified") and not has_source and not local_build:
                 errors.append("%s: verified version needs url or sources" % name)
                 req.remove("url_or_sources")
             if local_build and has_source:
@@ -158,7 +155,7 @@ def cmd_lint(args):
             if not v.get("file", "").endswith(".apk"):
                 errors.append("%s: file name must end in .apk" % name)
             if not str(v.get("url", "")).startswith("https://") and not v.get("sources"):
-                if local_build or import_fallback:
+                if local_build:
                     pass
                 elif v.get("verified"):
                     errors.append("%s: verified entry needs an https url or sources" % name)

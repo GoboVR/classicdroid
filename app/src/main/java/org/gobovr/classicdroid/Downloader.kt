@@ -33,7 +33,7 @@ data class ApkExpectation(
     val abis: List<String>,
 )
 
-/** An APK the user picks from the phone (a local build with no public download). */
+/** An APK the user picks from the phone (a local build, or an import fallback for a download). */
 data class ImportTarget(
     val id: String,
     val title: String,

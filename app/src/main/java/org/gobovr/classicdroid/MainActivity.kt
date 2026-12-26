@@ -282,7 +282,7 @@ fun ClassicDroidApp(activity: ComponentActivity) {
     fun startToolInstall(tool: CatalogTool, out: ToolOutput) {
         if (busy) return
         if (out.url.isBlank()) {
-            report(IllegalStateException("This build has no download link yet. Use Import file instead."))
+            report(IllegalStateException("This build has no download link yet."))
             return
         }
         if (!prepareInstaller()) return
@@ -702,7 +702,6 @@ private fun sourceText(v: GameVersion): String {
     return when {
         names.isNotEmpty() -> names.joinToString(", ")
         v.localBuild -> "Import file (local build)"
-        v.importFallback -> "Import file only (needs file from you)"
         else -> "No download source yet"
     }
 }
@@ -781,7 +780,7 @@ private fun ToolCard(tool: CatalogTool, onDownload: (() -> Unit)? = null, onImpo
                     "Source: " + when {
                         out.url.isNotBlank() -> sourceNameForUrl(out.url)
                         out.localBuild -> "Import file (local build)"
-                        else -> "Import file only (needs file from you)"
+                        else -> "No download source yet"
                     },
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -963,9 +962,9 @@ private fun DetailScreen(
                         Text(v.note, style = MaterialTheme.typography.bodySmall)
                     }
                     Spacer(Modifier.height(8.dp))
+                    val downloadable = hasDownload(v)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        val downloadable = hasDownload(v)
-                        if (v.localBuild || (!downloadable && v.importFallback)) {
+                        if (v.localBuild) {
                             Button(onClick = { onImport(v) }, enabled = !busy) { Text("Import file") }
                         } else {
                             Button(onClick = { onInstall(v) }, enabled = !busy && downloadable) {
@@ -978,7 +977,7 @@ private fun DetailScreen(
                                     }
                                 )
                             }
-                            if (v.importFallback) {
+                            if (downloadable && v.importFallback) {
                                 Spacer(Modifier.width(8.dp))
                                 OutlinedButton(onClick = { onImport(v) }, enabled = !busy) { Text("Import file") }
                             }
@@ -986,14 +985,11 @@ private fun DetailScreen(
                     }
                     Spacer(Modifier.height(4.dp))
                     Text("SHA-256: ${v.sha256.take(12)}...", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
-                    if (v.localBuild || v.importFallback) {
+                    if (v.localBuild || (downloadable && v.importFallback)) {
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            when {
-                                v.localBuild -> "Pick the local APK from your phone. ClassicDroid checks its SHA-256, package, version and ABI before installing."
-                                !hasDownload(v) -> "No public download source. Pick your own copy with Import file. ClassicDroid checks its SHA-256, size, package, version and ABI before saving it."
-                                else -> "Download from the source shown, or use Import file if the download fails. ClassicDroid checks SHA-256, package, version and ABI before installing."
-                            },
+                            if (v.localBuild) "Pick the local APK from your phone. ClassicDroid checks its SHA-256, package, version and ABI before installing."
+                            else "Download from the source shown, or use Import file if the download fails. ClassicDroid checks SHA-256, package, version and ABI before installing.",
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }

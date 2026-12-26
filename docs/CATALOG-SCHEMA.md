@@ -36,7 +36,7 @@ Each `Game`:
 | `package` | string | Android package id, or `""` if not verified. |
 | `category` | 1, 2 or 3 | Preservation category: 1 = community port/open source, 2 = pure Java classic, 3 = engine/native. Shown as browsable sections in the app. |
 | `genres` | string[] | Game genres (for example `["Puzzle", "Strategy"]`), values from the top-level `genres` list. Used by the genre filter in the app. Keep the preservation `category` too. |
-| `availability` | `available` or `unavailable` | `available` = at least one version has a verified download source. `unavailable` = no working source was found; the entry stays in the catalog for history. If a version has `import_fallback: true` and no download source, the app shows that version with **Import file** as the way in; otherwise it shows "No download source yet". |
+| `availability` | `available` or `unavailable` | `available` = at least one version has a verified download source. `unavailable` = no working source was found; the entry stays in the catalog for history. An unavailable entry has no versions, or only `local_build` versions. |
 | `port` | bool (optional, default false) | True for a community port, rebuild or source port of a classic. The app shows a **Port** or **Original** badge and has a Ports / Originals filter. |
 | `release_year` | int or null | Original release year, or `null` if not verified. |
 | `engine` | string | Framework: AndEngine, LibGDX, SDL2, pure Java, native, ... |
@@ -68,14 +68,14 @@ Each `Version`:
 | `splits` | int | Number of APKs inside a bundle (0 for single APK). |
 | `verified` | bool | True when we downloaded and checked this exact file. |
 | `local_build` | bool (optional, default false) | True for an APK built locally from someone else's source that is not redistributed. Such a version has no `url` or `sources`; the app shows an **Import file** button so the user can pick the local APK from the phone, and checks its SHA-256, size, package, versionCode/versionName and ABIs before installing. The game stays `availability: unavailable` because the app cannot download it. |
-| `import_fallback` | bool (optional, default false) | True when the version should offer **Import file**. On a downloadable version (for example a locally built release asset) it adds **Import file** as a fallback. On a version with no `url` or `sources` it makes **Import file** the way in: keep the verified `sha256`, `size`, `package`, `version_code` and `abis`, and mark the game `availability: unavailable` when no other version has a download. |
+| `import_fallback` | bool (optional, default false) | True when a downloadable version should also offer **Import file** as a fallback (for example Paper Toss v1). It does not replace a download source: a version with no `url` or `sources` and no `local_build` must not use it. |
 | `note` | string | Source of the hash, caveats. |
 
 Rules checked by `python3 tools/classicdroid.py lint`:
 
 - ids are unique; category is 1, 2 or 3; required fields exist.
 - every version has a 64-hex `sha256`, a `file` ending in `.apk`, and a `kind` of `apk`/`bundle`.
-- a verified version must have an HTTPS `url` or at least one entry in `sources`, unless `local_build` is true or it is an `import_fallback` version with no download source; a `local_build` version must not have a public `url` or `sources`. An unverified one gets a warning if it has no source. An `unavailable` game whose versions are all `local_build` or source-less `import_fallback` entries gets no warning.
+- a verified version must have an HTTPS `url` or at least one entry in `sources`, unless `local_build` is true; a `local_build` version must not have a public `url` or `sources`. An unverified one gets a warning if it has no source. An `unavailable` game whose versions are all `local_build` entries gets no warning.
 - `genres` must be a non-empty list of names from the top-level `genres` list; `availability` must be `available` or `unavailable`; `available` needs at least one version; `unavailable` with versions gets a warning.
 - `port` must be true or false; `compatibility.status` must be one of the statuses above.
 - each `tools` entry needs `id`, `name`, an https `url`, `license` and `summary`; ids must be unique.
