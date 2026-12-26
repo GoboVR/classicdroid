@@ -185,7 +185,7 @@
       "release_year": 2010,
       "engine": "Java (custom Android engine; no native .so; inspected)",
       "era_note": "Released 2010-03-08 by Google engineer Chris Pruett as an open-source Android game (Apache-2.0). A real 2009-2013 classic.",
-      "notes": "Open source (Apache-2.0; original upstream source tree archived on Software Heritage, GitHub mirror masokotanga/ReplicaIsland). The F-Droid-style APK 1.4 is pure Java (no lib/ folder) but targets SDK 8 and minSdk 3, so Android 15 blocks the install. Recipe modernize raises targetSdk to 28 and sets exported=true; the code itself was not tested on Android 15.",
+      "notes": "Open source (Apache-2.0; original upstream source tree archived on Software Heritage, GitHub mirror masokotanga/ReplicaIsland). The F-Droid-style APK 1.4 is pure Java (no lib/ folder) but targets SDK 8 and minSdk 3, so Android 17 blocks the install. Recipe modernize raises targetSdk to 28 and sets exported=true; the code itself was not tested on Android 17.",
       "tags": [
         "open-source",
         "platformer",
@@ -269,7 +269,7 @@
       },
       "compatibility": {
         "status": "works",
-        "notes": "Confirmed by Gobo to run on the Samsung Galaxy S25 Ultra (Android 15, arm64-v8a only). arm64-v8a libraries are in the APK; targetSdk 35."
+        "notes": "Confirmed by Gobo to run on the Samsung Galaxy S25 Ultra (Android 17, arm64-v8a only). arm64-v8a libraries are in the APK; targetSdk 35."
       },
       "versions": [
         {
@@ -297,7 +297,7 @@
       "patch": {
         "recipe": "none",
         "steps": [],
-        "note": "No patch needed. Confirmed running on Android 15."
+        "note": "No patch needed. Confirmed running on Android 17."
       },
       "verified": true,
       "availability": "available",

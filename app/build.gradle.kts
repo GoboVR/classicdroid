@@ -11,12 +11,12 @@ android {
 
     defaultConfig {
         applicationId = "org.gobovr.classicdroid"
-        // Target: Samsung Galaxy S25 Ultra (Android 15, arm64-v8a only).
+        // Target: Samsung Galaxy S25 Ultra (Android 17, arm64-v8a only).
         // minSdk 26 covers Android 8+; targetSdk 36 is Android 16 (Android 14-17 range).
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.2.1"
     }
 
     signingConfigs {

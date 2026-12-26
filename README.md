@@ -10,7 +10,7 @@
 > **AI-assisted.** This project was written with an AI coding assistant and only lightly reviewed by a human. The app downloads and installs APKs and patches games, so a bug can install a wrong file, fail a hash check or change files in its app storage. Read the code and test it in a sandbox or on a spare phone first.
 
 An MIT-licensed Android app and packaging toolset for classic ~2009-2013 Android games on
-modern 64-bit-only phones, made for the **Samsung Galaxy S25 Ultra** (Android 15, arm64-v8a
+modern 64-bit-only phones, made for the **Samsung Galaxy S25 Ultra** (Android 17, arm64-v8a
 only, no 32-bit armeabi-v7a).
 
 - **Catalog:** one `catalog.json` with three preservation categories, game genres, real entries
@@ -156,7 +156,7 @@ it is used in ClassicDroid; it was built and tested in temp folders only.
 |---|---|---|
 | Direct URL | Shattered Pixel Dungeon, OpenTyrian, Andor's Trail, Replica Island (GitHub/F-Droid); Flappy Bird Android 15 port, Angry Birds Seasons ARM64, Angry Birds Star Wars ARM64, Angry Birds Star Wars II ARM64, Bad Piggies 2.3.6 (GitHub releases); Angry Birds Rio 2.6.13 ARM64 (community repo build, raw file in Rapetec's repo); Jetpack Joyride 1.3.5, Fruit Ninja 1.9.5 free (archive.org); arm32-revive originals Rio 2.6.13, Seasons 6.6.2, Space HD 2.2.14, Star Wars II 1.9.25, Rio 1.0.0, Star Wars II 1.9.25 Amazon and Doodle Jump SpongeBob 1.02 (archive.org) | App downloads the URL as is. The two 1.5.13 Star Wars versions and the two Seasons versions use the same version name with SD/HD or 4.1.1/6.6.2 labels. The Rio ARM64 entry is marked as a community repo build, not an official Rovio release. |
 | APKMirror page | Angry Birds 4.2.0, Rio 1.8.0, Seasons 3.2.0, Space 1.3.2, Bad Piggies 1.6.0, Cut the Rope 2.2.1, Flappy Bird 1.3, Doodle Jump 3.11.40, Paper Toss 2.1.1, Talking Ben 5.0.4.896 and 4.2.0.24; original 32-bit Classic 8.0.3, Seasons 3.1.1, Star Wars HD 1.5.13 and Stella 1.1.5 | App follows the variant page's download button to the download page, then reads the final `download.php`/`download-link` URL and downloads it with a Referer. The catalog stores the exact variant page and verified SHA-256; no API key is shipped. |
-| GitHub release assets | Paper Toss v1 (`paper-toss-v1-debug.apk`) and the arm32-revive built Rio output (`arm32-revive-rio-2.6.13.apk`) on `GoboVR/classicdroid` release `v0.3.0`; the ClassicDroid app APK itself is on release `v0.5.0` | Direct release URLs; the app checks SHA-256, package, version and ABIs like every other download. Import file stays as a fallback for both. The releases hold only built APKs, not GPL source. |
+| GitHub release assets | Paper Toss v1 (`paper-toss-v1-debug.apk`) and the arm32-revive built Rio output (`arm32-revive-rio-2.6.13.apk`) on `GoboVR/classicdroid` release `v0.3.0`; the ClassicDroid app APK itself is on release `v0.6.0` | Direct release URLs; the app checks SHA-256, package, version and ABIs like every other download. Import file stays as a fallback for both. The releases hold only built APKs, not GPL source. |
 | Uptodown | none | Download pages now use a Cloudflare Turnstile browser check, so Uptodown cannot be used for one-tap downloads. The resolver keeps a small plain-HTML fallback in case a plain page works later. |
 | Not used | APKCube, Aptoide, Uptodown downloads, store logins | APKCube and Uptodown put browser checks on downloads; Aptoide has no usable direct version for the missing packages; no account/login source was used. |
 
@@ -347,14 +347,18 @@ old signatures, and signs with v1 + v2 + v3.
 
 ## Status and what is not tested
 
-- Current release: `https://github.com/GoboVR/classicdroid/releases/tag/v0.5.0` (2026-12-26).
-  It adds the fresh app APK only: `classicdroid-release.apk`, 1,374,605 bytes, SHA-256
-  `f85802925a3f70f28e1fd745a1e057b3582d4b195a88cbeb0a611e8f86d6a73f`, app version 1.2.0
-  (versionCode 3), signed with the release key (`CN=ClassicDroid`), apksigner verifies v2
+- Current release: `https://github.com/GoboVR/classicdroid/releases/tag/v0.6.0` (2026-12-26).
+  It adds the fresh app APK only: `classicdroid-release.apk`, 1,374,611 bytes, SHA-256
+  `d75a156405e2e565325940fc52cfe1fda71d6f753277811bd5a21fae08c756e6`, app version 1.2.1
+  (versionCode 4), signed with the release key (`CN=ClassicDroid`), apksigner verifies v2
   and v3. Embedded `assets/catalog.json` is identical to `catalog.json` (38 games: 34
-  available, 4 unavailable; 1 tool with built output; 3 guides). It removes the four
+  available, 4 unavailable; 1 tool with built output; 3 guides). It updates the S25 Ultra
+  version text and catalog notes to Android 17.
+- Previous release `v0.5.0` (2026-12-26): `classicdroid-release.apk`, 1,374,605 bytes,
+  SHA-256 `f85802925a3f70f28e1fd745a1e057b3582d4b195a88cbeb0a611e8f86d6a73f`, app version
+  1.2.0 (versionCode 3), 38 games (34 available, 4 unavailable); removed the four
   APKPure-only entries and the "Import file only" path for versions with no download source.
-- Previous release `v0.4.0` (2026-12-26): `classicdroid-release.apk`, 1,376,586 bytes,
+- Earlier release `v0.4.0` (2026-12-26): `classicdroid-release.apk`, 1,376,586 bytes,
   SHA-256 `461159931e80cc14784d405bb6d36943b72628a10fafd07529ff9c3819cbbd09`, app version
   1.1.0 (versionCode 2), 42 games (34 available, 8 unavailable).
 - First public release on GitHub: `https://github.com/GoboVR/classicdroid` and
@@ -370,7 +374,7 @@ old signatures, and signs with v1 + v2 + v3.
   - `arm32-revive-rio-2.6.13.apk`: 51,176,203 bytes, SHA-256
     `37ec2c7738bf9c83ce49d252ee7b45e02d2c4cecd7d45cbf8edef474e6c939a3`.
   GPL source is not in the repo or the release; only built files are attached.
-- In-app downloading (2026-12-26, v0.5.0): sources are APKMirror, archive.org,
+- In-app downloading (2026-12-26, v0.6.0): sources are APKMirror, archive.org,
   direct links and GitHub release assets only. `Downloader.kt` saves to `filesDir/downloads`, resolves APKMirror and
   archive.org sources, checks size/SHA-256 and the APK manifest
   package/versionCode/versionName/ABIs before install, and keeps 32-bit-only files in

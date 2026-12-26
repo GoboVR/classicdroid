@@ -1,4 +1,4 @@
-# Patching classic APKs for arm64-only Android 15
+# Patching classic APKs for arm64-only Android 17
 
 Everything here runs on **your own copy** of a game. No game files are included.
 

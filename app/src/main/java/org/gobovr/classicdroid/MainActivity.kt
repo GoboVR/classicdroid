@@ -886,7 +886,7 @@ private fun DetailScreen(
         BadgeRow(game)
         Spacer(Modifier.height(12.dp))
 
-        Section("Compatibility with Galaxy S25 Ultra (Android 15, arm64-v8a only)") {
+        Section("Compatibility with Galaxy S25 Ultra (Android 17, arm64-v8a only)") {
             Text(Badges.compatLabel(game.compatibility.status), fontWeight = FontWeight.SemiBold)
             if (game.compatibility.notes.isNotBlank()) {
                 Spacer(Modifier.height(4.dp))
