@@ -66,6 +66,23 @@ object ShizukuInstaller {
         }
     }
 
+    /** Remove an installed app (all splits) for the current user. Emits Done on failure. */
+    suspend fun uninstall(context: Context, packageName: String): Boolean = withContext(Dispatchers.IO) {
+        try {
+            if (!Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+").matches(packageName)) {
+                error("Invalid package name: $packageName")
+            }
+            val result = runShell("pm uninstall '$packageName'")
+            if (!result.contains("Success")) {
+                error(result.trim().ifBlank { "pm uninstall failed" })
+            }
+            true
+        } catch (t: Throwable) {
+            InstallEvents.emit(InstallEvent.Done(false, "Shizuku uninstall failed: ${t.message}"))
+            false
+        }
+    }
+
     /** Shizuku 13.1.5 keeps newProcess private; call it through reflection (kept by proguard rules). */
     private fun newProcess(cmd: Array<String>): Process {
         val m = Shizuku::class.java.getDeclaredMethod(

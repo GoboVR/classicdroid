@@ -59,6 +59,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,9 +76,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import rikka.shizuku.Shizuku
+
+private const val APP_UPDATE_ID = "app-update"
 
 class MainActivity : ComponentActivity() {
     private val shizukuListener = Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
@@ -134,6 +142,21 @@ fun ClassicDroidApp(activity: ComponentActivity) {
     var expandedGuideId by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingImport by remember { mutableStateOf<ImportTarget?>(null) }
     var settingsTick by remember { mutableStateOf(0) }
+    var pendingUninstall by remember { mutableStateOf<Pair<Game, InstalledAppInfo>?>(null) }
+    var installed by remember { mutableStateOf<Map<String, InstalledAppInfo>>(emptyMap()) }
+    var installedTick by remember { mutableStateOf(0) }
+    var appUpdate by remember { mutableStateOf<AppUpdate?>(null) }
+    val updater = remember { AppUpdater(context) }
+    val installedApps = remember { InstalledApps(context) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) installedTick++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     val dark = when (themeMode) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
     val scheme = if (dark) darkColorScheme(
@@ -156,14 +179,29 @@ fun ClassicDroidApp(activity: ComponentActivity) {
             try { catalog = repo.refresh() } catch (_: Throwable) {}
         }
 
+        // Silent app update check on launch; never a dialog.
+        LaunchedEffect(Unit) {
+            try { appUpdate = updater.check() } catch (_: Throwable) {}
+        }
+
+        // Re-scan installed games when the catalog changes, after actions, or on resume.
+        LaunchedEffect(catalog, installedTick) {
+            installed = withContext(Dispatchers.IO) { installedApps.scan(catalog) }
+        }
+
         LaunchedEffect(Unit) {
             InstallEvents.flow.collect { ev ->
+                val wasAppUpdate = activeId == APP_UPDATE_ID
                 busy = false
                 status = ""
                 progress = 0f
                 activeId = null
                 settingsTick++
-                if (ev is InstallEvent.Done) snackbar.showSnackbar(ev.message)
+                installedTick++
+                if (ev is InstallEvent.Done) {
+                    if (ev.ok && wasAppUpdate) appUpdate = null
+                    snackbar.showSnackbar(ev.message)
+                }
             }
         }
 
@@ -177,6 +215,9 @@ fun ClassicDroidApp(activity: ComponentActivity) {
                     snackbar.showSnackbar("Could not load the catalog: ${t.message ?: "network error"}")
                 }
                 loading = false
+            }
+            scope.launch {
+                try { appUpdate = updater.check() } catch (_: Throwable) {}
             }
         }
 
@@ -193,7 +234,7 @@ fun ClassicDroidApp(activity: ComponentActivity) {
         fun prepareInstaller(): Boolean {
             if (!activity.packageManager.canRequestPackageInstalls()) {
                 scope.launch {
-                    snackbar.showSnackbar("Allow ClassicDroid to install apps, then press Install again.")
+                    snackbar.showSnackbar("Allow ClassicDroid to install apps, then try again.")
                     try {
                         activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                             Uri.parse("package:${activity.packageName}")))
@@ -203,7 +244,7 @@ fun ClassicDroidApp(activity: ComponentActivity) {
             }
             if (repo.shizukuEnabled && ShizukuInstaller.binderAlive() && !ShizukuInstaller.permitted()) {
                 ShizukuInstaller.requestPermission()
-                scope.launch { snackbar.showSnackbar("Allow Shizuku access, then press Install again.") }
+                scope.launch { snackbar.showSnackbar("Allow Shizuku access, then try again.") }
                 return false
             }
             return true
@@ -393,10 +434,87 @@ fun ClassicDroidApp(activity: ComponentActivity) {
             }
         }
 
+        fun startAppUpdate(update: AppUpdate) {
+            if (busy) return
+            if (!prepareInstaller()) return
+            busy = true
+            progress = 0f
+            activeId = APP_UPDATE_ID
+            scope.launch {
+                try {
+                    status = "Downloading ClassicDroid ${update.versionName}..."
+                    val file = updater.download(update) { done, total ->
+                        progress = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
+                    }
+                    status = "Checking SHA-256 and version..."
+                    val set = InstallSet(APP_UPDATE_ID, update.versionName, "apk", listOf(file))
+                    installVerified(set)
+                } catch (t: Throwable) {
+                    busy = false
+                    status = ""
+                    progress = 0f
+                    activeId = null
+                    report(t)
+                }
+            }
+        }
+
         val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             val target = pendingImport
             pendingImport = null
             if (uri != null && target != null) startImport(target, uri)
+        }
+
+        val uninstallLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            installedTick++
+        }
+
+        fun openInstalled(info: InstalledAppInfo) {
+            val pm = context.packageManager
+            val intent = pm.getLaunchIntentForPackage(info.packageName)
+                ?: pm.getLeanbackLaunchIntentForPackage(info.packageName)
+            if (intent == null) {
+                scope.launch { snackbar.showSnackbar("No launch screen found for ${info.packageName}.", withDismissAction = true) }
+                return
+            }
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                context.startActivity(intent)
+            } catch (t: Throwable) {
+                report(t)
+            }
+        }
+
+        fun launchSystemUninstall(info: InstalledAppInfo) {
+            try {
+                val intent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, Uri.parse("package:${info.packageName}"))
+                    .putExtra(Intent.EXTRA_RETURN_RESULT, true)
+                uninstallLauncher.launch(intent)
+            } catch (t: Throwable) {
+                report(t)
+            }
+        }
+
+        fun performShizukuUninstall(game: Game, info: InstalledAppInfo) {
+            if (busy) return
+            busy = true
+            progress = 0f
+            activeId = game.id
+            status = "Uninstalling ${game.title}..."
+            scope.launch {
+                val ok = ShizukuInstaller.uninstall(context, info.packageName)
+                if (ok) InstallEvents.emit(InstallEvent.Done(true, "Uninstalled ${game.title}"))
+            }
+        }
+
+        fun requestUninstall(game: Game, info: InstalledAppInfo) {
+            if (busy) return
+            val useShizuku = repo.shizukuEnabled && ShizukuInstaller.binderAlive() && ShizukuInstaller.permitted()
+            if (useShizuku) {
+                pendingUninstall = game to info
+            } else {
+                launchSystemUninstall(info)
+            }
         }
 
         fun chooseImport(target: ImportTarget) {
@@ -438,7 +556,7 @@ fun ClassicDroidApp(activity: ComponentActivity) {
                     actions = {
                         if (selectedId == null) {
                             IconButton(onClick = { refresh() }, enabled = !busy) {
-                                Icon(Icons.Default.Refresh, contentDescription = "Refresh catalog")
+                                Icon(Icons.Default.Refresh, contentDescription = "Refresh catalog and check for app update")
                             }
                         }
                         IconButton(onClick = {
@@ -456,19 +574,33 @@ fun ClassicDroidApp(activity: ComponentActivity) {
             Box(Modifier.fillMaxSize().padding(pad)) {
                 val game = catalog.games.firstOrNull { it.id == selectedId }
                 if (game != null) {
-                    val best = bestVersion(game)
                     val working = busy && activeId == game.id
+                    val installedInfo = installedApps.installedFor(game, installed)
                     GameDetail(
                         game = game,
                         busy = busy,
                         working = working,
                         status = status,
                         progress = progress,
+                        installed = installedInfo,
                         onInstall = { ver -> startInstall(game, ver) },
+                        onReinstall = { ver -> startInstall(game, ver) },
+                        onUninstall = { installedInfo?.let { info -> requestUninstall(game, info) } },
                         onImport = { ver -> chooseImport(downloader.importTarget(game, ver)) },
                     )
                 } else {
                     Column(Modifier.fillMaxSize()) {
+                        appUpdate?.let { update ->
+                            UpdateCard(
+                                update = update,
+                                installedVersion = BuildConfig.VERSION_NAME,
+                                busy = busy,
+                                working = busy && activeId == APP_UPDATE_ID,
+                                status = status,
+                                progress = progress,
+                                onUpdate = { startAppUpdate(update) },
+                            )
+                        }
                         Row(
                             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -553,14 +685,17 @@ fun ClassicDroidApp(activity: ComponentActivity) {
                                         val best = bestVersion(g)
                                         if (best != null && hasDownload(best)) {
                                             val working = busy && activeId == g.id
+                                            val installedInfo = installedApps.installedFor(g, installed)
                                             GameCard(
                                                 game = g,
                                                 best = best,
+                                                installed = installedInfo != null,
                                                 busy = busy,
                                                 working = working,
                                                 status = status,
                                                 progress = progress,
                                                 onOpen = { selectedId = g.id },
+                                                onOpenApp = { installedInfo?.let { openInstalled(it) } },
                                                 onInstall = { startInstall(g, best) },
                                             )
                                         }
@@ -625,12 +760,31 @@ fun ClassicDroidApp(activity: ComponentActivity) {
             }
         }
 
+        pendingUninstall?.let { (game, info) ->
+            AlertDialog(
+                onDismissRequest = { pendingUninstall = null },
+                title = { Text("Uninstall ${game.title}?") },
+                text = { Text("This removes ${info.packageName} and its saved data from this phone.") },
+                confirmButton = {
+                    TextButton(onClick = {
+                        pendingUninstall = null
+                        performShizukuUninstall(game, info)
+                    }) { Text("Uninstall") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingUninstall = null }) { Text("Cancel") }
+                },
+            )
+        }
+
         if (showSettings) {
             AlertDialog(
                 onDismissRequest = { showSettings = false },
                 title = { Text("Settings") },
                 text = {
                     Column {
+                        Text("ClassicDroid ${BuildConfig.VERSION_NAME} (versionCode ${BuildConfig.VERSION_CODE})", style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.height(12.dp))
                         Text("Catalog repo URL (catalog.json)", style = MaterialTheme.typography.labelLarge)
                         OutlinedTextField(
                             value = repoUrl,
@@ -716,6 +870,12 @@ private fun hasDownload(v: GameVersion): Boolean = !v.localBuild && (
 private fun bestVersion(game: Game): GameVersion? =
     game.versions.firstOrNull { hasDownload(it) } ?: game.versions.firstOrNull { !it.localBuild }
 
+/** The catalog version whose package matches the installed game (for Reinstall). */
+private fun versionForPackage(game: Game, packageName: String): GameVersion? {
+    val matching = game.versions.filter { it.packageName.ifBlank { game.`package` } == packageName }
+    return matching.firstOrNull { hasDownload(it) } ?: matching.firstOrNull()
+}
+
 private fun sourceNameForUrl(url: String): String {
     val u = try { java.net.URI(url) } catch (_: Throwable) { return "direct link" }
     val host = (u.host ?: "").lowercase()
@@ -785,14 +945,62 @@ private fun DownloadProgress(status: String, progress: Float) {
 }
 
 @Composable
+private fun UpdateCard(
+    update: AppUpdate,
+    installedVersion: String,
+    busy: Boolean,
+    working: Boolean,
+    status: String,
+    progress: Float,
+    onUpdate: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "ClassicDroid ${update.versionName} is available",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        "Installed ${installedVersion}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.defaultMinSize(minWidth = 8.dp))
+                Button(
+                    onClick = onUpdate,
+                    enabled = !busy,
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                    modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                ) {
+                    Text("Update", maxLines = 1)
+                }
+            }
+            if (working) {
+                Spacer(Modifier.height(8.dp))
+                DownloadProgress(status, progress)
+            }
+        }
+    }
+}
+
+@Composable
 private fun GameCard(
     game: Game,
     best: GameVersion,
+    installed: Boolean,
     busy: Boolean,
     working: Boolean,
     status: String,
     progress: Float,
     onOpen: () -> Unit,
+    onOpenApp: () -> Unit,
     onInstall: () -> Unit,
 ) {
     Card(
@@ -822,12 +1030,12 @@ private fun GameCard(
                 )
                 Spacer(Modifier.defaultMinSize(minWidth = 8.dp))
                 Button(
-                    onClick = onInstall,
+                    onClick = if (installed) onOpenApp else onInstall,
                     enabled = !busy,
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                 ) {
-                    Text("Download and install", maxLines = 1)
+                    Text(if (installed) "Open" else "Download and install", maxLines = 1)
                 }
             }
             if (working) {
@@ -845,7 +1053,10 @@ private fun GameDetail(
     working: Boolean,
     status: String,
     progress: Float,
+    installed: InstalledAppInfo?,
     onInstall: (GameVersion) -> Unit,
+    onReinstall: (GameVersion) -> Unit,
+    onUninstall: () -> Unit,
     onImport: (GameVersion) -> Unit,
 ) {
     val best = bestVersion(game)
@@ -867,6 +1078,55 @@ private fun GameDetail(
         if (working) {
             Spacer(Modifier.height(10.dp))
             DownloadProgress(status, progress)
+        }
+        installed?.let { info ->
+            val reinstallVer = versionForPackage(game, info.packageName) ?: best
+            Spacer(Modifier.height(12.dp))
+            Card(Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+                Column(Modifier.padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "Installed on this phone",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Tag("Installed")
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "${info.packageName} · v${info.versionName} (vc ${info.versionCode})",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                    )
+                    if (reinstallVer != null) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "Reinstall downloads ${reinstallVer.version} again, checks it, and installs over this copy.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { if (reinstallVer != null) onReinstall(reinstallVer) },
+                            enabled = !busy && reinstallVer != null && hasDownload(reinstallVer),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                        ) {
+                            Text("Reinstall")
+                        }
+                        OutlinedButton(
+                            onClick = onUninstall,
+                            enabled = !busy,
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                        ) {
+                            Text("Uninstall")
+                        }
+                    }
+                }
+            }
         }
         Spacer(Modifier.height(12.dp))
         if (best == null) {

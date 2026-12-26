@@ -5,6 +5,52 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Package visibility: detect installed games by package name (Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <package android:name="com.disney.WMW" />
+        <package android:name="com.dotgears.flappybird" />
+        <package android:name="com.ea.game.pvzfree_row" />
+        <package android:name="com.fingersoft.hillclimb" />
+        <package android:name="com.gpl.rpg.AndorsTrail" />
+        <package android:name="com.halfbrick.fruitninja" />
+        <package android:name="com.halfbrick.jetpackjoyride" />
+        <package android:name="com.imangi.templerun" />
+        <package android:name="com.imangi.templerun2" />
+        <package android:name="com.iscle.papertoss" />
+        <package android:name="com.kiloo.subwaysurf" />
+        <package android:name="com.lima.doodlejump" />
+        <package android:name="com.lmacka.opentyrian" />
+        <package android:name="com.mojang.minecraftpe" />
+        <package android:name="com.mtvn.SpongeBobDoodleJump" />
+        <package android:name="com.outfit7.talkingben" />
+        <package android:name="com.replica.replicaisland" />
+        <package android:name="com.rovio.BadPiggies" />
+        <package android:name="com.rovio.angrybirds" />
+        <package android:name="com.rovio.angrybirdsrio" />
+        <package android:name="com.rovio.angrybirdsrio100" />
+        <package android:name="com.rovio.angrybirdsseasons" />
+        <package android:name="com.rovio.angrybirdsseasons.port" />
+        <package android:name="com.rovio.angrybirdsseasons.port411" />
+        <package android:name="com.rovio.angrybirdsseasons311" />
+        <package android:name="com.rovio.angrybirdsspaceHD" />
+        <package android:name="com.rovio.angrybirdsstarwars.ads.iap" />
+        <package android:name="com.rovio.angrybirdsstarwarshd.premium.iap" />
+        <package android:name="com.rovio.angrybirdsstarwarsii.ads" />
+        <package android:name="com.rovio.angrybirdsstarwarsii.ads.amz" />
+        <package android:name="com.rovio.angrybirdsstella" />
+        <package android:name="com.sega.sonic1px" />
+        <package android:name="com.shatteredpixel.shatteredpixeldungeon" />
+        <package android:name="com.zeptolab.ctr.ads" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"

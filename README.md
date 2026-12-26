@@ -16,8 +16,8 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 
 ## Install the app
 
-- Latest APK: [classicdroid-release.apk v0.9.1](https://github.com/GoboVR/classicdroid/releases/download/v0.9.1/classicdroid-release.apk) (app 1.5.1, versionCode 8).
-- SHA-256: `b90408f025728d29651f64d33f8b1aac23fb797d45f412b477e7ed04aea42624`
+- Latest APK: [classicdroid-release.apk v0.10.0](https://github.com/GoboVR/classicdroid/releases/download/v0.10.0/classicdroid-release.apk) (app 1.6.0, versionCode 9).
+- SHA-256: `3f26eab07f7cbac94a52b3579a3b7d39c2d047475a93f619a8a3f17daccbc63a`
 - Over USB: `adb install -r classicdroid-release.apk`
 - Allow "Install unknown apps" on first install. InstallerX and the normal Android installer both work.
 - All builds are on the [GitHub releases page](https://github.com/GoboVR/classicdroid/releases).
@@ -30,6 +30,14 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 4. It installs through Shizuku when Shizuku is on and permitted, otherwise through Android's normal installer.
 5. Split bundles work. Archive.org zip downloads can name a member APK (used for Minecraft Pocket Edition); the app extracts the member before the hash check. A 32-bit file is checked and saved, not installed, because the S25 Ultra cannot run 32-bit code.
 6. **Import file** is only a fallback for Paper Toss v1 and the arm32-revive Rio output.
+7. Installed games are found by package name, including arm32-revive builds and per-version package overrides. An installed game's card button changes to **Open**. Tap the card for **Reinstall** and **Uninstall**.
+
+## In-app updates and installed games
+
+- **App updates:** On launch, and when you tap the catalog refresh button in the top bar, ClassicDroid reads the latest `GoboVR/classicdroid` GitHub release. A release includes an `update.json` asset and `classicdroid-release.apk`. If `version_code` in `update.json` is higher than the installed app's versionCode, a single **Update** card shows the new version (for example `ClassicDroid 1.6.0 is available`) with one **Update** button. It does not open a dialog or repeat prompts. Tapping **Update** downloads the APK, checks its size, SHA-256, package name and versionCode, then hands it to Shizuku or the normal Android installer. A failed check stops before install.
+- **Installed state:** The app scans package names from the current catalog, including every version's package override. It re-scans after launch, after install or uninstall events, and when you return to the app. The card's only main button is **Download and install** when the game is not installed and **Open** when it is installed. **Open** launches the installed package's launcher screen.
+- **Uninstall:** On an installed game's details page. If Shizuku is on, running and permitted, the app asks you to confirm once, then removes the whole app package (all splits, plus its saved data). Otherwise it opens Android's normal uninstall dialog. Revive builds use their normal package names, so they uninstall the same way.
+- **Reinstall:** On an installed game's details page. It downloads the catalog file for that installed package again, checks size, SHA-256, package, version and ABIs, and installs it over the existing copy. For an arm32-revive build whose signing key matches, this replaces it in place. If the installed copy has a different signing key (for example a publisher-signed original), Android rejects the install and the app shows the error. The card's main button stays **Open**; Reinstall and Uninstall are only behind a tap on the card.
 
 ## What is in the store
 
@@ -43,7 +51,7 @@ GitHub releases and a few direct links (F-Droid, GitHub raw).
 | Engine / native libraries | 24 | Arm64 classics from APKMirror and archive.org, including 11 arm32-revive APKs |
 
 Every game card has a working **Download and install** button and shows its source and version.
-The app also has a **Tools & guides** tab with three guides (including the new **Install guide**), plus search, category and Port/Original filters, and a light/dark theme. Release `v0.9.1` adds the Install guide and fixes Shizuku staging for single-APK games such as Minecraft Pocket Edition. The game list has no new cards or buttons.
+The app also has a **Tools & guides** tab with three guides (including the **Install guide**), plus search, category and Port/Original filters, and a light/dark theme. Release `v0.10.0` (app 1.6.0) adds in-app updates, installed-game detection with **Open**, and **Reinstall** / **Uninstall** in card details. Release `v0.9.1` added the Install guide and fixed Shizuku staging for single-APK games such as Minecraft Pocket Edition. The game list has no new cards or buttons.
 
 ## New arm64 classics (v0.9.0)
 
@@ -129,6 +137,24 @@ Needs JDK 17, Android SDK platform 36 and build-tools 36.x. Gradle comes from th
 The script creates a release key at `~/classicdroid-keys/` on first run (back it up), builds
 the APK and copies it to `dist/classicdroid-release.apk`. Run it on the laptop, not on
 `jarvis` (the server has little RAM). Without a release key, the build uses the debug key.
+
+Each GitHub release should include an `update.json` asset next to `classicdroid-release.apk` so
+installed apps can self-update:
+
+```json
+{
+  "package": "org.gobovr.classicdroid",
+  "version_name": "1.6.0",
+  "version_code": 9,
+  "release_tag": "v0.10.0",
+  "apk": "classicdroid-release.apk",
+  "sha256": "<64 lowercase hex>",
+  "size": 0
+}
+```
+
+Use the built APK's real SHA-256 and byte size. Releases without `update.json` are skipped by the
+updater. The updater also checks GitHub's asset `digest` when GitHub returns one.
 
 Useful commands:
 
