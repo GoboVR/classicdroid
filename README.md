@@ -16,8 +16,8 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 
 ## Install the app
 
-- Latest APK: [classicdroid-release.apk v0.9.0](https://github.com/GoboVR/classicdroid/releases/download/v0.9.0/classicdroid-release.apk) (app 1.5.0, versionCode 7).
-- SHA-256: `9f0841d7fa8f164ade9a4c6d326fe7ca6b87d0ea3f09ee53d68e7f256951710b`
+- Latest APK: [classicdroid-release.apk v0.9.1](https://github.com/GoboVR/classicdroid/releases/download/v0.9.1/classicdroid-release.apk) (app 1.5.1, versionCode 8).
+- SHA-256: `b90408f025728d29651f64d33f8b1aac23fb797d45f412b477e7ed04aea42624`
 - Over USB: `adb install -r classicdroid-release.apk`
 - Allow "Install unknown apps" on first install. InstallerX and the normal Android installer both work.
 - All builds are on the [GitHub releases page](https://github.com/GoboVR/classicdroid/releases).
@@ -43,8 +43,7 @@ GitHub releases and a few direct links (F-Droid, GitHub raw).
 | Engine / native libraries | 24 | Arm64 classics from APKMirror and archive.org, including 11 arm32-revive APKs |
 
 Every game card has a working **Download and install** button and shows its source and version.
-The app also has a **Tools & guides** tab with two guides, plus search, category and
-Port/Original filters, and a light/dark theme.
+The app also has a **Tools & guides** tab with three guides (including the new **Install guide**), plus search, category and Port/Original filters, and a light/dark theme. Release `v0.9.1` adds the Install guide and fixes Shizuku staging for single-APK games such as Minecraft Pocket Edition. The game list has no new cards or buttons.
 
 ## New arm64 classics (v0.9.0)
 

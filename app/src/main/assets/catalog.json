@@ -2273,6 +2273,26 @@
   ],
   "guides": [
     {
+      "id": "install-guide",
+      "title": "Install guide",
+      "url": "https://github.com/GoboVR/classicdroid#install-the-app",
+      "summary": "How to allow installs, how Shizuku helps, what to do when Android asks about unknown apps, and what to remove before a revive build.",
+      "needs": [
+        "ClassicDroid 1.5.1 or newer on the phone",
+        "Optional: Shizuku installed and running for silent installs"
+      ],
+      "steps": [
+        "Open ClassicDroid, pick a game, then tap Download and install. On the first install, Android asks for permission to install unknown apps.",
+        "If Android asks about unknown apps, tap Settings, allow Install unknown apps for ClassicDroid, then return to ClassicDroid and tap Download and install again. If no prompt appears, open Settings > Apps > ClassicDroid > Install unknown apps and turn it on.",
+        "If Android warns that apps from this source are blocked, allow this source for ClassicDroid and tap Install anyway. You do not need to turn off Play Protect for other apps.",
+        "Shizuku is optional. If Shizuku is installed, running and enabled in ClassicDroid Settings, the app can install without the Android dialog. Open Shizuku and allow ClassicDroid when it asks. Without Shizuku, the normal Android installer works.",
+        "Split games (Temple Run, Temple Run 2, Bad Piggies, Plants vs. Zombies Free) download as one bundle. ClassicDroid sends the base APK, the arm64 split and any data splits to the installer together. Do not unzip or install them by hand. Minecraft Pocket Edition downloads a zip and the app extracts the arm64 APK before the check.",
+        "Before you install an arm32-revive build, uninstall the Google Play or publisher copy of the same game. Revive builds use a different signing key (CN=ab-port), so Android blocks the update. Uninstalling removes that app's saved data.",
+        "If Android says App not installed or the package conflicts with an existing package, uninstall the older copy of that game, then tap Download and install again."
+      ],
+      "note": "Every download is checked before install: size, SHA-256, package, version and ABIs. A failed check stops before the Android install dialog opens. This guide is also in the README."
+    },
+    {
       "id": "angry-birds-rio-arm64-build",
       "title": "Angry Birds Rio 2.6.13 ARM64: community repo build status",
       "url": "https://github.com/Rapetec/angry-birds-rio-android-port",

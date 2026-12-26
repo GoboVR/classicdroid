@@ -40,20 +40,19 @@ object ShizukuInstaller {
         val dir = "/data/local/tmp/classicdroid-" + System.currentTimeMillis()
         try {
             runShell("mkdir -p '$dir'")
-            val remote = ArrayList<String>()
+            val staged = ArrayList<Pair<String, File>>()
             for (file in set.splits) {
-                val base = if (set.kind == "bundle") file.name else "base.apk"
-                val safe = base.replace(Regex("[^A-Za-z0-9._-]"), "_")
+                val raw = if (set.kind == "bundle") file.name else "base.apk"
+                val safe = raw.replace(Regex("[^A-Za-z0-9._-]"), "_")
                 writeRemote("$dir/$safe", file)
-                remote.add(safe)
+                staged.add(safe to file)
             }
             val create = runShell("pm install-create -r -i '${context.packageName}'")
             val id = Regex("\\[(\\d+)]").find(create)?.groupValues?.get(1)
                 ?: error("pm install-create failed: ${create.trim()}")
-            for (name in remote) {
+            for ((name, file) in staged) {
                 val path = "$dir/$name"
-                val localSize = set.splits.first { (it.name == if (set.kind == "bundle") name else "base.apk") }.length()
-                val r = runShell("pm install-write -S $localSize $id '$name' '$path'")
+                val r = runShell("pm install-write -S ${file.length()} $id '$name' '$path'")
                 if (!r.contains("Success")) error("pm install-write failed: ${r.trim()}")
             }
             val commit = runShell("pm install-commit $id")
