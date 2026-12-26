@@ -13,8 +13,8 @@
 ```
 
 Top-level `tools` is optional. It lists guides and tools that are not games (for example
-`arm32-revive`, a GPL-3.0 tool that runs 32-bit APKs). The app shows them under "Tools and
-guides (not games)" when no category or genre filter is active. Each `Tool` needs `id`, `name`,
+`arm32-revive`, a GPL-3.0 tool that runs 32-bit APKs). The app shows tools and guides in their
+own **Tools & guides** tab, separate from the game list. Each `Tool` needs `id`, `name`,
 `url` (https), `license` and `summary`, and may have `note`. A tool may also have an `output`
 object with file facts for an APK built locally from the tool (for example arm32-revive):
 `file` (must end in `.apk`), `sha256` (64 hex), `size`, `package`, `version`, optional
@@ -25,7 +25,7 @@ URL for the built APK) and `local_build` (true means no public download link; fa
 Top-level `guides` is optional. It holds build-it-yourself steps for entries that cannot be
 downloaded by the app. Each `Guide` needs `id`, `title`, an https `url`, `summary`, a non-empty
 `needs` list and a non-empty `steps` list, and may have `note`. Guides are shown in the same
-"Tools and guides (not games)" section of the app.
+**Tools & guides** tab of the app.
 
 Each `Game`:
 
@@ -35,8 +35,8 @@ Each `Game`:
 | `title` | string | Display name. |
 | `package` | string | Android package id, or `""` if not verified. |
 | `category` | 1, 2 or 3 | Preservation category: 1 = community port/open source, 2 = pure Java classic, 3 = engine/native. Shown as browsable sections in the app. |
-| `genres` | string[] | Game genres (for example `["Puzzle", "Strategy"]`), values from the top-level `genres` list. Used by the genre filter in the app. Keep the preservation `category` too. |
-| `availability` | `available` or `unavailable` | `available` = at least one version has a verified download source. `unavailable` = no working source was found; the entry stays in the catalog for history. An unavailable entry has no versions, or only `local_build` versions. |
+| `genres` | string[] | Game genres (for example `["Puzzle", "Strategy"]`), values from the top-level `genres` list. Used by search in the app. Keep the preservation `category` too. |
+| `availability` | `available` or `unavailable` | `available` = at least one version has a verified download source. `unavailable` = no working source was found. The current catalog has no unavailable entries: every game has a one-tap download. |
 | `port` | bool (optional, default false) | True for a community port, rebuild or source port of a classic. The app shows a **Port** or **Original** badge and has a Ports / Originals filter. |
 | `release_year` | int or null | Original release year, or `null` if not verified. |
 | `engine` | string | Framework: AndEngine, LibGDX, SDL2, pure Java, native, ... |
@@ -67,7 +67,7 @@ Each `Version`:
 | `min_sdk`, `target_sdk` | int or null | From the manifest. |
 | `splits` | int | Number of APKs inside a bundle (0 for single APK). |
 | `verified` | bool | True when we downloaded and checked this exact file. |
-| `local_build` | bool (optional, default false) | True for an APK built locally from someone else's source that is not redistributed. Such a version has no `url` or `sources`; the app shows an **Import file** button so the user can pick the local APK from the phone, and checks its SHA-256, size, package, versionCode/versionName and ABIs before installing. The game stays `availability: unavailable` because the app cannot download it. |
+| `local_build` | bool (optional, default false) | Legacy flag for an APK built locally from someone else's source that is not redistributed. No current entry uses it, and the app has no Import-file-only game path. |
 | `import_fallback` | bool (optional, default false) | True when a downloadable version should also offer **Import file** as a fallback (for example Paper Toss v1). It does not replace a download source: a version with no `url` or `sources` and no `local_build` must not use it. |
 | `note` | string | Source of the hash, caveats. |
 
@@ -85,7 +85,7 @@ Rules checked by `python3 tools/classicdroid.py lint`:
 ## How the app downloads and checks a file
 
 - Files are saved in the app-owned private folder `filesDir/downloads/<game-id>/`, not in shared storage. Progress and byte counts are shown in the UI; Settings lists saved APKs with a Share button.
-- Each game card, version card and tool card shows the source name before the button (**APKMirror**, **archive.org**, **GitHub release**, **F-Droid**, or **Import file**).
+- Each game card and tool card shows the source name before the button (**APKMirror**, **archive.org**, **GitHub release**, **F-Droid**, or **Import file**). Game cards show the name, Port/Original badge, source of the best version and **Download and install**. Older versions and notes are on the details page.
 - The Downloader tries the catalog `url` and then each `sources` entry, resolving APKMirror/Uptodown links at runtime. If one source fails, it records the reason and tries the next; if all fail it shows the collected errors.
 - A finished download must match the catalog `size` and `sha256` exactly, or it is deleted from the candidate list and the error is shown. The app then checks that the file is a real APK (ZIP + `AndroidManifest.xml` readable by Android), that its package, versionCode and versionName match the catalog (per-version `package` override if present), and that its native ABIs match the catalog `abis` (bundle: selected splits; a bundle with no arm64 split keeps all splits so the whole 32-bit original is checked and saved). Any mismatch stops before the installer is opened.
 - Pure Java or arm64/x86_64-compatible files are handed to Shizuku when it is enabled and permitted, otherwise to the normal Android installer. Files with only 32-bit native code (including `needs_arm32_revive` originals) are verified and kept in the downloads folder with a clear message; the S25 Ultra cannot install them directly.

@@ -304,43 +304,6 @@
       "port": true
     },
     {
-      "id": "open-flappybird",
-      "title": "OpenFlappyBird (source only)",
-      "package": "",
-      "category": 1,
-      "release_year": 2014,
-      "engine": "AndEngine",
-      "era_note": "Open-source Flappy Bird clone by deano2390, GitHub repo created 2014-07-16.",
-      "notes": "WTFPL-licensed AndEngine source, but the repo has no release APK and no verified arm64 build. Kept as a source reference for category 1; build it yourself if you want an APK. Not in the download list. Marked unavailable: source code only, no APK release.",
-      "tags": [
-        "open-source",
-        "flappy-bird",
-        "andengine",
-        "source-only"
-      ],
-      "source": {
-        "upstream": "https://github.com/deano2390/OpenFlappyBird",
-        "download_page": "https://github.com/deano2390/OpenFlappyBird",
-        "license": "WTFPL"
-      },
-      "compatibility": {
-        "status": "unverified",
-        "notes": "No APK release found and no arm64 build verified. AndEngine itself is pure Java, so a rebuilt version could run on arm64."
-      },
-      "versions": [],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": "Source only."
-      },
-      "verified": false,
-      "genres": [
-        "Arcade",
-        "Casual"
-      ],
-      "availability": "unavailable"
-    },
-    {
       "id": "doodle-jump",
       "title": "Doodle Jump (classic)",
       "package": "com.lima.doodlejump",
@@ -466,43 +429,6 @@
       "availability": "available"
     },
     {
-      "id": "robo-defense",
-      "title": "Robo Defense (classic)",
-      "package": "com.magicwach.rdefense",
-      "category": 2,
-      "release_year": 2009,
-      "engine": "Java (reported; .so not verified by us)",
-      "era_note": "Android release 2009-09-16 (GameFAQs), one of the earliest Android tower-defense games.",
-      "notes": "No verified free download source found for the paid package com.magicwach.rdefense on 2026-12-25 (not on APKMirror or archive.org; the game is paid on Google Play). Marked unavailable.",
-      "tags": [
-        "pure-java",
-        "tower-defense",
-        "classic",
-        "unverified"
-      ],
-      "source": {
-        "upstream": "",
-        "download_page": "https://gamefaqs.gamespot.com/android/975388-robo-defense/data",
-        "license": "Commercial (original); not open source"
-      },
-      "compatibility": {
-        "status": "unavailable",
-        "notes": "No download source for the paid package."
-      },
-      "versions": [],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": ""
-      },
-      "verified": false,
-      "genres": [
-        "Tower Defense",
-        "Strategy"
-      ],
-      "availability": "unavailable"
-    },
-    {
       "id": "flappy-bird-1.3",
       "title": "Flappy Bird 1.3 (original)",
       "package": "com.dotgears.flappybird",
@@ -586,7 +512,7 @@
       "release_year": null,
       "engine": "Rovio native C++ (armeabi/armeabi-v7a/x86)",
       "era_note": "Classic Rovio build from the echo-show-launcher catalog. Exact release date not verified.",
-      "notes": "From GoboVR/echo-show-launcher: SHA-256 there is 84c1aef882c7439307bc452a647c5f2c898b5b34ac376042961741c619d08632. APKMirror lists armeabi, armeabi-v7a and x86 only, so there is no arm64 code: this build cannot run on the S25 Ultra. Kept for preservation and for the Echo Show. Recipe echo-angrybirds nops the Play billing bindService call that crashes with targetSdk 26, raises targetSdk to 26 and adds max_aspect 2.4. Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. ARM64 port listed separately: angry-birds-classic-arm64 (builder only, no ready APK). This 32-bit entry stays as history.",
+      "notes": "From GoboVR/echo-show-launcher: SHA-256 there is 84c1aef882c7439307bc452a647c5f2c898b5b34ac376042961741c619d08632. APKMirror lists armeabi, armeabi-v7a and x86 only, so there is no arm64 code: this build cannot run on the S25 Ultra. Kept for preservation and for the Echo Show. Recipe echo-angrybirds nops the Play billing bindService call that crashes with targetSdk 26, raises targetSdk to 26 and adds max_aspect 2.4. Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. This 32-bit entry stays as history.",
       "tags": [
         "native-32bit",
         "2010s",
@@ -1208,45 +1134,6 @@
         "Casual"
       ],
       "availability": "available"
-    },
-    {
-      "id": "angry-birds-classic-arm64",
-      "title": "Angry Birds Classic 1.4.2 (ARM64 port, build it yourself)",
-      "package": "",
-      "category": 1,
-      "release_year": 2026,
-      "engine": "Reconstructed Rovio runtime + original game data (AArch64)",
-      "genres": [
-        "Puzzle",
-        "Strategy"
-      ],
-      "port": true,
-      "era_note": "Community ARM64 reconstruction of Angry Birds Classic 1.4.2 (2009) by WhiteMsf (repo 2026). Needs your own original 1.4.2 (142) APK to build.",
-      "notes": "License: MIT, scoped. LICENSE.md excludes Rovio game code and assets and the vendored Lua/Box2D sources (they keep their own licenses). No ready APK: release builder-preview-v0.1.1 has a Windows builder only. AngryBirds-ARM64-Builder-Preview.zip is 30,583,936 bytes, sha256 2bceadd1ab8c5e3c388f2254af6713fcd45d356c49b6a69afa3bc370492d348a; it matches the release .sha256 file (verified 2026-12-25). The builder needs 64-bit Windows, Java 17+, Android SDK Platform 35 and Build Tools 35.0.0, and your own original Angry Birds 1.4.2 (142) APK with sha256 2524167c113d967c5efd40640387482201a14c06124f70f2d1700fff1839d5ed. See the guide 'Build Angry Birds Classic 1.4.2 ARM64 on Windows' in the app for the exact steps. The output package is dev.angryarm64.stage24 and it is arm64-v8a only. Marked unavailable because there is no ready APK for ClassicDroid to install.",
-      "tags": [
-        "community-port",
-        "arm64",
-        "build-it-yourself",
-        "preview",
-        "angry-birds"
-      ],
-      "source": {
-        "upstream": "https://github.com/WhiteMsf/angry-birds-arm64",
-        "download_page": "https://github.com/WhiteMsf/angry-birds-arm64/releases/tag/builder-preview-v0.1.1",
-        "license": "MIT (scoped; excludes game assets and code)"
-      },
-      "compatibility": {
-        "status": "needs_build",
-        "notes": "No ready APK. The Windows builder makes an arm64-v8a APK (package dev.angryarm64.stage24) from your own original Angry Birds 1.4.2 (142) APK. See the guide in the app. Output not built or tested by us. The 32-bit Angry Birds 4.2.0 entry stays as history."
-      },
-      "versions": [],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": "Build with the upstream Windows builder; no ClassicDroid patch needed."
-      },
-      "verified": false,
-      "availability": "unavailable"
     },
     {
       "id": "angry-birds-seasons-arm64",
@@ -2327,46 +2214,6 @@
       },
       "verified": true,
       "availability": "available"
-    },
-    {
-      "id": "angry-birds-star-wars-ii-2.1-arm32",
-      "title": "Angry Birds Star Wars II rework v2.1 (32-bit original, arm32-revive)",
-      "package": "angrybirds_starwars2v2.v1",
-      "category": 3,
-      "release_year": null,
-      "engine": "Rovio native C++ (32-bit fan rework)",
-      "genres": [
-        "Puzzle",
-        "Strategy"
-      ],
-      "port": false,
-      "era_note": "Fan rework v2.1 of Angry Birds Star Wars II, a YouTuber's mod of 1.8.1 sent by a forum user. Needed by the arm32-revive profile games/star-wars-ii-2.1.",
-      "notes": "No public source found on 2026-12-26. The exact rework APK (original/AB_StarWars2_v2.1.apk, 113,273,257 bytes, package angrybirds_starwars2v2.v1, versionCode 1811, version 2.1, guest lib libAngryBirdsStarWarsII.so sha256 9da07e01...04f3ef) is a private forum file. APKMirror and archive.org have no package angrybirds_starwars2v2.v1. archive.org item absw-2-v-2.0 is Star Wars II 1.8.1 premium (package com.rovio.angrybirdsstarwarsii.premium, different package and guest lib), and the v2.1 7z item is the PC game, not an APK. This entry stays unavailable until a verified public file exists.",
-      "tags": [
-        "original",
-        "32-bit",
-        "arm32-revive",
-        "angry-birds",
-        "star-wars-ii",
-        "rework"
-      ],
-      "source": {
-        "upstream": "",
-        "download_page": "https://github.com/ShredRum/arm32-revive",
-        "license": "Fan rework; not redistributed. For personal use with arm32-revive."
-      },
-      "compatibility": {
-        "status": "unavailable",
-        "notes": "No public download source. The arm32-revive profile needs the forum user file AB_StarWars2_v2.1.apk (113,273,257 bytes, package angrybirds_starwars2v2.v1, versionCode 1811); it is not on APKMirror or archive.org. No verified hash is in the catalog, so Import file is not offered for this entry."
-      },
-      "versions": [],
-      "patch": {
-        "recipe": "none",
-        "steps": [],
-        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
-      },
-      "verified": false,
-      "availability": "unavailable"
     }
   ],
   "genres": [
@@ -2409,27 +2256,6 @@
     }
   ],
   "guides": [
-    {
-      "id": "angry-birds-classic-arm64-build",
-      "title": "Build Angry Birds Classic 1.4.2 ARM64 on Windows",
-      "url": "https://github.com/WhiteMsf/angry-birds-arm64",
-      "summary": "The upstream release is a Windows builder, not an APK. It needs your own original Angry Birds Classic 1.4.2 (142) APK and a 64-bit Windows PC.",
-      "needs": [
-        "Original Angry Birds Classic 1.4.2 APK, versionCode 142, sha256 2524167c113d967c5efd40640387482201a14c06124f70f2d1700fff1839d5ed",
-        "64-bit Windows PC",
-        "Java 17 or newer JDK",
-        "Android SDK Platform 35 and Build Tools 35.0.0"
-      ],
-      "steps": [
-        "On the release page builder-preview-v0.1.1, download AngryBirds-ARM64-Builder-Preview.zip and AngryBirds-ARM64-Builder-Preview.zip.sha256.",
-        "Check that the ZIP SHA-256 is 2bceadd1ab8c5e3c388f2254af6713fcd45d356c49b6a69afa3bc370492d348a.",
-        "Extract the ZIP and run AngryBirdsArm64Builder.exe. Windows may show a warning because the file is unsigned.",
-        "Select your original 1.4.2 (142) APK and a new output path, then press Build ARM64 APK.",
-        "The builder rejects any other APK. The result is package dev.angryarm64.stage24 with arm64-v8a only.",
-        "Copy the result to the S25 Ultra and install it. If Android refuses to update an older copy, uninstall the old copy first; that removes its app data."
-      ],
-      "note": "ClassicDroid does not have a ready APK for this entry. The builder does not upload game data and keeps the original APK unchanged. It was not built by us: we have no original 1.4.2 APK and no Windows PC. The generated app is a debug-style preview port, not an official Rovio app."
-    },
     {
       "id": "angry-birds-rio-arm64-build",
       "title": "Angry Birds Rio 2.6.13 ARM64: community repo build status",

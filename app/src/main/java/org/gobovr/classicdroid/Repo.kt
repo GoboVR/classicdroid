@@ -33,14 +33,9 @@ class Repo(private val context: Context) {
         return json.decodeFromString(Catalog.serializer(), text)
     }
 
+    /** Start from the catalog bundled in this APK, so removed entries never come back from an old cache. */
     suspend fun loadCachedOrBundled(): Catalog = withContext(Dispatchers.IO) {
-        try {
-            if (cacheFile.isFile) {
-                json.decodeFromString(Catalog.serializer(), cacheFile.readText())
-            } else loadBundled()
-        } catch (t: Throwable) {
-            loadBundled()
-        }
+        loadBundled()
     }
 
     /** Fetch catalog.json from the repo URL. Saves it as the cache on success. */

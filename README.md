@@ -16,8 +16,8 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 
 ## Install the app
 
-- Latest APK: [classicdroid-release.apk v0.6.0](https://github.com/GoboVR/classicdroid/releases/download/v0.6.0/classicdroid-release.apk) (app 1.2.1, versionCode 4).
-- SHA-256: `d75a156405e2e565325940fc52cfe1fda71d6f753277811bd5a21fae08c756e6`
+- Latest APK: [classicdroid-release.apk v0.7.0](https://github.com/GoboVR/classicdroid/releases/download/v0.7.0/classicdroid-release.apk) (app 1.3.0, versionCode 5).
+- SHA-256: `97ca1b1bb214ac6a3d602c66574891d44ac0b1cc1cdc34f7c0e9dc158ff77f67`
 - Over USB: `adb install -r classicdroid-release.apk`
 - Allow "Install unknown apps" on first install. InstallerX and the normal Android installer both work.
 - All builds are on the [GitHub releases page](https://github.com/GoboVR/classicdroid/releases).
@@ -29,22 +29,21 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 3. It checks size, SHA-256, package name, version and ABIs. A wrong file stops before install.
 4. It installs through Shizuku when Shizuku is on and permitted, otherwise through Android's normal installer.
 5. Split bundles work. A 32-bit file is checked and saved, not installed, because the S25 Ultra cannot run 32-bit code.
-6. **Import file** is only a fallback for Paper Toss v1 and the arm32-revive Rio output. A missing file shows "No download source yet".
+6. **Import file** is only a fallback for Paper Toss v1 and the arm32-revive Rio output.
 
 ## What is in the store
 
-The catalog has **38 games: 34 downloadable and 4 unavailable**. Sources are APKMirror,
-archive.org, GitHub releases and a few direct links (F-Droid, GitHub raw).
+The catalog has **34 games, all downloadable**. Sources are APKMirror, archive.org,
+GitHub releases and a few direct links (F-Droid, GitHub raw).
 
 | Category | Games | What it has |
 |---|---:|---|
-| Community ports and open source | 12 | Open source games, community ARM64 ports, build guides |
-| Pure Java classics | 4 | No native `.so` files; old Java games |
-| Engine / native libraries | 22 | AndEngine, SDL, Unity and C++ games, plus original 32-bit APKs for arm32-revive |
+| Community ports and open source | 10 | Open source games and community ARM64 ports |
+| Pure Java classics | 3 | No native `.so` files; old Java games |
+| Engine / native libraries | 21 | AndEngine, SDL, Unity and C++ games, plus original 32-bit APKs for arm32-revive |
 
-Unavailable (4): OpenFlappyBird (source only), Robo Defense (paid package, no free link),
-Angry Birds Classic 1.4.2 ARM64 (builder guide only) and Angry Birds Star Wars II rework v2.1
-(private forum APK). The app also has three guides and Port/Original, genre and search filters.
+Every game card has a working **Download and install** button. The app also has a **Tools & guides**
+tab with two guides, plus search, category and Port/Original filters, and a light/dark theme.
 
 ## arm32-revive
 
@@ -60,12 +59,12 @@ source is in this MIT repo.
 | Angry Birds Seasons | 6.6.2, 3.1.1 |
 | Angry Birds Space HD | 2.2.14 |
 | Angry Birds Star Wars HD | 1.5.13 |
-| Angry Birds Star Wars II | 1.9.25 (Amazon), 2.1 |
+| Angry Birds Star Wars II | 1.9.25, 1.9.25 (Amazon) |
 | Angry Birds Stella | 1.1.5 |
 | Doodle Jump SpongeBob SquarePants | 1.02 |
 
-Eleven matching original 32-bit APKs are downloadable in the app. The Star Wars II 2.1 profile
-needs a private forum APK and is unavailable. Each game needs its own matching original APK.
+Eleven matching original 32-bit APKs are downloadable in the app. Each game needs its own
+matching original APK.
 
 ## Build it yourself
 
