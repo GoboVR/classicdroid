@@ -1,0 +1,2786 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-26",
+  "categories": {
+    "1": "Community ports and open source: native arm64-v8a or pure Java builds maintained by the community.",
+    "2": "Pure Java / Dalvik classics: zero native .so files; need manifest patches (targetSdk 28, exported) and v2/v3 signing.",
+    "3": "Engine-dependent / native libraries: AndEngine, LibGDX, SDL and Unity/C++ titles. Some have arm64 .so files; 32-bit-only titles cannot run on the S25 Ultra."
+  },
+  "games": [
+    {
+      "id": "shattered-pixel-dungeon",
+      "title": "Shattered Pixel Dungeon",
+      "package": "com.shatteredpixel.shatteredpixeldungeon",
+      "category": 1,
+      "release_year": 2014,
+      "engine": "LibGDX",
+      "era_note": "Community roguelike continuation of Pixel Dungeon (2012). The GitHub repo was created 2014-07-31, so this is a post-2013 community project.",
+      "notes": "Open source (GPL-3.0-only). The Android APK ships arm64-v8a, armeabi-v7a, x86 and x86_64 libgdx.so files; Android picks arm64-v8a on the S25 Ultra. No patch needed. The -Android.apk build is the F-Droid/free build (no Google Play services).",
+      "tags": [
+        "open-source",
+        "roguelike",
+        "libgdx",
+        "arm64"
+      ],
+      "source": {
+        "upstream": "https://github.com/00-Evan/shattered-pixel-dungeon",
+        "download_page": "https://github.com/00-Evan/shattered-pixel-dungeon/releases",
+        "license": "GPL-3.0-only"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "arm64-v8a libraries are in the APK. targetSdk 37, minSdk 21. No patch needed. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "4.0.4",
+          "version_code": 937,
+          "date": "2026-12-17",
+          "file": "ShatteredPD-v4.0.4-Android.apk",
+          "url": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.4/ShatteredPD-v4.0.4-Android.apk",
+          "sha256": "04660408c27e9bcb8d30f209d08c18d830aea172b63a382ad48647658c2e7eba",
+          "size": 30575830,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86",
+            "x86_64"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 37,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded 2026-12-25; SHA-256, size, ABIs and manifest read from the file with aapt2 and apkpatch."
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed. If you want an arm64-only APK, recipe arm64-lib-swap drops the 32-bit lib folders."
+      },
+      "verified": true,
+      "genres": [
+        "RPG",
+        "Strategy"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "opentyrian",
+      "title": "OpenTyrian (Android port)",
+      "package": "com.lmacka.opentyrian",
+      "category": 1,
+      "release_year": null,
+      "engine": "SDL2",
+      "era_note": "Open-source port of the 1995 shooter Tyrian. This Android port (lmacka/opentyrian) is from 2026, not 2009-2013, but it is a native arm64 way to play the classic.",
+      "notes": "Open source (GPL-2.0-or-later for the port and upstream; SDL2/SDL2_net have their own licenses). The APK contains arm64-v8a, armeabi-v7a and x86_64 libSDL2.so, libSDL2_net.so and libmain.so. Git tag is v0.3.0-android; the manifest versionName is 2.1.20221123-android6 (versionCode 6).",
+      "tags": [
+        "open-source",
+        "shooter",
+        "sdl2",
+        "arm64"
+      ],
+      "source": {
+        "upstream": "https://github.com/lmacka/opentyrian",
+        "download_page": "https://github.com/lmacka/opentyrian/releases",
+        "license": "GPL-2.0-or-later"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "arm64-v8a libraries are in the APK. targetSdk 34, minSdk 21. No patch needed. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "0.3.0-android",
+          "version_code": 6,
+          "date": "2026-04-17",
+          "file": "OpenTyrian-release.apk",
+          "url": "https://github.com/lmacka/opentyrian/releases/download/v0.3.0-android/OpenTyrian-release.apk",
+          "sha256": "51ec4975a87bd130489fa8f2148574efff6c59fed934661ccbb6d215ccb3234d",
+          "size": 7289322,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 34,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded 2026-12-25; SHA-256, size, ABIs and manifest read from the file."
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed."
+      },
+      "verified": true,
+      "genres": [
+        "Shooter",
+        "Action"
+      ],
+      "availability": "available",
+      "port": true
+    },
+    {
+      "id": "andors-trail",
+      "title": "Andor's Trail",
+      "package": "com.gpl.rpg.AndorsTrail",
+      "category": 1,
+      "release_year": null,
+      "engine": "Pure Java Android (no native .so; inspected)",
+      "era_note": "Long-running open-source Android RPG. Original release year not re-verified here; the project started before 2013 and is still updated (v0.8.19 released 2026-11-11).",
+      "notes": "Code is GPL-2.0-only, but F-Droid warns that some game content/assets are not freely licensed. The APK has no lib/ folder (pure Java), so it runs on arm64-only phones without any .so files. targetSdk 37, minSdk 21.",
+      "tags": [
+        "open-source",
+        "rpg",
+        "pure-java"
+      ],
+      "source": {
+        "upstream": "https://github.com/AndorsTrailRelease/andors-trail",
+        "download_page": "https://github.com/AndorsTrailRelease/andors-trail/releases",
+        "license": "GPL-2.0-only (code); some assets are not free"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "No native code, targetSdk 37. No patch needed. Not yet installed on an S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "0.8.19",
+          "version_code": 91,
+          "date": "2026-11-11",
+          "file": "AndorsTrail_v0.8.19.apk",
+          "url": "https://github.com/AndorsTrailRelease/andors-trail/releases/download/v0.8.19/AndorsTrail_v0.8.19.apk",
+          "sha256": "265e68b77fb5ef6e5a6cd49dea6c8f132b60864754f05bd59f72811f7ca95993",
+          "size": 43838627,
+          "kind": "apk",
+          "abis": [],
+          "min_sdk": 21,
+          "target_sdk": 37,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded 2026-12-25; SHA-256, size, no lib/ entries and manifest read from the file."
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed."
+      },
+      "verified": true,
+      "genres": [
+        "RPG"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "replica-island",
+      "title": "Replica Island",
+      "package": "com.replica.replicaisland",
+      "category": 1,
+      "release_year": 2010,
+      "engine": "Java (custom Android engine; no native .so; inspected)",
+      "era_note": "Released 2010-03-08 by Google engineer Chris Pruett as an open-source Android game (Apache-2.0). A real 2009-2013 classic.",
+      "notes": "Open source (Apache-2.0; original upstream source tree archived on Software Heritage, GitHub mirror masokotanga/ReplicaIsland). The F-Droid-style APK 1.4 is pure Java (no lib/ folder) but targets SDK 8 and minSdk 3, so Android 15 blocks the install. Recipe modernize raises targetSdk to 28 and sets exported=true; the code itself was not tested on Android 15.",
+      "tags": [
+        "open-source",
+        "platformer",
+        "pure-java",
+        "2010"
+      ],
+      "source": {
+        "upstream": "https://github.com/masokotanga/ReplicaIsland",
+        "download_page": "https://f-droid.org/repo/com.replica.replicaisland_14.apk",
+        "license": "Apache-2.0"
+      },
+      "compatibility": {
+        "status": "needs_patch",
+        "notes": "Pure Java (no .so) so arm64 is fine, but targetSdk 8 / minSdk 3 is blocked by Android 14+. Patch with recipe modernize (or modernize-landscape-wide) and sign v2/v3. Not tested on a real S25 Ultra."
+      },
+      "versions": [
+        {
+          "version": "1.4",
+          "version_code": 14,
+          "date": "",
+          "file": "com.replica.replicaisland_14.apk",
+          "url": "https://f-droid.org/repo/com.replica.replicaisland_14.apk",
+          "sha256": "35d900fabe6bbc05899c3fcc0fb5926a5a901d807889d0d111b34a1e87d7acde",
+          "size": 5238915,
+          "kind": "apk",
+          "abis": [],
+          "min_sdk": 3,
+          "target_sdk": 8,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded 2026-12-25 from the F-Droid repo folder; SHA-256, size, no lib/ entries and manifest read from the file. Archived old build, not a current F-Droid index entry."
+        }
+      ],
+      "patch": {
+        "recipe": "modernize",
+        "steps": [
+          {
+            "op": "set_target_sdk",
+            "value": "28"
+          },
+          {
+            "op": "set_exported"
+          },
+          {
+            "op": "strip_32bit_so"
+          }
+        ],
+        "note": "Needs the manifest patch to install on Android 14+. Re-signs with v2+v3; uninstall any old copy first."
+      },
+      "verified": true,
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "flappy-bird",
+      "title": "Flappy Bird (Android 15 arm64 port)",
+      "package": "com.dotgears.flappybird",
+      "category": 1,
+      "release_year": 2025,
+      "engine": "AndEngine (community arm64 port)",
+      "genres": [
+        "Arcade",
+        "Casual"
+      ],
+      "era_note": "Community port of the 2013 Flappy Bird to modern Android, by silentone12725 (repo created 2025-08-19).",
+      "notes": "MIT-licensed port that adds arm64-v8a support so the game runs on Android 15 and 64-bit-only phones. Gobo confirmed this build runs on the Samsung S25 Ultra. The APK keeps the original package com.dotgears.flappybird, version 1.4-android15 (build 5, versionCode 5, minSdk 21, targetSdk 35) and ships arm64-v8a plus armeabi, armeabi-v7a and x86 libraries. No patch needed. It replaces the earlier 64-bit recreation entry.",
+      "tags": [
+        "community-port",
+        "flappy-bird",
+        "arm64",
+        "android-15",
+        "confirmed-on-s25"
+      ],
+      "source": {
+        "upstream": "https://github.com/silentone12725/Flappy-bird-android-15-port",
+        "download_page": "https://github.com/silentone12725/Flappy-bird-android-15-port/releases",
+        "license": "MIT"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Confirmed by Gobo to run on the Samsung Galaxy S25 Ultra (Android 15, arm64-v8a only). arm64-v8a libraries are in the APK; targetSdk 35."
+      },
+      "versions": [
+        {
+          "version": "1.4-android15",
+          "version_code": 5,
+          "date": "2025-08-19",
+          "file": "com.dotgears.flappybird-1.4-android15.apk",
+          "url": "https://github.com/silentone12725/Flappy-bird-android-15-port/releases/download/intial/com.dotgears.flappybird-1.3-4-minAPI21",
+          "sha256": "b41e66706f414eaadc526e6249addc7e7156957ec132a81cc14a783566c4197d",
+          "size": 936068,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 35,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file)."
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed. Confirmed running on Android 15."
+      },
+      "verified": true,
+      "availability": "available",
+      "port": true
+    },
+    {
+      "id": "open-flappybird",
+      "title": "OpenFlappyBird (source only)",
+      "package": "",
+      "category": 1,
+      "release_year": 2014,
+      "engine": "AndEngine",
+      "era_note": "Open-source Flappy Bird clone by deano2390, GitHub repo created 2014-07-16.",
+      "notes": "WTFPL-licensed AndEngine source, but the repo has no release APK and no verified arm64 build. Kept as a source reference for category 1; build it yourself if you want an APK. Not in the download list. Marked unavailable: source code only, no APK release.",
+      "tags": [
+        "open-source",
+        "flappy-bird",
+        "andengine",
+        "source-only"
+      ],
+      "source": {
+        "upstream": "https://github.com/deano2390/OpenFlappyBird",
+        "download_page": "https://github.com/deano2390/OpenFlappyBird",
+        "license": "WTFPL"
+      },
+      "compatibility": {
+        "status": "unverified",
+        "notes": "No APK release found and no arm64 build verified. AndEngine itself is pure Java, so a rebuilt version could run on arm64."
+      },
+      "versions": [],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "Source only."
+      },
+      "verified": false,
+      "genres": [
+        "Arcade",
+        "Casual"
+      ],
+      "availability": "unavailable"
+    },
+    {
+      "id": "doodle-jump",
+      "title": "Doodle Jump (classic)",
+      "package": "com.lima.doodlejump",
+      "category": 2,
+      "release_year": 2010,
+      "engine": "Java / Canvas (reported; not verified by us)",
+      "era_note": "Android release in 2010 (MobyGames). A 2009-2013 classic.",
+      "notes": "Verified download 2026-12-25: Doodle Jump 3.11.40 (versionCode 3920090, 87,397,116 bytes) from APKMirror, package com.lima.doodlejump, arm64-v8a + armeabi-v7a, minSdk 24, targetSdk 36. This is the modern rebuild of the 2010 game; the original 1.x APK was not found on a free source.",
+      "tags": [
+        "pure-java",
+        "arcade",
+        "classic",
+        "unverified"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/lima-sky-llc/doodle-jump/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified 2026-12-25: version 3.11.40 (versionCode 3920090) has arm64-v8a and armeabi-v7a libraries, minSdk 24, targetSdk 36. This is the modern rebuild of the 2010 game, not the original 1.x build."
+      },
+      "versions": [
+        {
+          "version": "3.11.40",
+          "version_code": 3920090,
+          "date": "",
+          "file": "com.lima.doodlejump_3.11.40.apk",
+          "url": "",
+          "sha256": "1ae371c0fe52e26a8bda0202c13a5226e4dcc4fdf17d71da3bdb5a079c5bda49",
+          "size": 87397116,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/lima-sky-llc/doodle-jump/doodle-jump-3-11-40-release/doodle-jump-3-11-40-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for 3.11.40."
+      },
+      "verified": true,
+      "genres": [
+        "Arcade",
+        "Casual"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "paper-toss",
+      "title": "Paper Toss (classic)",
+      "package": "com.bfs.papertoss",
+      "category": 2,
+      "release_year": 2010,
+      "engine": "Java / Canvas (reported noarch; .so not verified by us)",
+      "era_note": "Android release 2010 by Backflip Studios (GameFAQs).",
+      "notes": "Verified download 2026-12-25: Paper Toss 2.1.1 (versionCode 8007, 58,842,708 bytes) from APKMirror and APKPure (same SHA-256). APKMirror lists armeabi-v7a only, so it cannot run on the arm64-only S25 Ultra. The early 1.x build was reported as noarch but is not available from a free source. A source-only reverse-engineered Paper Toss v1 is listed separately: paper-toss-v1-reveng. This 32-bit entry stays as history.",
+      "tags": [
+        "pure-java",
+        "casual",
+        "classic",
+        "unverified"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/backflip-studios-inc/paper-toss/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "Version 2.1.1 is armeabi-v7a only (32-bit), so it cannot run on the arm64-only S25 Ultra. Verified 2026-12-25: APKMirror and APKPure serve the same file (sha256 97f726a8...), minSdk 15, targetSdk 26."
+      },
+      "versions": [
+        {
+          "version": "2.1.1",
+          "version_code": 8007,
+          "date": "2018-06-13",
+          "file": "com.bfs.papertoss_2.1.1-8007.apk",
+          "url": "",
+          "sha256": "97f726a85ac0a3857f142b360b16ed7a7362272d63c42c2484f80158856d0207",
+          "size": 58842708,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a"
+          ],
+          "min_sdk": 15,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/backflip-studios-inc/paper-toss/paper-toss-2-1-1-release/paper-toss-2-1-1-android-apk-download/"
+            },
+            {
+              "type": "apkpure",
+              "package": "com.bfs.papertoss",
+              "version_code": 8007,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch can add arm64 code; this build is 32-bit only."
+      },
+      "verified": true,
+      "genres": [
+        "Casual",
+        "Arcade"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "abduction",
+      "title": "Abduction! (classic)",
+      "package": "au.com.phil",
+      "category": 2,
+      "release_year": 2011,
+      "engine": "Java (reported; .so not verified by us)",
+      "era_note": "Android release 2011-07-19 by Phil Hassey (CNET).",
+      "notes": "Download source: APKPure direct endpoint for au.com.phil (versionCode 42). Verified on 2026-12-25: version 1.52, versionCode 42, minSdk 1, no targetSdk, pure Java (no .so). Needs the modernize patch before install on Android 15.",
+      "tags": [
+        "pure-java",
+        "platformer",
+        "classic",
+        "unverified"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/abduction/au.com.phil",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "needs_patch",
+        "notes": "Verified file is pure Java (no .so files) with version 1.52 (versionCode 42). The manifest has no targetSdk, so Android 15 will refuse the unpatched APK. Patch it with the modernize recipe first."
+      },
+      "versions": [
+        {
+          "version": "1.52",
+          "version_code": 42,
+          "date": "",
+          "file": "au.com.phil_latest.apk",
+          "url": "",
+          "sha256": "1eaf6c51b745e648d3e8e3dcf39b16b7b16fc457ee6dd3effb7fb3f10c51beab",
+          "size": 1410484,
+          "kind": "apk",
+          "abis": [],
+          "min_sdk": 1,
+          "target_sdk": null,
+          "splits": 0,
+          "verified": true,
+          "note": "Verified 2026-12-25 from APKPure. Pure Java, minSdk 1, no targetSdk (0); patch with modernize before install.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "au.com.phil",
+              "version_code": 42,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "modernize",
+        "steps": [
+          {
+            "op": "set_target_sdk",
+            "value": "28"
+          },
+          {
+            "op": "set_exported"
+          },
+          {
+            "op": "strip_32bit_so"
+          }
+        ],
+        "note": "Needed on Android 15 because the manifest has no targetSdk."
+      },
+      "verified": true,
+      "genres": [
+        "Platformer",
+        "Arcade"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "robo-defense",
+      "title": "Robo Defense (classic)",
+      "package": "com.magicwach.rdefense",
+      "category": 2,
+      "release_year": 2009,
+      "engine": "Java (reported; .so not verified by us)",
+      "era_note": "Android release 2009-09-16 (GameFAQs), one of the earliest Android tower-defense games.",
+      "notes": "No verified free download source found for the paid package com.magicwach.rdefense on 2026-12-25 (not on APKMirror or APKPure; the game is paid on Google Play). Marked unavailable. The free edition is listed as a separate entry, Robo Defense FREE.",
+      "tags": [
+        "pure-java",
+        "tower-defense",
+        "classic",
+        "unverified"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://gamefaqs.gamespot.com/android/975388-robo-defense/data",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "unavailable",
+        "notes": "No download source for the paid package. The free edition entry has a verified source."
+      },
+      "versions": [],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": ""
+      },
+      "verified": false,
+      "genres": [
+        "Tower Defense",
+        "Strategy"
+      ],
+      "availability": "unavailable"
+    },
+    {
+      "id": "robo-defense-free",
+      "title": "Robo Defense FREE",
+      "package": "com.magicwach.rdefense_free",
+      "category": 2,
+      "release_year": 2009,
+      "engine": "Java (reported; read from the APK after download)",
+      "genres": [
+        "Tower Defense",
+        "Strategy"
+      ],
+      "era_note": "Free edition of the 2009 tower-defense classic by Lupis Labs.",
+      "notes": "Free edition of Robo Defense. Download source: APKPure direct endpoint for com.magicwach.rdefense_free. Verified on 2026-12-25: version 2.6.3, versionCode 2948, pure Java, minSdk 14, targetSdk 37. APKMirror has no page for this package.",
+      "tags": [
+        "tower-defense",
+        "classic",
+        "free-edition"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/robo-defense-free/com.magicwach.rdefense_free",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Verified file is pure Java (no .so files), version 2.6.3 (versionCode 2948), minSdk 14, targetSdk 37. No patch needed."
+      },
+      "versions": [
+        {
+          "version": "2.6.3",
+          "version_code": 2948,
+          "date": "",
+          "file": "com.magicwach.rdefense_free_latest.apk",
+          "url": "",
+          "sha256": "3396d30faede0c0c1f698c6aa98109127b36729486040f082ba7c3b727352c4e",
+          "size": 7529876,
+          "kind": "apk",
+          "abis": [],
+          "min_sdk": 14,
+          "target_sdk": 37,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.magicwach.rdefense_free",
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed; targetSdk 37."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "flappy-bird-1.3",
+      "title": "Flappy Bird 1.3 (original)",
+      "package": "com.dotgears.flappybird",
+      "category": 3,
+      "release_year": 2013,
+      "engine": "AndEngine",
+      "era_note": "Original Flappy Bird by Dong Nguyen, 2013. From the GoboVR/echo-show-launcher game catalog.",
+      "notes": "SHA-256 matches the echo-show-launcher hash and was re-verified on 2026-12-25 from APKMirror and APKPure (same file, 915,558 bytes). APKMirror lists armeabi, armeabi-v7a and x86 only, so the original 1.3 cannot run on the arm64-only S25 Ultra. For the S25 Ultra use the entry 'Flappy Bird (Android 15 arm64 port)'. The echo-flappybird recipe below is for 32-bit devices and matches this exact file.",
+      "tags": [
+        "andengine",
+        "arcade",
+        "2013",
+        "echo-show-recipe"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=flappy+bird",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "Original 1.3 has 32-bit libraries only (armeabi, armeabi-v7a, x86). It cannot install on the arm64-only S25 Ultra. Use the Android 15 arm64 port entry instead."
+      },
+      "versions": [
+        {
+          "version": "1.3",
+          "version_code": 4,
+          "date": "",
+          "file": "com.dotgears.flappybird-1.3-4-minAPI21.apk",
+          "url": "",
+          "sha256": "a3e6958ce2100966f4e207778e4cdbe72788214148c7f4bfd042ba365498deb3",
+          "size": 915558,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 8,
+          "target_sdk": 15,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/gears-studios/flappy-bird/flappy-bird-1-3-release/flappy-bird-1-3-android-apk-download/"
+            },
+            {
+              "type": "apkpure",
+              "package": "com.dotgears.flappybird",
+              "version_code": 4,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-flappybird",
+        "steps": [
+          {
+            "op": "dex_patch",
+            "value": "flappybird"
+          },
+          {
+            "op": "set_landscape"
+          },
+          {
+            "op": "set_target_sdk",
+            "value": "26"
+          }
+        ],
+        "note": "Ported from GoboVR/echo-show-launcher. The dex patch refuses any file with a different SHA-256."
+      },
+      "verified": true,
+      "genres": [
+        "Arcade",
+        "Casual"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-4.2.0",
+      "title": "Angry Birds 4.2.0",
+      "package": "com.rovio.angrybirds",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (armeabi/armeabi-v7a/x86)",
+      "era_note": "Classic Rovio build from the echo-show-launcher catalog. Exact release date not verified.",
+      "notes": "From GoboVR/echo-show-launcher: SHA-256 there is 84c1aef882c7439307bc452a647c5f2c898b5b34ac376042961741c619d08632. APKMirror lists armeabi, armeabi-v7a and x86 only, so there is no arm64 code: this build cannot run on the S25 Ultra. Kept for preservation and for the Echo Show. Recipe echo-angrybirds nops the Play billing bindService call that crashes with targetSdk 26, raises targetSdk to 26 and adds max_aspect 2.4. Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. ARM64 port listed separately: angry-birds-classic-arm64 (builder only, no ready APK). This 32-bit entry stays as history.",
+      "tags": [
+        "native-32bit",
+        "2010s",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds/angry-birds-4-2-0-release/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit ARM only (armeabi/armeabi-v7a/x86). No arm64-v8a build exists, so it cannot install or run on the arm64-only S25 Ultra. The patch is for 32-bit devices like the Echo Show."
+      },
+      "versions": [
+        {
+          "version": "4.2.0",
+          "version_code": 4200,
+          "date": "",
+          "file": "com.rovio.angrybirds_4.2.0-4200_minAPI9(armeabi_armeabi-v7a_x86)(nodpi)_apkmirror.com.apk",
+          "url": "",
+          "sha256": "84c1aef882c7439307bc452a647c5f2c898b5b34ac376042961741c619d08632",
+          "size": 49561139,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 9,
+          "target_sdk": 18,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds/angry-birds-4-2-0-release/angry-birds-classic-4-2-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-angrybirds",
+        "steps": [
+          {
+            "op": "dex_patch",
+            "value": "angrybirds"
+          },
+          {
+            "op": "set_target_sdk",
+            "value": "26"
+          },
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "Ported from GoboVR/echo-show-launcher; for 32-bit devices. Cannot help the S25 Ultra."
+      },
+      "verified": true,
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-rio-1.8.0",
+      "title": "Angry Birds Rio 1.8.0",
+      "package": "com.rovio.angrybirdsrio",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog.",
+      "notes": "SHA-256 from echo-show-launcher (d8669c60dcdaaae6200ae79d4eeacc2693078d7e22a089941af3fb9fcfe6b0d6). APKMirror file name lists armeabi, armeabi-v7a, x86 only: not arm64. Echo recipe adds max_aspect 2.4 (manifest only). Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. ARM64 port listed separately: angry-birds-rio-arm64 (build it yourself, no release). This 32-bit entry stays as history.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-rio/angry-birds-rio-1-8-0-release/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit only. Cannot run on the arm64-only S25 Ultra."
+      },
+      "versions": [
+        {
+          "version": "1.8.0",
+          "version_code": 1800,
+          "date": "",
+          "file": "com.rovio.angrybirdsrio_1.8.0-1800_minAPI9(armeabi,armeabi-v7a,x86)(nodpi)_apkmirror.com.apk",
+          "url": "",
+          "sha256": "d8669c60dcdaaae6200ae79d4eeacc2693078d7e22a089941af3fb9fcfe6b0d6",
+          "size": 32065288,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 9,
+          "target_sdk": 13,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-rio/angry-birds-rio-1-8-0-release/angry-birds-rio-1-8-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-max-aspect",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-seasons-3.2.0",
+      "title": "Angry Birds Seasons 3.2.0",
+      "package": "com.rovio.angrybirdsseasons",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog.",
+      "notes": "SHA-256 from echo-show-launcher (16c2aad0a1f6a665cfe7103b58529761a3103beafe7eff7047d78861dea5bd28). APKMirror file name lists armeabi, armeabi-v7a, x86 only: not arm64. Echo recipe adds max_aspect 2.4. Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. ARM64 ready APKs listed separately: angry-birds-seasons-arm64 (4.1.1 and 6.6.2). This 32-bit entry stays as history.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-seasons/angry-birds-seasons-3-2-0-release/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit only. Cannot run on the arm64-only S25 Ultra."
+      },
+      "versions": [
+        {
+          "version": "3.2.0",
+          "version_code": 3200,
+          "date": "",
+          "file": "com.rovio.angrybirdsseasons_3.2.0-3200_minAPI8(armeabi,armeabi-v7a,x86)(nodpi)_apkmirror.com.apk",
+          "url": "",
+          "sha256": "16c2aad0a1f6a665cfe7103b58529761a3103beafe7eff7047d78861dea5bd28",
+          "size": 41592229,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 8,
+          "target_sdk": 13,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-seasons/angry-birds-seasons-3-2-0-release/angry-birds-seasons-3-2-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-max-aspect",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-space-1.3.2",
+      "title": "Angry Birds Space 1.3.2",
+      "package": "com.rovio.angrybirdsspace.ads",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog (ads build).",
+      "notes": "SHA-256 from echo-show-launcher (c824a006f0e5631686152c5474119adc81b96b963dd36807afa45358ca9545ad). APKMirror file name lists armeabi, armeabi-v7a, x86 only: not arm64. Echo recipe adds max_aspect 2.4. Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-space/angry-birds-space-1-3-2-release/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit only. Cannot run on the arm64-only S25 Ultra."
+      },
+      "versions": [
+        {
+          "version": "1.3.2",
+          "version_code": 1320,
+          "date": "",
+          "file": "com.rovio.angrybirdsspace.ads_1.3.2-1320_minAPI8(armeabi,armeabi-v7a,x86)(nodpi)_apkmirror.com.apk",
+          "url": "",
+          "sha256": "c824a006f0e5631686152c5474119adc81b96b963dd36807afa45358ca9545ad",
+          "size": 37259367,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 8,
+          "target_sdk": 13,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-space/angry-birds-space-1-3-2-release/angry-birds-space-1-3-2-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-max-aspect",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "bad-piggies-1.6.0",
+      "title": "Bad Piggies 1.6.0",
+      "package": "com.rovio.BadPiggies",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog.",
+      "notes": "SHA-256 from echo-show-launcher (b42cdda7e01f7d2a2afa69f6b8c4ac94188deeba8a058d814176b3ca5233614b). APKMirror file name lists armeabi-v7a and x86 only: not arm64. Echo recipe adds max_aspect 2.4, but the game draws its own frame so bars may stay (echo-show note). Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. A community Bad Piggies 2.3.6 rebuild is listed separately (bad-piggies-2.3.6); its released APK is 32-bit only. This 1.6.0 entry stays as history.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/bad-piggies/bad-piggies-1-6-0-release/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit only. Cannot run on the arm64-only S25 Ultra."
+      },
+      "versions": [
+        {
+          "version": "1.6.0",
+          "version_code": 1602,
+          "date": "",
+          "file": "com.rovio.BadPiggies_1.6.0-1602_minAPI9(armeabi-v7a,x86)(nodpi)_apkmirror.com.apk",
+          "url": "",
+          "sha256": "b42cdda7e01f7d2a2afa69f6b8c4ac94188deeba8a058d814176b3ca5233614b",
+          "size": 51203440,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 9,
+          "target_sdk": 18,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/bad-piggies/bad-piggies-1-6-0-release/bad-piggies-1-6-0-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-max-aspect",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "cut-the-rope-2.2.1",
+      "title": "Cut the Rope 2.2.1",
+      "package": "com.zeptolab.ctr.ads",
+      "category": 3,
+      "release_year": null,
+      "engine": "ZeptoLab native C++ (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog (ads build).",
+      "notes": "SHA-256 from echo-show-launcher (b542fd20cf1c87251b27502b3a8adc8ab5999fe36c5237d413f80375b5cac740). APKMirror file name lists armeabi and x86 only: not arm64. Echo recipe adds max_aspect 2.4 and forces landscape; some menus stretch (echo-show note). Verified 2026-12-25: downloaded from the APKMirror variant page; SHA-256, size and ABIs match the echo-show-launcher hash. 32-bit libraries only, so it cannot run on the arm64-only S25 Ultra. No ARM64 port or ready build found as of 2026-12-25.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/zeptolab/cut-the-rope/cut-the-rope-2-2-1-release/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit only. Cannot run on the arm64-only S25 Ultra. No ARM64 port found as of 2026-12-25."
+      },
+      "versions": [
+        {
+          "version": "2.2.1",
+          "version_code": 20,
+          "date": "",
+          "file": "com.zeptolab.ctr.ads_2.2.1-20_minAPI4(armeabi,x86)(nodpi)_apkmirror.com.apk",
+          "url": "",
+          "sha256": "b542fd20cf1c87251b27502b3a8adc8ab5999fe36c5237d413f80375b5cac740",
+          "size": 25119006,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "x86"
+          ],
+          "min_sdk": 4,
+          "target_sdk": 17,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/zeptolab/cut-the-rope/cut-the-rope-2-2-1-release/cut-the-rope-2-2-1-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "echo-cut-the-rope",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          },
+          {
+            "op": "set_landscape"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Puzzle"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "fruit-ninja-1.9.5",
+      "title": "Fruit Ninja 1.9.5 (free build)",
+      "package": "com.halfbrick.fruitninjafree",
+      "category": 3,
+      "release_year": null,
+      "engine": "Halfbrick native (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog. Use 1.9.5: 2.1.2 needs a data file from Google Play (echo-show note).",
+      "notes": "Archive.org copy of the Fruit Ninja 1.9.5 free build (package com.halfbrick.fruitninjafree, versionCode 109005, 45,812,956 bytes), downloaded and verified on 2026-12-25 (hash 271608da...). The echo-show-launcher entry was the paid classic build (package com.halfbrick.fruitninja, sha256 c3382c5d...). That classic file could not be re-fetched on 2026-12-25 because APKMirror's Halfbrick pages showed a Cloudflare challenge, so the old hash is not verified here. Both builds have armeabi, armeabi-v7a and x86 only: neither can run on the arm64-only S25 Ultra. Echo recipe adds max_aspect 2.4 (32-bit devices only). Use 1.9.5; 2.1.2 needs a Google Play data file. No ARM64 port found as of 2026-12-25.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/fruit-ninja-apk-archives",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "armeabi, armeabi-v7a and x86 only. Cannot run on the arm64-only S25 Ultra. The verified archive.org copy is the 1.9.5 free build. No ARM64 port found as of 2026-12-25."
+      },
+      "versions": [
+        {
+          "version": "1.9.5",
+          "version_code": 109005,
+          "date": "",
+          "file": "com.halfbrick.fruitninjafree_1.9.5-109005.apk",
+          "url": "https://archive.org/download/fruit-ninja-apk-archives/Fruit%20Ninja%20APK%20Archives.zip/1.9.5.apk",
+          "sha256": "271608daf3e2e83dbe63379311ea9e79b031fcb839f6a18d1968203e4584467f",
+          "size": 45812956,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 10,
+          "target_sdk": null,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "echo-max-aspect",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "jetpack-joyride-1.3.5",
+      "title": "Jetpack Joyride 1.3.5",
+      "package": "com.halfbrick.jetpackjoyride",
+      "category": 3,
+      "release_year": null,
+      "engine": "Halfbrick native (32-bit only)",
+      "era_note": "From the echo-show-launcher catalog. Use 1.3.5: 1.7.1 forces an update screen (echo-show note).",
+      "notes": "SHA-256 from echo-show-launcher; re-downloaded and verified on 2026-12-25 from archive.org (same file, 31,322,624 bytes; the file name is the original APKMirror name). Archive.org copy of the APKMirror upload. armeabi only, so it cannot run on the arm64-only S25 Ultra. Echo recipe adds max_aspect 2.4 (32-bit devices only). No ARM64 port found as of 2026-12-25.",
+      "tags": [
+        "native-32bit",
+        "echo-show-recipe",
+        "not-arm64"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/com.halfbrick.jetpackjoyride_1.3.5-1360_minapi8armeabinodpi_apkmirror.com",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "32-bit only (armeabi). Cannot run on the arm64-only S25 Ultra. No ARM64 port found as of 2026-12-25."
+      },
+      "versions": [
+        {
+          "version": "1.3.5",
+          "version_code": 1360,
+          "date": "",
+          "file": "com.halfbrick.jetpackjoyride_1.3.5-1360_minAPI8(armeabi)(nodpi)_apkmirror.com.apk",
+          "url": "https://archive.org/download/com.halfbrick.jetpackjoyride_1.3.5-1360_minapi8armeabinodpi_apkmirror.com/com.halfbrick.jetpackjoyride_1.3.5-1360_minAPI8(armeabi)(nodpi)_apkmirror.com.apk",
+          "sha256": "9294d016754cf7a421bfc48984afba91ea7957a57e28a0f93b03de3ee7592c00",
+          "size": 31322624,
+          "kind": "apk",
+          "abis": [
+            "armeabi"
+          ],
+          "min_sdk": 8,
+          "target_sdk": null,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file).",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "echo-max-aspect",
+        "steps": [
+          {
+            "op": "add_max_aspect",
+            "value": "2.4"
+          }
+        ],
+        "note": "From echo-show-launcher; 32-bit device recipe."
+      },
+      "verified": true,
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "talking-ben-the-dog",
+      "title": "Talking Ben the Dog",
+      "package": "com.outfit7.talkingben",
+      "category": 3,
+      "release_year": 2012,
+      "engine": "Outfit7 native (engine not verified)",
+      "era_note": "Original release 2012 (Outfit7); release year not re-verified on 2026-12-25.",
+      "notes": "Verified download sources (2026-12-25): both APKMirror versions were downloaded and hashed by tools/fetch_sources.py. Gobo's findings (2026-12-25, S25 Ultra with InstallerX): APKMirror's latest is 5.0.4.896. It is an Android App Bundle of 9 files, with arm64-v8a + armeabi-v7a, for Android 7.0+. It should install as a split session on the S25 Ultra, but we have not downloaded or tested it. Version 4.2.0.24 (Jan 2023) is the last build before the newer microtransaction-heavy versions, and APKMirror lists a single nodpi APK that carries both arm64-v8a and armeabi-v7a; this is the better pick for an arm64-only phone if you want a single APK. APKMirror also shows a bundle variant for 4.2.0.24, so check which file you download. The paid Pro 2.0.3 on archive.org is 32-bit only (lib/armeabi), so it cannot run on the S25 Ultra. The arm64 libraries inside 4.2.0.24 / 5.0.4.896 were not inspected by us; verify with tools/classicdroid.py inspect or hash after download. None of these are open source.",
+      "tags": [
+        "bundle",
+        "native",
+        "outfit7",
+        "installerx",
+        "unverified",
+        "arm64-capable"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/outfit7/talking-ben-the-dog/",
+        "license": "Commercial (original); not open source"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Both verified files (2026-12-25) have arm64-v8a and armeabi-v7a libraries. 5.0.4.896 is a bundle (versionCode 200500040, minSdk 24, targetSdk 36); 4.2.0.24 is a single APK (versionCode 410, minSdk 21, targetSdk 31). Not yet installed by us on an S25 Ultra; Gobo tested 5.0.4.896 with InstallerX."
+      },
+      "versions": [
+        {
+          "version": "5.0.4.896",
+          "version_code": 200500040,
+          "date": "2026-12-18",
+          "file": "talking-ben-the-dog-5.0.4.896.apk",
+          "url": "",
+          "sha256": "c76d1c093c9a0130c8eba73f702a8cf6013398d5c2c67ce23e83f947b0a7cbed",
+          "size": 91264098,
+          "kind": "bundle",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "splits": 10,
+          "verified": true,
+          "note": "Verified 2026-12-25 from APKMirror: bundle (runs as split session), 91,264,098 bytes, arm64-v8a + armeabi-v7a, minSdk 24, targetSdk 36. Gobo tested this with InstallerX on the S25 Ultra.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/outfit7/talking-ben-the-dog/talking-ben-the-dog-5-0-4-896-release/talking-ben-the-dog-5-0-4-896-android-apk-download/"
+            }
+          ]
+        },
+        {
+          "version": "4.2.0.24",
+          "version_code": 410,
+          "date": "2023-01-16",
+          "file": "talking-ben-the-dog-4.2.0.24.apk",
+          "url": "",
+          "sha256": "50ecfe2f986b71db2ddac1c756cb09b2653419fd49186aad1799dc191a7301a7",
+          "size": 63427725,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 21,
+          "target_sdk": 31,
+          "splits": 0,
+          "verified": true,
+          "note": "Verified 2026-12-25 from APKMirror: single nodpi APK, 63,427,725 bytes, arm64-v8a + armeabi-v7a, minSdk 21, targetSdk 31.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/outfit7/talking-ben-the-dog/talking-ben-the-dog-4-2-0-24-release/talking-ben-the-dog-4-2-0-24-2-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for the arm64 build. 32-bit-only Pro 2.0.3 cannot be fixed by patching; it needs an arm64 build."
+      },
+      "verified": true,
+      "genres": [
+        "Simulation",
+        "Casual"
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-classic-arm64",
+      "title": "Angry Birds Classic 1.4.2 (ARM64 port, build it yourself)",
+      "package": "",
+      "category": 1,
+      "release_year": 2026,
+      "engine": "Reconstructed Rovio runtime + original game data (AArch64)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": true,
+      "era_note": "Community ARM64 reconstruction of Angry Birds Classic 1.4.2 (2009) by WhiteMsf (repo 2026). Needs your own original 1.4.2 (142) APK to build.",
+      "notes": "License: MIT, scoped. LICENSE.md excludes Rovio game code and assets and the vendored Lua/Box2D sources (they keep their own licenses). No ready APK: release builder-preview-v0.1.1 has a Windows builder only. AngryBirds-ARM64-Builder-Preview.zip is 30,583,936 bytes, sha256 2bceadd1ab8c5e3c388f2254af6713fcd45d356c49b6a69afa3bc370492d348a; it matches the release .sha256 file (verified 2026-12-25). The builder needs 64-bit Windows, Java 17+, Android SDK Platform 35 and Build Tools 35.0.0, and your own original Angry Birds 1.4.2 (142) APK with sha256 2524167c113d967c5efd40640387482201a14c06124f70f2d1700fff1839d5ed. See the guide 'Build Angry Birds Classic 1.4.2 ARM64 on Windows' in the app for the exact steps. The output package is dev.angryarm64.stage24 and it is arm64-v8a only. Marked unavailable because there is no ready APK for ClassicDroid to install.",
+      "tags": [
+        "community-port",
+        "arm64",
+        "build-it-yourself",
+        "preview",
+        "angry-birds"
+      ],
+      "source": {
+        "upstream": "https://github.com/WhiteMsf/angry-birds-arm64",
+        "download_page": "https://github.com/WhiteMsf/angry-birds-arm64/releases/tag/builder-preview-v0.1.1",
+        "license": "MIT (scoped; excludes game assets and code)"
+      },
+      "compatibility": {
+        "status": "needs_build",
+        "notes": "No ready APK. The Windows builder makes an arm64-v8a APK (package dev.angryarm64.stage24) from your own original Angry Birds 1.4.2 (142) APK. See the guide in the app. Output not built or tested by us. The 32-bit Angry Birds 4.2.0 entry stays as history."
+      },
+      "versions": [],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "Build with the upstream Windows builder; no ClassicDroid patch needed."
+      },
+      "verified": false,
+      "availability": "unavailable"
+    },
+    {
+      "id": "angry-birds-seasons-arm64",
+      "title": "Angry Birds Seasons (ARM64 port)",
+      "package": "com.rovio.angrybirdsseasons.port",
+      "category": 1,
+      "release_year": 2026,
+      "engine": "Rovio engine via Dynarmic ARM32-to-ARM64 bridge",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": true,
+      "era_note": "Community ARM64 port of Angry Birds Seasons 4.1.1 and 6.6.2 by nesmartu (repo 2026), built on MrEmpathy's Star Wars bridge. The original 32-bit entry (Seasons 3.2.0) stays as history.",
+      "notes": "License: no license file, and PROVENANCE_EN.md says no blanket license is granted for the repository; do not copy its code into ClassicDroid. Ready APKs for Android 8.0+ (minSdk 26, targetSdk 28), arm64-v8a only, using a Dynarmic bridge to run the original ARM32 engine. Verified 2026-12-25: ABSeasons_v4.1.1-arm64.apk is 4.1.1 (versionCode 4111, package com.rovio.angrybirdsseasons.port411, 44,583,749 bytes, sha256 2660703c...) and ABSeasons_v6.6.2-original-arm64.apk is 6.6.2 (versionCode 6620, package com.rovio.angrybirdsseasons.port, 98,601,738 bytes, sha256 e9a12ce6...); both are single APKs with arm64-v8a only. The release also has unlocked and coin variants; the catalog lists the two 'original' builds. Game content belongs to Rovio.",
+      "tags": [
+        "community-port",
+        "arm64",
+        "dynarmic",
+        "android-8",
+        "angry-birds",
+        "port"
+      ],
+      "source": {
+        "upstream": "https://github.com/nesmartu/ab-seasons-arm64-port",
+        "download_page": "https://github.com/nesmartu/ab-seasons-arm64-port/releases/tag/v1.0.0",
+        "license": "No license file; no blanket license asserted (game assets belong to Rovio)"
+      },
+      "compatibility": {
+        "status": "runs",
+        "notes": "Ready arm64-v8a APKs (minSdk 26, targetSdk 28, Android 8.0+). Verified from the files on 2026-12-25. Not yet installed on the S25 Ultra by us; use this entry instead of the 32-bit 3.2.0 entry."
+      },
+      "versions": [
+        {
+          "version": "4.1.1",
+          "version_code": 4111,
+          "date": "2026-11-02",
+          "file": "ABSeasons_v4.1.1-arm64.apk",
+          "url": "https://github.com/nesmartu/ab-seasons-arm64-port/releases/download/v1.0.0/ABSeasons_v4.1.1-arm64.apk",
+          "sha256": "2660703c89f5c769225471f054b29f57378363d76cb0c7cfc8e0948574f1b108",
+          "size": 44583749,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 26,
+          "target_sdk": 28,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). File package is com.rovio.angrybirdsseasons.port411, not the game package.",
+          "sources": [],
+          "package": "com.rovio.angrybirdsseasons.port411"
+        },
+        {
+          "version": "6.6.2",
+          "version_code": 6620,
+          "date": "2026-11-02",
+          "file": "ABSeasons_v6.6.2-original-arm64.apk",
+          "url": "https://github.com/nesmartu/ab-seasons-arm64-port/releases/download/v1.0.0/ABSeasons_v6.6.2-original-arm64.apk",
+          "sha256": "e9a12ce692c2cfaeca096c7c470c0a32818114543bed34749eb88bbce531f67b",
+          "size": 98601738,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 26,
+          "target_sdk": 28,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). Original game content, no gameplay mods.",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for these ARM64 APKs."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-star-wars-arm64",
+      "title": "Angry Birds Star Wars (SD and HD, ARM64 port)",
+      "package": "com.rovio.angrybirdsstarwars.ads.iap",
+      "category": 1,
+      "release_year": 2026,
+      "engine": "Rovio engine via Dynarmic ARM32-to-ARM64 bridge",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": true,
+      "era_note": "Community ARM64 port of Angry Birds Star Wars 1.5.13 (SD and HD) by MrEmpathy (repo 2026), built on a Dynarmic bridge.",
+      "notes": "License: no license file. The README says do not distribute the generated APK, decoded assets or keystore; game content belongs to Rovio. Links point to the author's GitHub releases. Verified 2026-12-25: AngryBirdsStarWars-arm64.apk is SD (package com.rovio.angrybirdsstarwars.ads.iap, 1.5.13, versionCode 151300, 43,209,382 bytes, sha256 794c57e6...) and AngryBirdsStarWarsHD-arm64.apk is HD (package com.rovio.angrybirdsstarwarshd.premium.iap, 1.5.13, versionCode 151300, 46,439,455 bytes, sha256 f2f579b5...). Both are single APKs, arm64-v8a only, minSdk 16, targetSdk 26, for Android 8.0+. The release also has unlocked variants; the catalog lists the normal builds. SD and HD are separate apps and can be installed side by side.",
+      "tags": [
+        "community-port",
+        "arm64",
+        "dynarmic",
+        "android-8",
+        "angry-birds",
+        "port"
+      ],
+      "source": {
+        "upstream": "https://github.com/MrEmpathy/angry-birds-starwars-hd-arm64",
+        "download_page": "https://github.com/MrEmpathy/angry-birds-starwars-hd-arm64/releases/tag/v1.0.0",
+        "license": "No license file; README says do not distribute generated APKs (game belongs to Rovio)"
+      },
+      "compatibility": {
+        "status": "runs",
+        "notes": "Ready arm64-v8a APKs (minSdk 16, targetSdk 26, Android 8.0+). Verified from the files on 2026-12-25. Not yet installed on the S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.5.13 (SD)",
+          "version_code": 151300,
+          "date": "2026-10-17",
+          "file": "AngryBirdsStarWars-arm64.apk",
+          "url": "https://github.com/MrEmpathy/angry-birds-starwars-hd-arm64/releases/download/v1.0.0/AngryBirdsStarWars-arm64.apk",
+          "sha256": "794c57e623bcd3cff252e6c35be2eb1faef2e8157afc881fcfebe0f29ebd1aed",
+          "size": 43209382,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). SD build; package com.rovio.angrybirdsstarwars.ads.iap.",
+          "sources": []
+        },
+        {
+          "version": "1.5.13 (HD)",
+          "version_code": 151300,
+          "date": "2026-10-17",
+          "file": "AngryBirdsStarWarsHD-arm64.apk",
+          "url": "https://github.com/MrEmpathy/angry-birds-starwars-hd-arm64/releases/download/v1.0.0/AngryBirdsStarWarsHD-arm64.apk",
+          "sha256": "f2f579b50097e342504982da34402ac3b2c0bddfcc1eb76440e8fb12d8f1deb2",
+          "size": 46439455,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). HD build; separate app, package com.rovio.angrybirdsstarwarshd.premium.iap.",
+          "sources": [],
+          "package": "com.rovio.angrybirdsstarwarshd.premium.iap"
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for these ARM64 APKs."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-star-wars-ii-arm64",
+      "title": "Angry Birds Star Wars II (ARM64 port)",
+      "package": "com.rovio.angrybirdsstarwarsii.ads",
+      "category": 1,
+      "release_year": 2026,
+      "engine": "Rovio engine via Dynarmic ARM32-to-ARM64 bridge",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": true,
+      "era_note": "Community ARM64 port of Angry Birds Star Wars II 1.9.25 by MrEmpathy (repo 2026), built on a Dynarmic bridge.",
+      "notes": "License: no license file. The README says do not distribute the generated APK or the original/work/keystore folders; game content belongs to Rovio. Links point to the author's GitHub release. Verified 2026-12-25: AngryBirdsStarWarsII-arm64.apk is 1.9.25 (versionCode 192500, package com.rovio.angrybirdsstarwarsii.ads, 66,456,381 bytes, sha256 83788032...), a single APK, arm64-v8a only, minSdk 16, targetSdk 26, for Android 8.0+. The README says this base build runs at 120 fps; the release also has 60fps and unlocked variants. The build packages the old Rovio server files so it works offline.",
+      "tags": [
+        "community-port",
+        "arm64",
+        "dynarmic",
+        "android-8",
+        "angry-birds",
+        "port"
+      ],
+      "source": {
+        "upstream": "https://github.com/MrEmpathy/angry-birds-star-wars-II-arm64",
+        "download_page": "https://github.com/MrEmpathy/angry-birds-star-wars-II-arm64/releases/tag/v1.0.1",
+        "license": "No license file; README says do not distribute generated APKs (game belongs to Rovio)"
+      },
+      "compatibility": {
+        "status": "runs",
+        "notes": "Ready arm64-v8a APK (minSdk 16, targetSdk 26, Android 8.0+). Verified from the file on 2026-12-25. Not yet installed on the S25 Ultra by us."
+      },
+      "versions": [
+        {
+          "version": "1.9.25",
+          "version_code": 192500,
+          "date": "2026-10-17",
+          "file": "AngryBirdsStarWarsII-arm64.apk",
+          "url": "https://github.com/MrEmpathy/angry-birds-star-wars-II-arm64/releases/download/v1.0.1/AngryBirdsStarWarsII-arm64.apk",
+          "sha256": "83788032062d4cde22c1ce98679e6936b35e18fe9ee65ee36136f3bee5d6d789",
+          "size": 66456381,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). Base 120 fps normal build.",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for this ARM64 APK."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-rio-arm64",
+      "title": "Angry Birds Rio 2.6.13 (ARM64 port, build it yourself)",
+      "package": "com.rovio.angrybirdsrio",
+      "category": 1,
+      "release_year": 2026,
+      "engine": "Rovio engine via Dynarmic ARM32-to-ARM64 bridge",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": true,
+      "era_note": "Community ARM64 port of Angry Birds Rio 2.6.13 by Rapetec (repo 2026). No releases; build it yourself. The original 32-bit entry (Rio 1.8.0) stays as history.",
+      "notes": "Community repo build, NOT an official Rovio release: the Rapetec repo has no source code and no GitHub release; it only has README.md and AngryBirdsRio-arm64.apk in the repo root (commit c40d745). ClassicDroid lists that repo APK as a download. Verified 2026-12-25 from the repo raw URL: package com.rovio.angrybirdsrio, version 2.6.13, versionCode 2676, minSdk 29, targetSdk 29, arm64-v8a only, 44,929,560 bytes, sha256 2b0dab4a161b6f26e702f9c6cb79e374b8a08206ca1b2c6489cd5af126363cb1. The README says Android 10+, all episodes and levels, no ads, no tracking, no internet permission, for personal use; the game belongs to Rovio. License: no license file. There is still no source to build, so the guide in the app explains the status and what Gobo would need to build from source (the author's code plus his own original Rio 2.6.13 APK).",
+      "tags": [
+        "community-port",
+        "community-repo-build",
+        "arm64",
+        "dynarmic",
+        "angry-birds",
+        "port",
+        "not-official-rovio"
+      ],
+      "source": {
+        "upstream": "https://github.com/Rapetec/angry-birds-rio-android-port",
+        "download_page": "https://github.com/Rapetec/angry-birds-rio-android-port/blob/main/AngryBirdsRio-arm64.apk",
+        "license": "No license file; README says personal use (game belongs to Rovio); community repo build, not an official Rovio release"
+      },
+      "compatibility": {
+        "status": "runs",
+        "notes": "Ready arm64-v8a APK (package com.rovio.angrybirdsrio, version 2.6.13, versionCode 2676, minSdk 29, targetSdk 29). This is the author's community repo build from Rapetec, not an official Rovio release. Verified from the downloaded file on 2026-12-25. Not yet installed on the S25 Ultra by us. The repo has no source code, so it cannot be rebuilt from source."
+      },
+      "versions": [
+        {
+          "version": "2.6.13",
+          "version_code": 2676,
+          "date": "2026-11-17",
+          "file": "AngryBirdsRio-arm64.apk",
+          "url": "https://raw.githubusercontent.com/Rapetec/angry-birds-rio-android-port/main/AngryBirdsRio-arm64.apk",
+          "sha256": "2b0dab4a161b6f26e702f9c6cb79e374b8a08206ca1b2c6489cd5af126363cb1",
+          "size": 44929560,
+          "kind": "apk",
+          "abis": [
+            "arm64-v8a"
+          ],
+          "min_sdk": 29,
+          "target_sdk": 29,
+          "splits": 0,
+          "verified": true,
+          "note": "Community repo build: AngryBirdsRio-arm64.apk uploaded by the author in the Rapetec GitHub repo (commit c40d745), not an official Rovio release. Downloaded and verified 2026-12-25 from the repo raw URL (sha256, size, ABIs and manifest read from the file).",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch needed for this ARM64 community repo build."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "paper-toss-v1-reveng",
+      "title": "Paper Toss v1 (reverse-engineered rebuild)",
+      "package": "com.iscle.papertoss",
+      "category": 2,
+      "release_year": 2026,
+      "engine": "Pure Java / Canvas (Gradle rebuild)",
+      "genres": [
+        "Casual",
+        "Arcade"
+      ],
+      "port": true,
+      "era_note": "Reverse-engineered rebuild of the 2010 Paper Toss v1 by iscle (repo 2026). Built locally and published as a GitHub release asset.",
+      "notes": "Built from source on the laptop on 2026-12-25: the Gradle debug build succeeds with JDK 17 and Android SDK 36 and makes a pure-Java debug APK (11,928,262 bytes, sha256 3b66ffea...4b22, package com.iscle.papertoss, version 1.0, versionCode 1, minSdk 16, targetSdk 36, no .so). The APK is published as a GitHub release asset on GoboVR/classicdroid v0.3.0 (paper-toss-v1-debug.apk); it is not stored in the git repo. The source has no license file; its README says it is for educational and preservation purposes and that all original assets belong to their owners. The app downloads it from GitHub and keeps Import file as a fallback. The original 32-bit Paper Toss 2.1.1 entry stays as history.",
+      "tags": [
+        "community-port",
+        "pure-java",
+        "release-apk",
+        "paper-toss"
+      ],
+      "source": {
+        "upstream": "https://github.com/iscle/PaperTossReveng",
+        "download_page": "https://github.com/iscle/PaperTossReveng",
+        "license": "No license file; README says educational/preservation, original assets belong to their owners"
+      },
+      "compatibility": {
+        "status": "works",
+        "notes": "Built locally from source on 2026-12-25 and published on the GitHub release v0.3.0: pure Java (no .so), minSdk 16, targetSdk 36, package com.iscle.papertoss, version 1.0 (versionCode 1), debug-signed, sha256 3b66ffea...4b22. Not yet installed on the S25 Ultra by us. The app can download it from the release asset, or Import file can pick a local copy."
+      },
+      "versions": [
+        {
+          "version": "1.0",
+          "version_code": 1,
+          "date": "2026-12-25",
+          "file": "paper-toss-v1-debug.apk",
+          "url": "https://github.com/GoboVR/classicdroid/releases/download/v0.3.0/paper-toss-v1-debug.apk",
+          "sha256": "3b66ffea89cbbd3a4d287e54cb7a2df14946ec62ba34ff89dd21eb4656124b22",
+          "size": 11928262,
+          "kind": "apk",
+          "abis": [],
+          "min_sdk": 16,
+          "target_sdk": 36,
+          "splits": 0,
+          "verified": true,
+          "note": "Debug build from source on the laptop on 2026-12-25 (Gradle 9.1.0, AGP 9.0.0, JDK 17, compileSdk 36), signed with the Android debug key (CN=Android Debug). Pure Java, no .so. Package com.iscle.papertoss, version 1.0, versionCode 1. Published as GitHub release asset v0.3.0 (paper-toss-v1-debug.apk); parsed from the catalog and checked by the app before install. Import file stays available as a fallback.",
+          "sources": [],
+          "import_fallback": true
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed; the source build targets targetSdk 36."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "bad-piggies-2.3.6",
+      "title": "Bad Piggies 2.3.6 (community Unity rebuild)",
+      "package": "com.rovio.BadPiggies",
+      "category": 1,
+      "release_year": 2020,
+      "engine": "Unity 4.x + Mono (native, 32-bit in the released APK)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": true,
+      "era_note": "Community Unity reverse-engineering rebuild of Bad Piggies 2.3.6 by BP-Innovation (repo 2014-2020). This version is from 2020 and newer than the 2013 game; it is not the original 2013 build.",
+      "notes": "License: MIT. LATER VERSION: release v2.3.6 (2020-02-27) is newer than the 2013 game. The released APK was downloaded and verified on 2026-12-25: package com.rovio.BadPiggies, version 2.3.6, versionCode 1, minSdk 16, targetSdk 26, 54,563,163 bytes, sha256 9bb22087..., with armeabi-v7a only. So the released APK is 32-bit and cannot run on the arm64-only S25 Ultra, despite the project name. The repo contains a Unity project that can be rebuilt on Windows/Android, but no arm64 build was released or tested by us. The original Bad Piggies 1.6.0 entry stays as history.",
+      "tags": [
+        "community-port",
+        "unity",
+        "2020",
+        "later-version",
+        "not-arm64",
+        "bad-piggies"
+      ],
+      "source": {
+        "upstream": "https://github.com/BP-Innovation/Bad-Piggies-Original",
+        "download_page": "https://github.com/BP-Innovation/Bad-Piggies-Original/releases/tag/v2.3.6",
+        "license": "MIT"
+      },
+      "compatibility": {
+        "status": "not_arm64",
+        "notes": "Released APK has armeabi-v7a libraries only (libunity.so, libmono*.so, libmain.so). It cannot run on the arm64-only S25 Ultra. A rebuild from the Unity source for ARM64 is not released or tested."
+      },
+      "versions": [
+        {
+          "version": "2.3.6",
+          "version_code": 1,
+          "date": "2020-02-27",
+          "file": "Bad-Piggies-2.3.6-Android.apk",
+          "url": "https://github.com/BP-Innovation/Bad-Piggies-Original/releases/download/v2.3.6/Bad-Piggies-2.3.6-Android.apk",
+          "sha256": "9bb22087f12d8203f118291001022ac2ce2f62fe7046394f0603320491dd6242",
+          "size": 54563163,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded and verified 2026-12-25 (sha256, size, ABIs and manifest read from the file). 32-bit only; this is the 2020 community remake, later than the 2013 game.",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No patch can add arm64 code; the release APK is 32-bit only."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-classic-8.0.3-arm32",
+      "title": "Angry Birds Classic 8.0.3 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirds",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Classic 8.0.3 (2022 update of the 2009 game). Needed by the arm32-revive profile games/classic.",
+      "notes": "Downloaded from APKPure on 2026-12-26: package com.rovio.angrybirds, version 8.0.3, versionCode 22680302, 103,362,387 bytes. Guest library lib/armeabi-v7a/libAngryBirdsClassic.so sha256 049fc373...a67df84 matches the arm32-revive games/classic profile. The full APK hash differs from the profile comment (3c86364e...); the guest library is the same. This is the 32-bit original, not the ARM64 port. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "classic"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/angry-birds/com.rovio.angrybirds",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "8.0.3",
+          "version_code": 22680302,
+          "date": "",
+          "file": "AngryBirdsClassic-8.0.3-arm32.apk",
+          "url": "",
+          "sha256": "0580c3d3f79b21b344940bea65b8fadc22e8e5599c89dfe9b5e8a85004846b9a",
+          "size": 103362387,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKPure (d.apkpure.com/b/APK/com.rovio.angrybirds?versionCode=22680302) on 2026-12-26. SHA-256, package, versionName 8.0.3, versionCode 22680302, ABIs and manifest read from the file. Guest lib libAngryBirdsClassic.so sha256 049fc3739ff9075b3ad1557597fa6a40e5f242c4fb761855ce50b4ff2a67df84 matches arm32-revive games/classic/profile.toml. APKMirror also serves 8.0.3 but with a different APK hash (0d533148...), same guest lib.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.rovio.angrybirds",
+              "version_code": 22680302,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-rio-2.6.13-arm32",
+      "title": "Angry Birds Rio 2.6.13 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsrio",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Rio 2.6.13. Needed by the arm32-revive profile games/rio.",
+      "notes": "Downloaded from APKPure on 2026-12-26: package com.rovio.angrybirdsrio, version 2.6.13, versionCode 2676, 49,823,743 bytes, sha256 64638e32...ae2beb1. This is the exact file hash in the arm32-revive games/rio profile. Guest library lib/armeabi-v7a/libAngryBirdsRio.so matches too. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "rio"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/angry-birds-rio/com.rovio.angrybirdsrio",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly. The ARM64 port is a separate entry."
+      },
+      "versions": [
+        {
+          "version": "2.6.13",
+          "version_code": 2676,
+          "date": "",
+          "file": "AngryBirdsRio-2.6.13-arm32.apk",
+          "url": "",
+          "sha256": "64638e3207f0d2913b6882d1f1edc32e2abb736d938341d45525b0172ae2beb1",
+          "size": 49823743,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKPure (d.apkpure.com/b/APK/com.rovio.angrybirdsrio?versionCode=2676) on 2026-12-26. SHA-256, package, versionName 2.6.13, versionCode 2676, ABIs and manifest read from the file. Matches the arm32-revive games/rio profile APK sha256 64638e32...ae2beb1 and guest lib libAngryBirdsRio.so sha256 980fad19...86b.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.rovio.angrybirdsrio",
+              "version_code": 2676,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-rio-1.0.0-arm32",
+      "title": "Angry Birds Rio 1.0.0 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsrio",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Rio 1.0.0. Needed by the arm32-revive profile games/rio-1.0.0.",
+      "notes": "Downloaded from archive.org item angry-birds-rio-1-0-0-apk on 2026-12-26: package com.rovio.angrybirdsrio, version 1.0.0, versionCode 100, 13,143,663 bytes. Guest library lib/armeabi-v7a/libangrybirds.so sha256 d157d88d...3fac97 matches arm32-revive games/rio-1.0.0. The full APK differs from the profile copy (13,410,771 bytes); guest library matches. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "rio"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/angry-birds-rio-1-0-0-apk",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "version_code": 100,
+          "date": "",
+          "file": "angry-birds-rio-1-0-0.apk",
+          "url": "https://archive.org/download/angry-birds-rio-1-0-0-apk/angry-birds-rio-1-0-0.apk",
+          "sha256": "5cdf424d7a1a5eb257a1bb74dc74ccf8f2f91652a177bf2f97f945281c6cebc1",
+          "size": 13143663,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a"
+          ],
+          "min_sdk": 4,
+          "target_sdk": 8,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from archive.org (angry-birds-rio-1-0-0-apk/angry-birds-rio-1-0-0.apk) on 2026-12-26. SHA-256, package, versionName 1.0.0, versionCode 100, ABIs and manifest read from the file. Guest lib libangrybirds.so sha256 d157d88d7925463f169dbc69f98a2685b8308d84c6426b4d9c154d31d73fac97 matches arm32-revive games/rio-1.0.0/profile.toml.",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-seasons-6.6.2-arm32",
+      "title": "Angry Birds Seasons 6.6.2 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsseasons",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Seasons 6.6.2. Needed by the arm32-revive profile games/seasons.",
+      "notes": "Downloaded from APKPure on 2026-12-26: package com.rovio.angrybirdsseasons, version 6.6.2, versionCode 6620, 104,717,299 bytes. Guest library lib/armeabi-v7a/libAngryBirdsSeasonsFull.so sha256 8183b73d...39baf matches arm32-revive games/seasons. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "seasons"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/angry-birds-seasons/com.rovio.angrybirdsseasons",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly. The ARM64 port is a separate entry."
+      },
+      "versions": [
+        {
+          "version": "6.6.2",
+          "version_code": 6620,
+          "date": "",
+          "file": "AngryBirdsSeasons-6.6.2-arm32.apk",
+          "url": "",
+          "sha256": "4d02bef2a363b48d33744c748588a2f8e1d5fcf96b4bd8ea6973a8c9ec84a148",
+          "size": 104717299,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 22,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKPure (d.apkpure.com/b/APK/com.rovio.angrybirdsseasons?versionCode=6620) on 2026-12-26. SHA-256, package, versionName 6.6.2, versionCode 6620, ABIs and manifest read from the file. Guest lib libAngryBirdsSeasonsFull.so sha256 8183b73d9e2873e0bd3c661acbfef7e6eeef40c3403916e98830f97a9e239baf matches arm32-revive games/seasons/profile.toml.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.rovio.angrybirdsseasons",
+              "version_code": 6620,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-seasons-3.1.1-arm32",
+      "title": "Angry Birds Seasons 3.1.1 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsseasons",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Seasons 3.1.1. Needed by the arm32-revive profile games/seasons-3.1.1.",
+      "notes": "Downloaded from APKMirror on 2026-12-26: package com.rovio.angrybirdsseasons, version 3.1.1, versionCode 3101, 35,160,734 bytes. Guest library lib/armeabi-v7a/libAngryBirdsSeasons.so sha256 38a436c8...3937b matches arm32-revive games/seasons-3.1.1. APKMirror copy is Rovio-signed; the profile copy was an AOSP-test-keyed forum rebuild, but the guest library hash matches. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "seasons"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-seasons/angry-birds-seasons-3-1-1-release/angry-birds-seasons-3-1-1-android-apk-download/",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "3.1.1",
+          "version_code": 3101,
+          "date": "",
+          "file": "AngryBirdsSeasons-3.1.1-arm32.apk",
+          "url": "",
+          "sha256": "8e29db11f007d2655581f0857a7a0122fc9ffe958a2e4cf84434ca163335d201",
+          "size": 35160734,
+          "kind": "apk",
+          "abis": [
+            "armeabi",
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 8,
+          "target_sdk": 13,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKMirror (angry-birds-seasons-3-1-1-android-apk-download) on 2026-12-26. SHA-256, package, versionName 3.1.1, versionCode 3101, ABIs and manifest read from the file. Guest lib libAngryBirdsSeasons.so sha256 38a436c8ded22e6e70697ece70aa84d7405f19408acb52118c92c8c09433937b matches arm32-revive games/seasons-3.1.1/profile.toml. The full APK size differs from the profile forum copy (35,194,610 bytes); guest library matches.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-seasons/angry-birds-seasons-3-1-1-release/angry-birds-seasons-3-1-1-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-space-hd-2.2.14-arm32",
+      "title": "Angry Birds Space HD 2.2.14 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsspaceHD",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Space HD 2.2.14. Needed by the arm32-revive profile games/space.",
+      "notes": "Downloaded from APKPure on 2026-12-26: package com.rovio.angrybirdsspaceHD, version 2.2.14, versionCode 221400, 48,469,468 bytes. Guest library lib/armeabi-v7a/libAngryBirdsSpace.so sha256 cc11a1e9...6b1ce matches arm32-revive games/space. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "space"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/angry-birds-space/com.rovio.angrybirdsspaceHD",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "2.2.14",
+          "version_code": 221400,
+          "date": "",
+          "file": "AngryBirdsSpaceHD-2.2.14-arm32.apk",
+          "url": "",
+          "sha256": "ae65323803e9c5a6cee05b273713a0722ca9f61ebda46db48f067e0eee1d4613",
+          "size": 48469468,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKPure (d.apkpure.com/b/APK/com.rovio.angrybirdsspaceHD?versionCode=221400) on 2026-12-26. SHA-256, package, versionName 2.2.14, versionCode 221400, ABIs and manifest read from the file. Guest lib libAngryBirdsSpace.so sha256 cc11a1e9d5d18cc04cd57a08802f03f2e5a5cd869f0e056d8ba92e695fb6b1ce matches arm32-revive games/space/profile.toml.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.rovio.angrybirdsspaceHD",
+              "version_code": 221400,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-star-wars-hd-1.5.13-arm32",
+      "title": "Angry Birds Star Wars HD 1.5.13 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsstarwarshd.premium.iap",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Star Wars HD 1.5.13. Needed by the arm32-revive profile games/star-wars.",
+      "notes": "Downloaded from APKMirror on 2026-12-26: package com.rovio.angrybirdsstarwarshd.premium.iap, version 1.5.13, versionCode 151300, 50,360,700 bytes. Guest library lib/armeabi-v7a/libAngryBirdsStarWars.so sha256 10c050d8...b5b2c matches arm32-revive games/star-wars. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "star-wars"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-star-wars-hd-2/angry-birds-star-wars-hd-2-1-5-13-release/angry-birds-star-wars-hd-1-5-13-android-apk-download/",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly. The ARM64 SD/HD port is a separate entry."
+      },
+      "versions": [
+        {
+          "version": "1.5.13",
+          "version_code": 151300,
+          "date": "",
+          "file": "AngryBirdsStarWarsHD-1.5.13-arm32.apk",
+          "url": "",
+          "sha256": "17ec1467909efe034f59384a053abe644c17305ae28ad61bc4f347885a4b3ce9",
+          "size": 50360700,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKMirror (angry-birds-star-wars-hd-1-5-13-android-apk-download) on 2026-12-26. SHA-256, package, versionName 1.5.13, versionCode 151300, ABIs and manifest read from the file. Guest lib libAngryBirdsStarWars.so sha256 10c050d8b53a89290058ad1dc79e98169e423f6dae852e2998cb9eb9be9b5b2c matches arm32-revive games/star-wars/profile.toml.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-star-wars-hd-2/angry-birds-star-wars-hd-2-1-5-13-release/angry-birds-star-wars-hd-1-5-13-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-star-wars-ii-1.9.25-arm32",
+      "title": "Angry Birds Star Wars II 1.9.25 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsstarwarsii.ads",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Star Wars II 1.9.25 (regular ads package). Needed by the arm32-revive profile games/star-wars-ii.",
+      "notes": "Downloaded from APKPure on 2026-12-26: package com.rovio.angrybirdsstarwarsii.ads, version 1.9.25, versionCode 192500, 52,826,716 bytes. Guest library lib/armeabi-v7a/libAngryBirdsStarWarsII.so sha256 b7152ac9...737d matches arm32-revive games/star-wars-ii. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "star-wars-ii"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/angry-birds-star-wars-ii/com.rovio.angrybirdsstarwarsii.ads",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly. The ARM64 port is a separate entry."
+      },
+      "versions": [
+        {
+          "version": "1.9.25",
+          "version_code": 192500,
+          "date": "",
+          "file": "AngryBirdsStarWarsII-1.9.25-arm32.apk",
+          "url": "",
+          "sha256": "1b48b0160d987850b0aca2a7c8df216cfb72f2b20f36fb0b033cf45ef5783075",
+          "size": 52826716,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKPure (d.apkpure.com/b/APK/com.rovio.angrybirdsstarwarsii.ads?versionCode=192500) on 2026-12-26. SHA-256, package, versionName 1.9.25, versionCode 192500, ABIs and manifest read from the file. Guest lib libAngryBirdsStarWarsII.so sha256 b7152ac92f260e0d41fa7edd7045e40c0269dec070fef111247a181c6f02737d matches arm32-revive games/star-wars-ii/profile.toml.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.rovio.angrybirdsstarwarsii.ads",
+              "version_code": 192500,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-star-wars-ii-amz-1.9.25-arm32",
+      "title": "Angry Birds Star Wars II 1.9.25 Amazon (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsstarwarsii.ads.amz",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit, content inside APK)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Amazon build of Angry Birds Star Wars II 1.9.25. Needed by the arm32-revive profile games/star-wars-ii-amz.",
+      "notes": "Downloaded from archive.org item angry-birds-star-wars-ii-android-assets-restored on 2026-12-26: package com.rovio.angrybirdsstarwarsii.ads.amz, version 1.9.25, versionCode 192500, 65,083,481 bytes. Guest library lib/armeabi-v7a/libAngryBirdsStarWarsII.so sha256 4269b18c...17ad81 matches arm32-revive games/star-wars-ii-amz. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "star-wars-ii",
+        "amazon"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/angry-birds-star-wars-ii-android-assets-restored",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive (Amazon package with game content inside the APK). ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "1.9.25",
+          "version_code": 192500,
+          "date": "",
+          "file": "AngryBirdsStarWarsII-1.9.25-amz-arm32.apk",
+          "url": "https://archive.org/download/angry-birds-star-wars-ii-android-assets-restored/Angry%20Birds%20Star%20Wars%20II%20APKs/Angry%20Birds%20Star%20Wars%20II%20%28Original%20V-1.9.25%29.apk",
+          "sha256": "4a0ab727ac79884ed5b55d64b3196c140fa1b5f5980c6e547ee1991293ece879",
+          "size": 65083481,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 16,
+          "target_sdk": 26,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from archive.org (angry-birds-star-wars-ii-android-assets-restored, Angry Birds Star Wars II (Original V-1.9.25).apk) on 2026-12-26. SHA-256, package com.rovio.angrybirdsstarwarsii.ads.amz, versionName 1.9.25, versionCode 192500, ABIs and manifest read from the file. Guest lib libAngryBirdsStarWarsII.so sha256 4269b18c29b254a63f94c791ffaae8d8e55479747cf5408f21949c670217ad81 matches arm32-revive games/star-wars-ii-amz/profile.toml.",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-stella-1.1.5-arm32",
+      "title": "Angry Birds Stella 1.1.5 (32-bit original, arm32-revive)",
+      "package": "com.rovio.angrybirdsstella",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Angry Birds Stella 1.1.5. Needed by the arm32-revive profile games/stella.",
+      "notes": "Downloaded from APKMirror on 2026-12-26: package com.rovio.angrybirdsstella, version 1.1.5, versionCode 1152, 52,408,504 bytes. Guest library lib/armeabi-v7a/libPurple.so sha256 03f567d1...5767 matches arm32-revive games/stella. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "stella"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-slingshot-stella/angry-birds-slingshot-stella-1-1-5-release/angry-birds-slingshot-stella-1-1-5-android-apk-download/",
+        "license": "Commercial game (Rovio); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "1.1.5",
+          "version_code": 1152,
+          "date": "",
+          "file": "AngryBirdsStella-1.1.5-arm32.apk",
+          "url": "",
+          "sha256": "9c73840144747d15ef3cf32af233c3f006f8bc0f8615320843dd7eb53118c260",
+          "size": 52408504,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 14,
+          "target_sdk": 21,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKMirror (angry-birds-slingshot-stella-1-1-5-android-apk-download) on 2026-12-26. SHA-256, package, versionName 1.1.5, versionCode 1152, ABIs and manifest read from the file. Guest lib libPurple.so sha256 03f567d12fb608b0d3cb0713fcb188407c6f6c0f4d3e29cb2f3515bc0c265767 matches arm32-revive games/stella/profile.toml.",
+          "sources": [
+            {
+              "type": "apkmirror",
+              "page": "https://www.apkmirror.com/apk/rovio-entertainment-corporation/angry-birds-slingshot-stella/angry-birds-slingshot-stella-1-1-5-release/angry-birds-slingshot-stella-1-1-5-android-apk-download/"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "99-bricks-2.5.0-arm32",
+      "title": "99 Bricks Wizard Academy 2.5.0 (32-bit original, arm32-revive)",
+      "package": "nl.weirdbeard.brickswizardacademy",
+      "category": 3,
+      "release_year": null,
+      "engine": "Unity (32-bit native)",
+      "genres": [
+        "Puzzle"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit 99 Bricks Wizard Academy 2.5.0. Needed by the arm32-revive profile games/99-bricks.",
+      "notes": "Downloaded from APKPure on 2026-12-26: package nl.weirdbeard.brickswizardacademy, version 2.5.0, versionCode 18, 48,954,883 bytes, sha256 7bb96a2b...019b0. Matches the arm32-revive games/99-bricks profile original APK hash. Guest libraries libmain.so, libmono.so and libunity.so match too. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "99-bricks",
+        "unity"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/99-bricks-wizard-academy/nl.weirdbeard.brickswizardacademy",
+        "license": "Commercial game; not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "2.5.0",
+          "version_code": 18,
+          "date": "",
+          "file": "99Bricks-2.5.0-arm32.apk",
+          "url": "",
+          "sha256": "7bb96a2b0f6f3dc45556199ef35d60ba222fa17f6eaf427ee46e2ff2f55019b0",
+          "size": 48954883,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 10,
+          "target_sdk": 21,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from APKPure (d.apkpure.com/b/APK/nl.weirdbeard.brickswizardacademy?versionCode=18) on 2026-12-26. SHA-256, package, versionName 2.5.0, versionCode 18, ABIs and manifest read from the file. Matches the arm32-revive games/99-bricks profile APK sha256 and guest libs libmain.so / libmono.so / libunity.so.",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "nl.weirdbeard.brickswizardacademy",
+              "version_code": 18,
+              "kind": "APK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "doodle-jump-spongebob-1.02-arm32",
+      "title": "Doodle Jump SpongeBob 1.02 (32-bit original, arm32-revive)",
+      "package": "com.mtvn.SpongeBobDoodleJump",
+      "category": 3,
+      "release_year": null,
+      "engine": "Unity (32-bit native)",
+      "genres": [
+        "Arcade",
+        "Platformer"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Doodle Jump SpongeBob SquarePants 1.02. Needed by the arm32-revive profile games/spongebob-doodle-jump.",
+      "notes": "Downloaded from archive.org item com.mtvn.SpongeBobDoodleJump-1.02 on 2026-12-26: package com.mtvn.SpongeBobDoodleJump, version 1.02, versionCode 25, 49,886,443 bytes. Guest libraries libmain.so, libmono.so and libunity.so match arm32-revive games/spongebob-doodle-jump. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "doodle-jump",
+        "spongebob",
+        "unity"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://archive.org/details/com.mtvn.SpongeBobDoodleJump-1.02",
+        "license": "Commercial game; not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads and verifies it, then saves it in the app downloads folder. The S25 Ultra cannot install it directly."
+      },
+      "versions": [
+        {
+          "version": "1.02",
+          "version_code": 25,
+          "date": "",
+          "file": "SpongeBobDoodleJump-1.02-arm32.apk",
+          "url": "https://archive.org/download/com.mtvn.SpongeBobDoodleJump-1.02/com.mtvn.SpongeBobDoodleJump-1.02.apk",
+          "sha256": "142b4ede08296e32782babbae81ee7699b5dd7bd547aa73cba4105548be9441c",
+          "size": 49886443,
+          "kind": "apk",
+          "abis": [
+            "armeabi-v7a"
+          ],
+          "min_sdk": 10,
+          "target_sdk": 19,
+          "splits": 0,
+          "verified": true,
+          "note": "Downloaded from archive.org (com.mtvn.SpongeBobDoodleJump-1.02/com.mtvn.SpongeBobDoodleJump-1.02.apk) on 2026-12-26. SHA-256, package, versionName 1.02, versionCode 25, ABIs and manifest read from the file. Guest libs libmain.so sha256 df20f390...a8dfb, libmono.so and libunity.so match arm32-revive games/spongebob-doodle-jump/profile.toml.",
+          "sources": []
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    },
+    {
+      "id": "angry-birds-star-wars-ii-2.1-arm32",
+      "title": "Angry Birds Star Wars II rework v2.1 (32-bit original, arm32-revive)",
+      "package": "angrybirds_starwars2v2.v1",
+      "category": 3,
+      "release_year": null,
+      "engine": "Rovio native C++ (32-bit fan rework)",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "port": false,
+      "era_note": "Fan rework v2.1 of Angry Birds Star Wars II, a YouTuber's mod of 1.8.1 sent by a forum user. Needed by the arm32-revive profile games/star-wars-ii-2.1.",
+      "notes": "No public source found on 2026-12-26. The exact rework APK (original/AB_StarWars2_v2.1.apk, 113,273,257 bytes, package angrybirds_starwars2v2.v1, versionCode 1811, version 2.1, guest lib libAngryBirdsStarWarsII.so sha256 9da07e01...04f3ef) is a private forum file. APKPure and APKMirror have no package angrybirds_starwars2v2.v1. archive.org item absw-2-v-2.0 is Star Wars II 1.8.1 premium (package com.rovio.angrybirdsstarwarsii.premium, different package and guest lib), and the v2.1 7z item is the PC game, not an APK. This entry stays unavailable until a verified public file exists.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "angry-birds",
+        "star-wars-ii",
+        "rework"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://github.com/ShredRum/arm32-revive",
+        "license": "Fan rework; not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "unavailable",
+        "notes": "No public download source. The arm32-revive profile needs the forum user file AB_StarWars2_v2.1.apk (113,273,257 bytes, package angrybirds_starwars2v2.v1, versionCode 1811); it is not on APKPure, APKMirror or archive.org. No verified hash is in the catalog, so Import file is not offered for this entry."
+      },
+      "versions": [],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK with the matching arm32-revive profile."
+      },
+      "verified": false,
+      "availability": "unavailable"
+    },
+    {
+      "id": "minecraft-story-mode-1.37-arm32",
+      "title": "Minecraft: Story Mode 1.37 (32-bit original, arm32-revive)",
+      "package": "com.telltalegames.minecraft100",
+      "category": 3,
+      "release_year": null,
+      "engine": "Telltale engine (SDL2 + FMOD, 32-bit native)",
+      "genres": [
+        "Action",
+        "Simulation"
+      ],
+      "port": false,
+      "era_note": "Original 32-bit Minecraft: Story Mode 1.37 (Telltale, 2015). Needed by the arm32-revive profile games/mcsm.",
+      "notes": "Downloaded from APKPure on 2026-12-26 as an XAPK: 800,147,921 bytes, sha256 8872a42f...441651. Inside: base APK com.telltalegames.minecraft100.apk (19,659,383 bytes, sha256 023db60c...0dd8) with package com.telltalegames.minecraft100, version 1.37, versionCode 10137, minSdk 10, targetSdk 23, ABIs armeabi-v7a + x86, plus OBB main.10129 (777,022,337 bytes) and patch.10135 (3,402,570 bytes). Guest libraries libmain.so, libSDL2.so, libfmod.so, libfmodstudio.so and libGameEngine.so all match the arm32-revive games/mcsm profile. The profile also uses a separate owner data tree (Android/data episodes, Telltale manifests) that is not in this public XAPK. The XAPK is saved whole in the app downloads folder; its OBB files are not installed by the app. Not redistributed by ClassicDroid.",
+      "tags": [
+        "original",
+        "32-bit",
+        "arm32-revive",
+        "minecraft",
+        "telltale",
+        "xapk"
+      ],
+      "source": {
+        "upstream": "",
+        "download_page": "https://apkpure.com/minecraft-story-mode/com.telltalegames.minecraft100",
+        "license": "Commercial game (Telltale); not redistributed. For personal use with arm32-revive."
+      },
+      "compatibility": {
+        "status": "needs_arm32_revive",
+        "notes": "32-bit original for arm32-revive. ClassicDroid downloads the XAPK, verifies its size/SHA-256 and the base APK package, version, ABIs and manifest, then saves the whole XAPK in the app downloads folder. The S25 Ultra cannot install it directly. The OBB files inside are not installed by the app."
+      },
+      "versions": [
+        {
+          "version": "1.37",
+          "version_code": 10137,
+          "date": "",
+          "file": "MinecraftStoryMode-1.37-arm32.apk",
+          "url": "",
+          "sha256": "8872a42f00dd05b4480797bac29976affc26c012433f904f8ba63882d5441651",
+          "size": 800147921,
+          "kind": "bundle",
+          "abis": [
+            "armeabi-v7a",
+            "x86"
+          ],
+          "min_sdk": 10,
+          "target_sdk": 23,
+          "splits": 1,
+          "verified": true,
+          "note": "Downloaded from APKPure XAPK (d.apkpure.com/b/XAPK/com.telltalegames.minecraft100?versionCode=10137) on 2026-12-26. SHA-256, size, split list and OBB list read from the XAPK; base APK com.telltalegames.minecraft100.apk (19,659,383 bytes, sha256 023db60c116a5da77cf19dbbc81a3164bf00548a075093b61af6d381b76c0dd8) has package com.telltalegames.minecraft100, versionName 1.37, versionCode 10137, minSdk 10, targetSdk 23, ABIs armeabi-v7a + x86. Guest libs libmain.so sha256 e0b49842...ca5 and deps libSDL2/libfmod/libfmodstudio/libGameEngine match arm32-revive games/mcsm/profile.toml. XAPK also contains Android/obb/.../main.10129 (777,022,337 b) and patch.10135 (3,402,570 b).",
+          "sources": [
+            {
+              "type": "apkpure",
+              "package": "com.telltalegames.minecraft100",
+              "version_code": 10137,
+              "kind": "XAPK"
+            }
+          ]
+        }
+      ],
+      "patch": {
+        "recipe": "none",
+        "steps": [],
+        "note": "No ClassicDroid patch needed. Use this original APK/XAPK data with the matching arm32-revive profile."
+      },
+      "verified": true,
+      "availability": "available"
+    }
+  ],
+  "genres": [
+    "Action",
+    "Arcade",
+    "Casual",
+    "Platformer",
+    "Puzzle",
+    "RPG",
+    "Shooter",
+    "Simulation",
+    "Strategy",
+    "Tower Defense"
+  ],
+  "tools": [
+    {
+      "id": "arm32-revive",
+      "name": "arm32-revive (Dynarmic ARM32-to-ARM64 runner, built)",
+      "url": "https://github.com/ShredRum/arm32-revive",
+      "license": "GPL-3.0",
+      "summary": "Runs unmodified 32-bit classic APKs on 64-bit-only phones through a Dynarmic translator. Built on the laptop on 2026-12-25 with the repo's own scripts; the first output is an Angry Birds Rio 2.6.13 port APK.",
+      "note": "GPL-3.0. ClassicDroid does not use or copy its code; it was built in a temp folder outside this MIT repo. Supported profiles: Angry Birds Classic 8.0.3, Rio 2.6.13 and 1.0.0, Seasons 6.6.2 and 3.1.1, Space HD 2.2.14, Star Wars HD 1.5.13, Star Wars II 1.9.25 (Amazon) and 2.1, Stella 1.1.5, 99 Bricks Wizard Academy 2.5.0, Doodle Jump SpongeBob SquarePants 1.02, Minecraft: Story Mode 1.37. Each game needs its own matching original 32-bit APK (checked by SHA-256). Android 10+ phone; Android 7-9 needs the --sandbox library build. The built output APK below is published as a GitHub release asset on GoboVR/classicdroid v0.3.0; the GPL-3.0 source stays in its own repo and is not in this MIT repo.",
+      "output": {
+        "file": "arm32-revive-rio-2.6.13.apk",
+        "sha256": "37ec2c7738bf9c83ce49d252ee7b45e02d2c4cecd7d45cbf8edef474e6c939a3",
+        "size": 51176203,
+        "package": "com.rovio.angrybirdsrio",
+        "version": "2.6.13",
+        "version_code": 2676,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "min_sdk": 16,
+        "target_sdk": 26,
+        "local_build": false,
+        "signer": "CN=ab-port (local test key, SHA-256 49588b3fd14572715cc142e63e80fd2e9662549f7330e5335e548e9accd4bab5)",
+        "note": "Built on the laptop from ShredRum/arm32-revive and the original Rovio Rio 2.6.13 APK (APKPure copy, sha256 64638e3207f0d2913b6882d1f1edc32e2abb736d938341d45525b0172ae2beb1; original signer and guest lib hash matched games/rio/profile.toml). It contains the GPL-3.0 libabhost.so host (arm64-v8a) and the untouched game engine as data (libAngryBirdsRio.so sha256 980fad19...86b). Published as GitHub release asset v0.3.0 (arm32-revive-rio-2.6.13.apk); GPL source is not in this MIT repo. Import file stays available as a fallback.",
+        "url": "https://github.com/GoboVR/classicdroid/releases/download/v0.3.0/arm32-revive-rio-2.6.13.apk"
+      }
+    }
+  ],
+  "guides": [
+    {
+      "id": "angry-birds-classic-arm64-build",
+      "title": "Build Angry Birds Classic 1.4.2 ARM64 on Windows",
+      "url": "https://github.com/WhiteMsf/angry-birds-arm64",
+      "summary": "The upstream release is a Windows builder, not an APK. It needs your own original Angry Birds Classic 1.4.2 (142) APK and a 64-bit Windows PC.",
+      "needs": [
+        "Original Angry Birds Classic 1.4.2 APK, versionCode 142, sha256 2524167c113d967c5efd40640387482201a14c06124f70f2d1700fff1839d5ed",
+        "64-bit Windows PC",
+        "Java 17 or newer JDK",
+        "Android SDK Platform 35 and Build Tools 35.0.0"
+      ],
+      "steps": [
+        "On the release page builder-preview-v0.1.1, download AngryBirds-ARM64-Builder-Preview.zip and AngryBirds-ARM64-Builder-Preview.zip.sha256.",
+        "Check that the ZIP SHA-256 is 2bceadd1ab8c5e3c388f2254af6713fcd45d356c49b6a69afa3bc370492d348a.",
+        "Extract the ZIP and run AngryBirdsArm64Builder.exe. Windows may show a warning because the file is unsigned.",
+        "Select your original 1.4.2 (142) APK and a new output path, then press Build ARM64 APK.",
+        "The builder rejects any other APK. The result is package dev.angryarm64.stage24 with arm64-v8a only.",
+        "Copy the result to the S25 Ultra and install it. If Android refuses to update an older copy, uninstall the old copy first; that removes its app data."
+      ],
+      "note": "ClassicDroid does not have a ready APK for this entry. The builder does not upload game data and keeps the original APK unchanged. It was not built by us: we have no original 1.4.2 APK and no Windows PC. The generated app is a debug-style preview port, not an official Rovio app."
+    },
+    {
+      "id": "angry-birds-rio-arm64-build",
+      "title": "Angry Birds Rio 2.6.13 ARM64: community repo build status",
+      "url": "https://github.com/Rapetec/angry-birds-rio-android-port",
+      "summary": "The Rapetec repo has no source code and no GitHub release. It only has the author's AngryBirdsRio-arm64.apk. ClassicDroid now lists that repo APK as a download (community repo build, not an official Rovio release).",
+      "needs": [
+        "Nothing to build from this repo: it has no source code",
+        "If the author later publishes source: the source code and Gobo's own original Angry Birds Rio 2.6.13 APK"
+      ],
+      "steps": [
+        "For the ready APK: use the Download and install button on the game entry. It downloads AngryBirdsRio-arm64.apk from the author's GitHub repo and checks sha256 2b0dab4a...cb1.",
+        "The repo only has README.md and AngryBirdsRio-arm64.apk (commit c40d745), so there is nothing to compile.",
+        "If you want to build from source: ask the author to publish the source. No source build was done by us.",
+        "Checked facts: package com.rovio.angrybirdsrio, version 2.6.13, versionCode 2676, minSdk 29, targetSdk 29, arm64-v8a only, 44,929,560 bytes.",
+        "This is a community repo build, not an official Rovio release. It is for personal use and the game belongs to Rovio."
+      ],
+      "note": "License: no license file; README says for personal use, game belongs to Rovio. No ads, no tracking, no internet permission in the checked APK."
+    },
+    {
+      "id": "arm32-revive-build",
+      "title": "Build arm32-revive and package Angry Birds Rio 2.6.13 (32-bit on arm64)",
+      "url": "https://github.com/ShredRum/arm32-revive",
+      "summary": "These are the exact steps that passed on the laptop on 2026-12-25. The repo's scripts build a GPL-3.0 host library and turn a matching original 32-bit APK into an arm64-v8a APK. The result below is one game (Rio 2.6.13); other supported games use the same scripts with their own profile and original APK.",
+      "needs": [
+        "Linux x86_64 host with about 30 GB free disk, Python 3, JDK 17+, CMake, make, git, curl, unzip and llvm-strip",
+        "Android SDK build-tools 35.0.0, Android NDK r27c (27.2.12479018), apktool 3.0.3 under tools/",
+        "dynarmic at commit a46601580d5512d324104f985b5f0209dc980ddc with submodules and all patches/dynarmic/*.patch applied, plus Boost 1.84 headers in thirdparty/boost",
+        "Your own original game APK matching games/<id>/profile.toml. For Rio: com.rovio.angrybirdsrio 2.6.13, versionCode 2676, signer sha256 3bf28170...a50d, libAngryBirdsRio.so sha256 980fad19...486b",
+        "A local signing key keys/debug.keystore (CN=ab-port)"
+      ],
+      "steps": [
+        "Install tools: sdkmanager --sdk_root=tools/android-sdk \"build-tools;35.0.0\" \"ndk;27.2.12479018\" \"platform-tools\"; download apktool_3.0.3.jar to tools/.",
+        "Clone dynarmic into thirdparty/dynarmic, checkout a46601580d5512d324104f985b5f0209dc980ddc, run git submodule update --init --recursive, then: for p in patches/dynarmic/*.patch; do git -C thirdparty/dynarmic apply \"../../$p\"; done.",
+        "Download Boost 1.84 headers: curl -LO https://archives.boost.io/release/1.84.0/source/boost_1_84_0.tar.gz; tar xzf boost_1_84_0.tar.gz boost_1_84_0/boost; mv boost_1_84_0/boost thirdparty/boost.",
+        "Make the signing key: keytool -genkeypair -keystore keys/debug.keystore -alias dbg -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 36500 -dname \"CN=ab-port\".",
+        "Put the original APK at games/rio/original/com.rovio.angrybirdsrio.2676.apk.",
+        "Build the phone host library for Android 10+: scripts/build-lib.sh (produces host/build-android/libabhost.so, arm64-v8a, API 29).",
+        "Decode and patch the game tree: scripts/prepare-tree.sh rio --force. It moves the guest .so, patches Gen.smali (AngryBirdsRio -> abhost), adds assets and checks the guest SHA-256.",
+        "Package and sign the APK with v1+v2+v3: scripts/build-apk.sh rio. Output: games/rio/work/apk_signed.apk, package com.rovio.angrybirdsrio.",
+        "Check the result, then install on the S25 Ultra with adb install -r games/rio/work/apk_signed.apk. Uninstall any publisher-signed original first (different signature)."
+      ],
+      "note": "Build result on the laptop 2026-12-25: libabhost.so md5 cddac302f3ece7edfdc696ff08c79260; output APK 51,176,203 bytes, sha256 37ec2c7738bf9c83ce49d252ee7b45e02d2c4cecd7d45cbf8edef474e6c939a3, package com.rovio.angrybirdsrio 2.6.13 (versionCode 2676), minSdk 16, targetSdk 26, arm64-v8a only, signed CN=ab-port. The repo has no releases; the GPL-3.0 source and this output stay outside the MIT repo and are not redistributed. Native checks on the laptop also passed: scripts/build-lib.sh --native built, fmt_test printed ALL OK, and the harness on the Rio guest printed init done: 54/55 clean, svc=0 halts=54 (matches the repo REVIEW.md gate: 54/55, halts 54, LOUD 0; the harness exits 1 because one init is expected not to return cleanly). Not yet tested on the S25 Ultra by us. Android 7-9 needs scripts/build-lib.sh --sandbox and SANDBOX=1 scripts/build-apk.sh rio. Runtime logs: adb logcat -s abhost."
+    }
+  ]
+}

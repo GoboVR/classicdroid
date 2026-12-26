@@ -1,0 +1,60 @@
+{
+  "note": "Patch recipes used by tools/classicdroid.py patch. The catalog entry patch.recipe names one of these. Ops: dex_patch, set_target_sdk, set_exported, add_max_aspect, set_landscape, strip_32bit_so. Every recipe signs with apksigner v2+v3 at the end.",
+  "recipes": {
+    "echo-flappybird": {
+      "why": "Flappy Bird 1.3 (AndEngine): nops six setRequestedOrientation calls, forces landscape, raises targetSdk to 26 so Android does not block the install. From GoboVR/echo-show-launcher.",
+      "steps": [
+        {"op": "dex_patch", "value": "flappybird"},
+        {"op": "set_landscape"},
+        {"op": "set_target_sdk", "value": "26"}
+      ]
+    },
+    "echo-angrybirds": {
+      "why": "Angry Birds 4.2.0: nops the Play billing bindService call that crashes with targetSdk 26, raises targetSdk to 26, adds max_aspect 2.4. From GoboVR/echo-show-launcher.",
+      "steps": [
+        {"op": "dex_patch", "value": "angrybirds"},
+        {"op": "set_target_sdk", "value": "26"},
+        {"op": "add_max_aspect", "value": "2.4"}
+      ]
+    },
+    "echo-max-aspect": {
+      "why": "Adds android.max_aspect=2.4 so a wide screen (like the Echo Show 5 or a modern phone) is not letterboxed to 16:9. Manifest only. From GoboVR/echo-show-launcher.",
+      "steps": [
+        {"op": "add_max_aspect", "value": "2.4"}
+      ]
+    },
+    "echo-cut-the-rope": {
+      "why": "Cut the Rope 2.2.1: adds max_aspect 2.4 and forces landscape. From GoboVR/echo-show-launcher.",
+      "steps": [
+        {"op": "add_max_aspect", "value": "2.4"},
+        {"op": "set_landscape"}
+      ]
+    },
+    "modernize": {
+      "why": "Default for pure-Java (zero .so) classics on Android 14-17: raises targetSdk to 28, marks components with intent-filters exported=true, strips orphaned 32-bit libs if an arm64 build exists, and signs with v2+v3.",
+      "steps": [
+        {"op": "set_target_sdk", "value": "28"},
+        {"op": "set_exported"},
+        {"op": "strip_32bit_so"}
+      ]
+    },
+    "modernize-landscape-wide": {
+      "why": "modernize plus max_aspect 2.4 and forced landscape, for portrait-only or letterboxed pure-Java games.",
+      "steps": [
+        {"op": "set_target_sdk", "value": "28"},
+        {"op": "set_exported"},
+        {"op": "add_max_aspect", "value": "2.4"},
+        {"op": "set_landscape"},
+        {"op": "strip_32bit_so"}
+      ]
+    },
+    "arm64-lib-swap": {
+      "why": "For an APK that already has arm64-v8a libs: drops the 32-bit lib dirs, marks components exported, raises targetSdk to 28. Drop-in .so swaps must be done first (see docs/PATCHING.md).",
+      "steps": [
+        {"op": "set_target_sdk", "value": "28"},
+        {"op": "set_exported"},
+        {"op": "strip_32bit_so"}
+      ]
+    }
+  }
+}
