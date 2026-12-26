@@ -18,7 +18,7 @@ only, no 32-bit armeabi-v7a).
 - **Client:** Kotlin + Jetpack Compose app with a light and dark theme (follows Android, or
   pick System/Light/Dark in Settings), category sections and a genre filter. Tap **Download
   and install** once: it resolves the real file URL at runtime (direct URL, APKMirror variant
-  page -> download page -> file, APKPure direct endpoint, archive.org), downloads into an
+  page -> download page -> file, archive.org), downloads into an
   app-owned `filesDir/downloads/<game-id>/` folder with progress and error messages, checks
   size, SHA-256, real APK manifest, package, versionCode/versionName and ABIs, then hands the
   file to **Shizuku** when enabled and permitted or to Android's `PackageInstaller` session.
@@ -28,7 +28,9 @@ only, no 32-bit armeabi-v7a).
   project's GitHub release download like normal entries; **Import file** (SAF picker) stays
   as a fallback and is checked the same way before install. Every
   entry has a **Port** or **Original** badge and the list has a Ports / Originals filter.
-  Non-game tools and guides (for example `arm32-revive`) are shown in a separate section.
+  Each card and version shows its source name (**APKMirror**, **archive.org**, **GitHub release**,
+  **F-Droid**, or **Import file** for a file you supply) before you tap. Non-game tools and
+  guides (for example `arm32-revive`) are shown in a separate section.
 - **Toolset:** Python 3 CLI (`tools/classicdroid.py`) that inspects APKs, adds entries, checks
   hashes and ABIs, and patches APKs (targetSdk, exported, max_aspect, strip 32-bit `.so`,
   dex patches from the Echo Show launcher) and signs them with apksigner v2+v3. A separate
@@ -36,17 +38,18 @@ only, no 32-bit armeabi-v7a).
   verified facts back into the catalog.
 - **No ads, no paid features, no tracking, no proprietary dependencies.**
 
-The catalog does not host game files. It links to the owner's official release page (GitHub,
-F-Droid, APKMirror, APKPure, archive.org) and stores the SHA-256 of the exact file. Each
+The catalog does not host game files. It links to the owner's release page or archive
+(GitHub, F-Droid, APKMirror, archive.org) and stores the SHA-256 of the exact file. Each
 version keeps either a direct `url` or a list of `sources` that the app resolves at install
-time (APKMirror variant page, APKPure package + versionCode, archive.org URL).
+time (APKMirror variant page or archive.org URL). The app shows the source name on every
+card and version before you tap.
 
 ## Repository layout
 
 ```
 catalog.json                 Catalog index (also copied to app/src/main/assets/catalog.json)
 tools/classicdroid.py        CLI: inspect, hash, splits, lint, verify, add, patch
-tools/fetch_sources.py       Resolver: APKMirror API + page, APKPure direct, archive.org; verifies and updates the catalog
+tools/fetch_sources.py       Resolver: APKMirror API + page, archive.org; verifies and updates the catalog
 tools/apkpatch.py            APK/bundle patcher library (binary manifest, .so strip, dex, signing)
 tools/recipes.json           Patch recipes (echo-show-launcher recipes + modernize + arm64-lib-swap)
 app/                         Android app (Kotlin, Jetpack Compose)
@@ -58,23 +61,28 @@ LICENSE                      MIT
 
 ## Catalog categories and entries
 
-The catalog has 42 game entries. 38 are `available`, each with a real download source
-verified by downloading the file and reading its SHA-256, size, ABIs and manifest (24 were
-verified on 2026-12-25; 13 original 32-bit entries for arm32-revive were added and verified
-on 2026-12-26; **Paper Toss v1** now downloads from the project's GitHub release asset).
-Four entries are `unavailable` (no public download): **OpenFlappyBird** (source only),
-**Robo Defense** (paid package, no free source; the free edition has its own entry),
-**Angry Birds Classic 1.4.2 ARM64** (Windows builder only) and **Angry Birds Star Wars II
-rework v2.1** (private forum APK; no public source found on 2026-12-26). The catalog also has
-one non-game tool entry for **arm32-revive** (its built Rio 2.6.13 output APK downloads from
-the same GitHub release, with Import file as fallback) and three guides (WhiteMsf Windows
-builder, Rapetec Rio status, arm32-revive build steps).
+The catalog has 42 game entries. 34 are `available`, each with a real download source
+verified by downloading the file and reading its SHA-256, size, ABIs and manifest. On
+2026-12-26 sources were reworked and verified: Paper Toss 2.1.1 and
+Flappy Bird 1.3 keep APKMirror; Angry Birds Classic 8.0.3 (APKMirror) and Space HD 2.2.14
+(archive.org) were switched to new verified files; Rio 2.6.13, Seasons 6.6.2 and Star Wars II
+1.9.25 were switched to archive.org files with the same SHA-256 as before. **Paper Toss v1**
+still downloads from the project's GitHub release asset. Eight entries are `unavailable` (no
+public download): **OpenFlappyBird** (source only), **Robo Defense** (paid package, no free
+source; the free edition has its own entry), **Angry Birds Classic 1.4.2 ARM64** (Windows
+builder only), **Angry Birds Star Wars II rework v2.1** (private forum APK; no public source
+found on 2026-12-26), **Abduction! 1.52**, **Robo Defense FREE 2.6.3**, **99 Bricks Wizard
+Academy 2.5.0** and **Minecraft: Story Mode 1.37** (no public source without a browser check
+or login; keep verified file facts and offer **Import file** so Gobo can supply his own
+copy). The catalog also has one non-game tool entry for **arm32-revive** (its built Rio
+2.6.13 output APK downloads from the GitHub release, with Import file as fallback) and three
+guides (WhiteMsf Windows builder, Rapetec Rio status, arm32-revive build steps).
 
 | Cat | Meaning | Entries |
 |---|---|---|
 | 1 | Community ports and open source | Shattered Pixel Dungeon 4.0.4 (LibGDX, arm64), OpenTyrian Android 0.3.0 (SDL2, arm64), Andor's Trail 0.8.19 (pure Java), Replica Island 1.4 (pure Java, needs patch), **Flappy Bird (Android 15 arm64 port) 1.4-android15** from silentone12725 (MIT, arm64-v8a, confirmed by Gobo on the S25 Ultra), OpenFlappyBird (unavailable: source only), **Angry Birds Seasons ARM64** (4.1.1 and 6.6.2 ready APKs), **Angry Birds Star Wars ARM64** (SD and HD ready APKs), **Angry Birds Star Wars II ARM64** (1.9.25 ready APK), **Angry Birds Classic 1.4.2 ARM64** (builder only: no ready APK), **Angry Birds Rio 2.6.13 ARM64** (author's community repo build; not an official Rovio release), **Bad Piggies 2.3.6** (2020 community Unity rebuild; released APK is 32-bit only) |
-| 2 | Pure Java / Dalvik classics (zero `.so`) | Doodle Jump 3.11.40 (modern rebuild, arm64-v8a + 32-bit), Paper Toss 2.1.1 (armeabi-v7a only), Paper Toss v1 reverse-engineered rebuild (locally built debug APK hosted as a GitHub release asset; Import file fallback), Abduction! 1.52 (needs patch: no targetSdk), Robo Defense (unavailable: paid package), Robo Defense FREE 2.6.3 (pure Java, targetSdk 37) |
-| 3 | Engine / native libraries | Flappy Bird 1.3 (AndEngine, 32-bit), Angry Birds 4.2.0, Rio 1.8.0, Seasons 3.2.0, Space 1.3.2, Bad Piggies 1.6.0, Cut the Rope 2.2.1, Fruit Ninja 1.9.5 (free build), Jetpack Joyride 1.3.5 (all 32-bit only = cannot run on the S25 Ultra; no ARM64 port found for Cut the Rope, Fruit Ninja or Jetpack Joyride as of 2026-12-25), Talking Ben the Dog 5.0.4.896 (bundle) and 4.2.0.24 (single APK), both arm64-v8a + armeabi-v7a, plus 13 verified original 32-bit entries for arm32-revive (see below) |
+| 2 | Pure Java / Dalvik classics (zero `.so`) | Doodle Jump 3.11.40 (modern rebuild, arm64-v8a + 32-bit), Paper Toss 2.1.1 (armeabi-v7a only), Paper Toss v1 reverse-engineered rebuild (locally built debug APK hosted as a GitHub release asset; Import file fallback), Abduction! 1.52 (unavailable: needs file via Import file; needs patch: no targetSdk), Robo Defense (unavailable: paid package), Robo Defense FREE 2.6.3 (unavailable: needs file via Import file; pure Java, targetSdk 37) |
+| 3 | Engine / native libraries | Flappy Bird 1.3 (AndEngine, 32-bit), Angry Birds 4.2.0, Rio 1.8.0, Seasons 3.2.0, Space 1.3.2, Bad Piggies 1.6.0, Cut the Rope 2.2.1, Fruit Ninja 1.9.5 (free build), Jetpack Joyride 1.3.5 (all 32-bit only = cannot run on the S25 Ultra; no ARM64 port found for Cut the Rope, Fruit Ninja or Jetpack Joyride as of 2026-12-25), Talking Ben the Dog 5.0.4.896 (bundle) and 4.2.0.24 (single APK), both arm64-v8a + armeabi-v7a, plus 13 original 32-bit entries for arm32-revive (11 downloadable and 2 needing a file via Import file; see below) |
 
 Every entry has `genres` (Action, Arcade, Casual, Platformer, Puzzle, RPG, Shooter,
 Simulation, Strategy, Tower Defense) shown as a filter in the app, plus the preservation
@@ -119,8 +127,8 @@ point to the new port entry. The catalog schema is in `docs/CATALOG-SCHEMA.md`.
   source build (the author's code plus his own original Rio 2.6.13 APK).
 - **arm32-revive (ShredRum/arm32-revive):** built on the laptop on 2026-12-25 with the repo's
   own steps: Android NDK r27c + build-tools 35.0.0 + apktool 3.0.3, dynarmic at
-  `a4660158...` with all patches, Boost 1.84, and the original Rovio Rio 2.6.13 APK (APKPure
-  copy, sha256 `64638e32...beb1`; original signer and `libAngryBirdsRio.so` sha256 matched
+  `a4660158...` with all patches, Boost 1.84, and the original Rovio Rio 2.6.13 APK
+  (sha256 `64638e32...beb1`; original signer and `libAngryBirdsRio.so` sha256 matched
   `games/rio/profile.toml`). `scripts/build-lib.sh` built `libabhost.so` (md5
   `cddac302...9260`), `scripts/prepare-tree.sh rio --force` passed, and `scripts/build-apk.sh
   rio` produced the port APK: `com.rovio.angrybirdsrio` 2.6.13 (versionCode 2676), minSdk 16,
@@ -149,18 +157,17 @@ it is used in ClassicDroid; it was built and tested in temp folders only.
 
 | Source | Entries | Notes |
 |---|---|---|
-| Direct URL | Shattered Pixel Dungeon, OpenTyrian, Andor's Trail, Replica Island (GitHub/F-Droid); Flappy Bird Android 15 port, Angry Birds Seasons ARM64, Angry Birds Star Wars ARM64, Angry Birds Star Wars II ARM64, Bad Piggies 2.3.6 (GitHub releases); Angry Birds Rio 2.6.13 ARM64 (community repo build, raw file in Rapetec's repo); Jetpack Joyride 1.3.5, Fruit Ninja 1.9.5 free (archive.org); arm32-revive originals Rio 1.0.0, Star Wars II 1.9.25 Amazon and Doodle Jump SpongeBob 1.02 (archive.org) | App downloads the URL as is. The two 1.5.13 Star Wars versions and the two Seasons versions use the same version name with SD/HD or 4.1.1/6.6.2 labels. The Rio ARM64 entry is marked as a community repo build, not an official Rovio release. |
-| APKMirror page | Angry Birds 4.2.0, Rio 1.8.0, Seasons 3.2.0, Space 1.3.2, Bad Piggies 1.6.0, Cut the Rope 2.2.1, Flappy Bird 1.3, Doodle Jump 3.11.40, Paper Toss 2.1.1, Talking Ben 5.0.4.896 and 4.2.0.24; original 32-bit Seasons 3.1.1, Star Wars HD 1.5.13 and Stella 1.1.5 | App follows the variant page's download button to the download page, then reads the final `download.php`/`download-link` URL and downloads it with a Referer. The catalog stores the exact variant page and verified SHA-256; no API key is shipped. |
-| APKPure direct | Abduction!, Robo Defense FREE, Flappy Bird 1.3 and Paper Toss 2.1.1 fallbacks; original 32-bit Classic 8.0.3, Rio 2.6.13, Seasons 6.6.2, Space HD 2.2.14, Star Wars II 1.9.25, 99 Bricks 2.5.0; Minecraft: Story Mode 1.37 XAPK | `https://d.apkpure.com/b/<APK or XAPK>/<package>?versionCode=N` redirects to the file. Where both APKMirror and APKPure were tried for old entries, both gave the same SHA-256. |
-| GitHub release assets | Paper Toss v1 (`paper-toss-v1-debug.apk`) and the arm32-revive built Rio output (`arm32-revive-rio-2.6.13.apk`) on `GoboVR/classicdroid` release `v0.3.0` | Direct release URLs; the app checks SHA-256, package, version and ABIs like every other download. Import file stays as a fallback for both. The release holds only built APKs, not GPL source. |
-| Uptodown | none | Pages were behind a challenge and old slugs return 410; the mobile API needs a hardcoded HMAC key from the GPL helper, which is not copied or shipped. The resolver keeps a small plain-HTML fallback in case a page works later. |
-| Not used | APKCube, APKPure history API, Aptoide, store logins | APKCube is behind Cloudflare Turnstile captcha; APKPure's history API returned empty version lists; Aptoide has no versions for the missing packages; no account/login source was used. |
+| Direct URL | Shattered Pixel Dungeon, OpenTyrian, Andor's Trail, Replica Island (GitHub/F-Droid); Flappy Bird Android 15 port, Angry Birds Seasons ARM64, Angry Birds Star Wars ARM64, Angry Birds Star Wars II ARM64, Bad Piggies 2.3.6 (GitHub releases); Angry Birds Rio 2.6.13 ARM64 (community repo build, raw file in Rapetec's repo); Jetpack Joyride 1.3.5, Fruit Ninja 1.9.5 free (archive.org); arm32-revive originals Rio 2.6.13, Seasons 6.6.2, Space HD 2.2.14, Star Wars II 1.9.25, Rio 1.0.0, Star Wars II 1.9.25 Amazon and Doodle Jump SpongeBob 1.02 (archive.org) | App downloads the URL as is. The two 1.5.13 Star Wars versions and the two Seasons versions use the same version name with SD/HD or 4.1.1/6.6.2 labels. The Rio ARM64 entry is marked as a community repo build, not an official Rovio release. |
+| APKMirror page | Angry Birds 4.2.0, Rio 1.8.0, Seasons 3.2.0, Space 1.3.2, Bad Piggies 1.6.0, Cut the Rope 2.2.1, Flappy Bird 1.3, Doodle Jump 3.11.40, Paper Toss 2.1.1, Talking Ben 5.0.4.896 and 4.2.0.24; original 32-bit Classic 8.0.3, Seasons 3.1.1, Star Wars HD 1.5.13 and Stella 1.1.5 | App follows the variant page's download button to the download page, then reads the final `download.php`/`download-link` URL and downloads it with a Referer. The catalog stores the exact variant page and verified SHA-256; no API key is shipped. |
+| GitHub release assets | Paper Toss v1 (`paper-toss-v1-debug.apk`) and the arm32-revive built Rio output (`arm32-revive-rio-2.6.13.apk`) on `GoboVR/classicdroid` release `v0.3.0`; the ClassicDroid app APK itself is on release `v0.4.0` | Direct release URLs; the app checks SHA-256, package, version and ABIs like every other download. Import file stays as a fallback for both. The releases hold only built APKs, not GPL source. |
+| Uptodown | none | Download pages now use a Cloudflare Turnstile browser check, so Uptodown cannot be used for one-tap downloads. The resolver keeps a small plain-HTML fallback in case a plain page works later. |
+| Not used | APKCube, Aptoide, Uptodown downloads, store logins | APKCube and Uptodown put browser checks on downloads; Aptoide has no usable direct version for the missing packages; no account/login source was used. |
 
 `tools/fetch_sources.py` does this work: it uses APKMirror's `app_exists` API (one POST per
 group of packages, identifying as `ClassicDroid/1.0`, not as a browser), then the variant
-page, the download page and the final file link; APKPure's direct endpoint; and plain
-archive.org URLs. The helper-for-morphe repo (GPL-3.0) was read only to learn which public
-endpoints and URL/header patterns exist; no code or keys were copied into this MIT repo.
+page, the download page and the final file link; and plain archive.org URLs. The
+helper-for-morphe repo (GPL-3.0) was read only to learn which public endpoints and
+URL/header patterns exist; no code or keys were copied into this MIT repo.
 
 ### Original 32-bit APKs for arm32-revive (verified 2026-12-26)
 
@@ -171,23 +178,29 @@ the full APK differs from the profile copy, the catalog notes it.
 
 | Entry | Package / versionCode | Source and SHA-256 | Guest library match |
 |---|---|---|---|
-| Angry Birds Classic 8.0.3 | `com.rovio.angrybirds` / 22680302 | APKPure, 103,362,387 b, `0580c3d3...46b9a` | `libAngryBirdsClassic.so` `049fc373...a67df84` (profile full APK hash differs) |
-| Angry Birds Rio 2.6.13 | `com.rovio.angrybirdsrio` / 2676 | APKPure, 49,823,743 b, `64638e32...ae2beb1` | same full APK hash and `libAngryBirdsRio.so` as profile `rio` |
+| Angry Birds Classic 8.0.3 | `com.rovio.angrybirds` / 22680302 | APKMirror, 103,362,175 b, `0d533148...dd35b75d` | `libAngryBirdsClassic.so` `049fc373...a67df84` (profile full APK hash differs) |
+| Angry Birds Rio 2.6.13 | `com.rovio.angrybirdsrio` / 2676 | archive.org, 49,823,743 b, `64638e32...ae2beb1` | same full APK hash and `libAngryBirdsRio.so` as profile `rio` |
 | Angry Birds Rio 1.0.0 | `com.rovio.angrybirdsrio` / 100 | archive.org, 13,143,663 b, `5cdf424d...6cebc1` | `libangrybirds.so` `d157d88d...3fac97` (profile APK copy is 13,410,771 b) |
-| Angry Birds Seasons 6.6.2 | `com.rovio.angrybirdsseasons` / 6620 | APKPure, 104,717,299 b, `4d02bef2...a148` | `libAngryBirdsSeasonsFull.so` `8183b73d...39baf` |
+| Angry Birds Seasons 6.6.2 | `com.rovio.angrybirdsseasons` / 6620 | archive.org, 104,717,299 b, `4d02bef2...a148` | `libAngryBirdsSeasonsFull.so` `8183b73d...39baf` |
 | Angry Birds Seasons 3.1.1 | `com.rovio.angrybirdsseasons` / 3101 | APKMirror, 35,160,734 b, `8e29db11...5d201` | `libAngryBirdsSeasons.so` `38a436c8...3937b` (Rovio-signed; profile copy is AOSP-test-keyed forum rebuild) |
-| Angry Birds Space HD 2.2.14 | `com.rovio.angrybirdsspaceHD` / 221400 | APKPure, 48,469,468 b, `ae653238...d4613` | `libAngryBirdsSpace.so` `cc11a1e9...6b1ce` |
+| Angry Birds Space HD 2.2.14 | `com.rovio.angrybirdsspaceHD` / 221400 | archive.org, 48,468,484 b, `9790cd75...37d7cee7` | `libAngryBirdsSpace.so` `cc11a1e9...6b1ce` (profile full APK hash differs) |
 | Angry Birds Star Wars HD 1.5.13 | `com.rovio.angrybirdsstarwarshd.premium.iap` / 151300 | APKMirror, 50,360,700 b, `17ec1467...3ce9` | `libAngryBirdsStarWars.so` `10c050d8...b5b2c` |
-| Angry Birds Star Wars II 1.9.25 | `com.rovio.angrybirdsstarwarsii.ads` / 192500 | APKPure, 52,826,716 b, `1b48b016...83075` | `libAngryBirdsStarWarsII.so` `b7152ac9...737d` (profile `star-wars-ii`) |
+| Angry Birds Star Wars II 1.9.25 | `com.rovio.angrybirdsstarwarsii.ads` / 192500 | archive.org, 52,826,716 b, `1b48b016...83075` | `libAngryBirdsStarWarsII.so` `b7152ac9...737d` (profile `star-wars-ii`) |
 | Angry Birds Star Wars II 1.9.25 Amazon | `com.rovio.angrybirdsstarwarsii.ads.amz` / 192500 | archive.org, 65,083,481 b, `4a0ab727...e879` | `libAngryBirdsStarWarsII.so` `4269b18c...17ad81` (profile `star-wars-ii-amz`) |
 | Angry Birds Stella 1.1.5 | `com.rovio.angrybirdsstella` / 1152 | APKMirror, 52,408,504 b, `9c738401...8c260` | `libPurple.so` `03f567d1...5767` |
-| 99 Bricks Wizard Academy 2.5.0 | `nl.weirdbeard.brickswizardacademy` / 18 | APKPure, 48,954,883 b, `7bb96a2b...19b0` | same full APK hash; `libmain.so` / `libmono.so` / `libunity.so` |
+| 99 Bricks Wizard Academy 2.5.0 | `nl.weirdbeard.brickswizardacademy` / 18 | Import file only (needs file), 48,954,883 b, `7bb96a2b...19b0` | same full APK hash; `libmain.so` / `libmono.so` / `libunity.so` |
 | Doodle Jump SpongeBob 1.02 | `com.mtvn.SpongeBobDoodleJump` / 25 | archive.org, 49,886,443 b, `142b4ede...441c` | `libmain.so` `df20f390...a8dfb` + `libmono.so` + `libunity.so` |
-| Minecraft: Story Mode 1.37 | `com.telltalegames.minecraft100` / 10137 | APKPure XAPK, 800,147,921 b, `8872a42f...41651` | base APK (19,659,383 b, `023db60c...0dd8`) has matching `libmain.so` + `libSDL2/libfmod/libfmodstudio/libGameEngine`; XAPK also has OBB `main.10129` (777 MB) and `patch.10135` |
+| Minecraft: Story Mode 1.37 | `com.telltalegames.minecraft100` / 10137 | Import file only (needs file), 800,147,921 b, `8872a42f...41651` | base APK (19,659,383 b, `023db60c...0dd8`) has matching `libmain.so` + `libSDL2/libfmod/libfmodstudio/libGameEngine`; XAPK also has OBB `main.10129` (777 MB) and `patch.10135` |
+
+**Entries that need Gobo to supply a file (2026-12-26):** Abduction! 1.52, Robo Defense FREE
+2.6.3, 99 Bricks Wizard Academy 2.5.0 and Minecraft: Story Mode 1.37 are marked `unavailable`
+because no public direct source without a browser check or login was found. Their version
+cards keep the verified SHA-256, size, package, version and ABI facts, and the app shows
+**Import file** as the way in. Imported files are checked against those facts before saving.
 
 **Angry Birds Star Wars II rework v2.1** is listed as `unavailable`: the arm32-revive profile
 needs the private forum APK `AB_StarWars2_v2.1.apk` (package `angrybirds_starwars2v2.v1`,
-versionCode 1811), which is not on APKPure, APKMirror or archive.org. The archive.org `v2.0`
+versionCode 1811), which is not on APKMirror or archive.org. The archive.org `v2.0`
 APK is 1.8.1 premium with a different package and guest library, and the `v2.1` 7z item is the
 PC game. No verified full-APK SHA-256 is available, so Import file is not offered for it.
 
@@ -308,14 +321,16 @@ old signatures, and signs with v1 + v2 + v3.
 2. **Download:** OkHttp (longer read timeout for large files), progress bar and byte status,
    file name sanitized (no path, only safe characters, always ends in `.apk`). Files go to
    the app-owned `filesDir/downloads/<game-id>/` folder. The app resolves the version's `url`
-   or `sources` at runtime (APKMirror variant page -> download page -> final link, APKPure
-   direct endpoint, archive.org, Uptodown HTML fallback), tries the next source if one fails,
-   and shows the collected reasons if all fail. A finished file must match the catalog size
+   or `sources` at runtime (APKMirror variant page -> download page -> final link, archive.org
+   URL, Uptodown HTML fallback), tries the next source if one fails, and shows the collected
+   reasons if all fail. A finished file must match the catalog size
    and SHA-256. Then the app checks that it is a real APK (`AndroidManifest.xml` readable by
    `PackageManager.getPackageArchiveInfo`), that package, versionCode and versionName match
    the catalog (with optional per-version `package` override), and that its ABIs match the
    catalog `abis`. Any mismatch stops with a clear message before the installer opens.
-   Entries marked `unavailable` show "No download source yet" and have no download button.
+   Each card and version shows its source name before you tap. Entries marked `unavailable`
+   with no version file show "No download source yet". Entries that only need a file show
+   **Import file** and say "Import file only (needs file from you)".
 3. **Bundle:** a zip with split APKs is recognized by content (`.apkm`, `.xapk`). For an
    arm64 bundle the base APK, arm64-v8a split and ABI-less splits are selected and other-ABI
    splits are skipped; a 32-bit-only bundle keeps all splits so the whole original is checked
@@ -330,10 +345,11 @@ old signatures, and signs with v1 + v2 + v3.
    `pm install-create` / `install-write` / `install-commit` as the shell user instead.
    **Import file:** versions marked `local_build` or `import_fallback` and the arm32-revive
    built Rio output card show an **Import file** button that opens Android's document picker;
-   the picked APK is copied into the downloads folder and checked for SHA-256, size, package,
-   versionCode/versionName and ABIs before it is offered to the installer. Paper Toss v1 and
-   the arm32-revive Rio output now download one-tap from the GitHub release and show Import
-   file as a fallback.
+   the picked file is copied into the downloads folder and checked for SHA-256, size, package,
+   versionCode/versionName and ABIs before it is saved or offered to the installer. Paper Toss
+   v1 and the arm32-revive Rio output download one-tap from the GitHub release and show Import
+   file as a fallback. Abduction!, Robo Defense FREE, 99 Bricks and Minecraft: Story Mode 1.37
+   have no download source and show **Import file** as the only way in.
 5. **Browse:** games are grouped in sections by preservation category (ports/open source,
    pure Java classic, engine/native) and can be filtered by genre chips. Search also matches
    genre names. Badges show category, genres, architecture (`arm64-v8a only`,
@@ -344,9 +360,15 @@ old signatures, and signs with v1 + v2 + v3.
 
 ## Status and what is not tested
 
+- Current release: `https://github.com/GoboVR/classicdroid/releases/tag/v0.4.0` (2026-12-26).
+  It adds the fresh app APK only: `classicdroid-release.apk`, 1,376,586 bytes, SHA-256
+  `461159931e80cc14784d405bb6d36943b72628a10fafd07529ff9c3819cbbd09`, app version 1.1.0
+  (versionCode 2), signed with the release key (`CN=ClassicDroid`), apksigner verifies v2
+  and v3. Embedded `assets/catalog.json` is identical to `catalog.json` (42 games: 34
+  available, 8 unavailable; 1 tool with built output; 3 guides).
 - First public release on GitHub: `https://github.com/GoboVR/classicdroid` and
-  `https://github.com/GoboVR/classicdroid/releases/tag/v0.3.0`. The repo is public with one
-  squashed first commit. The `v0.3.0` release has three built APK assets only:
+  `https://github.com/GoboVR/classicdroid/releases/tag/v0.3.0`. The `v0.3.0` release has
+  three built APK assets only:
   - `classicdroid-release.apk`: 1,376,548 bytes, SHA-256
     `37607c3578fb96291105b29093d01cc884886cdd028545cb4e877604e23fe268`, signed with the
     release key (`CN=ClassicDroid`), apksigner verifies v2 and v3. Built on the laptop on
@@ -357,30 +379,39 @@ old signatures, and signs with v1 + v2 + v3.
   - `arm32-revive-rio-2.6.13.apk`: 51,176,203 bytes, SHA-256
     `37ec2c7738bf9c83ce49d252ee7b45e02d2c4cecd7d45cbf8edef474e6c939a3`.
   GPL source is not in the repo or the release; only built files are attached.
-- In-app downloading (2026-12-26): added 13 verified 32-bit originals (12 single APKs and the
-  Minecraft: Story Mode XAPK) plus the unavailable Star Wars II rework v2.1 entry; every
-  available entry now has a working runtime source. `Downloader.kt` saves to
-  `filesDir/downloads`, resolves APKMirror/APKPure/archive.org links, checks size/SHA-256 and
-  the APK manifest package/versionCode/versionName/ABIs before install, and keeps 32-bit-only
-  files in downloads with a long message. `MainActivity.kt` adds Import file (SAF) for local
-  builds and the arm32-revive built output, plus a Download and install button on the
-  arm32-revive tool card for its GitHub release asset, progress, long error snackbars, and a
-  Settings downloads list with Share. `file_paths.xml` exposes `downloads/` to FileProvider.
-- Verified on jarvis on 2026-12-26 by downloading and inspecting every new file: all 12
-  original APKs and the MCSM XAPK match the SHA-256, size, package, versionCode and guest
-  library hashes recorded in the catalog. Runtime source resolution was checked for all new
-  APKMirror/APKPure/archive.org entries (APKMirror HEAD returns 403/429; GET downloads worked
-  and carry the catalog hashes). The Kotlin copies compile in the release build but were not
-  executed on a phone.
+- In-app downloading (2026-12-26, v0.4.0): reworked sources so only APKMirror, archive.org,
+  direct links and GitHub release assets remain. `Downloader.kt` saves to `filesDir/downloads`, resolves APKMirror and
+  archive.org sources, checks size/SHA-256 and the APK manifest
+  package/versionCode/versionName/ABIs before install, and keeps 32-bit-only files in
+  downloads with a long message. `MainActivity.kt` shows the source name on every game card,
+  version card and tool card (APKMirror, archive.org, GitHub release, F-Droid, or Import
+  file), uses **Import file** as the only button for versions with no download source, keeps
+  Import file as a fallback for Paper Toss v1 and the arm32-revive Rio output, and adds a
+  Download and install button on the arm32-revive tool card for its GitHub release asset.
+  `file_paths.xml` exposes `downloads/` to FileProvider.
+- Verified on jarvis on 2026-12-26 by downloading and inspecting every replacement file:
+  archive.org Rio 2.6.13, Seasons 6.6.2 and Star Wars II 1.9.25 have the same SHA-256 and
+  size as the previous verified copies; APKMirror Classic 8.0.3 (103,362,175 b, SHA-256
+  `0d533148...dd35b75d`) and archive.org/APKMirror Space HD 2.2.14 (48,468,484 b, SHA-256
+  `9790cd75...37d7cee7`) match package, versionCode, version name, ABIs and arm32-revive
+  guest libraries. Source resolution was checked for Paper Toss 2.1.1, Flappy Bird 1.3,
+  Classic 8.0.3 and all four archive.org originals. The Kotlin copies compile in the release
+  build but were not executed on a phone.
 - Follow-up builds on 2026-12-25: Paper Toss v1 debug APK built on the laptop (pure Java,
-  verified hash in the catalog as `local_build`, local file `dist/paper-toss-v1-debug.apk`,
-  not redistributed). The WhiteMsf Windows builder guide, the Rapetec Rio repo-status guide
-  and the arm32-revive build guide were added. arm32-revive built on the laptop: the Rio
-  2.6.13 port APK is `dist/arm32-revive-rio-2.6.13.apk` (sha256 `37ec2c77...39a3`,
-  51,176,203 bytes, local-only, not redistributed) and its facts are shown on the tool card.
-- The app was **not** run on the S25 Ultra. In this build: check that **Download and install**
-  works from the GitHub release for Paper Toss v1 and the arm32-revive Rio tool card; that
-  **Import file** still works as a fallback for both; that **Download and install** shows
+  verified hash in the catalog, now the GitHub release asset `paper-toss-v1-debug.apk`);
+  the WhiteMsf Windows builder guide, the Rapetec Rio repo-status guide and the arm32-revive
+  build guide were added. arm32-revive built on the laptop: the Rio 2.6.13 port APK is
+  `dist/arm32-revive-rio-2.6.13.apk` (sha256 `37ec2c77...39a3`, 51,176,203 bytes, now the
+  GitHub release asset `arm32-revive-rio-2.6.13.apk`) and its facts are shown on the tool
+  card.
+- The app was **not** run on the S25 Ultra. In this build: check that each game card and
+  version card shows its source name before you tap; that **Download and install** works from
+  APKMirror for Paper Toss 2.1.1, Flappy Bird 1.3 and Angry Birds Classic 8.0.3 and from
+  archive.org for the four archive.org originals (Rio 2.6.13, Seasons 6.6.2, Space HD 2.2.14,
+  Star Wars II 1.9.25); that Abduction!, Robo Defense FREE, 99 Bricks and Minecraft: Story
+  Mode 1.37 show **Import file** as the only way in and reject a wrong file; that **Download
+  and install** works from the GitHub release for Paper Toss v1 and the arm32-revive Rio tool
+  card; that **Import file** still works as a fallback for both; that **Download and install** shows
   progress and opens the installer (or Shizuku) for an arm64 entry (for example Rapetec Rio
   or Angry Birds Seasons ARM64); that a 32-bit original (for example Angry Birds Classic
   8.0.3) downloads, verifies and reports it was saved instead of installed; that Settings

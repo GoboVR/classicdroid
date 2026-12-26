@@ -72,7 +72,6 @@ class Downloader(private val context: Context) {
         ver.url.isNotBlank() || ver.sources.any { s ->
             when (s.type) {
                 "apkmirror" -> s.page.isNotBlank()
-                "apkpure" -> s.`package`.isNotBlank()
                 "uptodown" -> s.page.isNotBlank()
                 "archive" -> s.url.isNotBlank()
                 else -> false
@@ -144,12 +143,6 @@ class Downloader(private val context: Context) {
         for (s in ver.sources) {
             try {
                 when (s.type) {
-                    "apkpure" -> {
-                        if (s.`package`.isBlank()) error("no package")
-                        val q = if (s.versionCode != null) "?versionCode=${s.versionCode}" else "?version=latest"
-                        val kind = s.kind.ifBlank { "APK" }.uppercase()
-                        out.add(Candidate("APKPure", "https://d.apkpure.com/b/$kind/${s.`package`}$q", "https://apkpure.com/"))
-                    }
                     "archive" -> {
                         if (s.url.isBlank()) error("no URL")
                         out.add(Candidate("archive.org", s.url, "https://archive.org/"))
@@ -352,7 +345,7 @@ class Downloader(private val context: Context) {
         target: ImportTarget,
         onProgress: (done: Long, total: Long) -> Unit,
     ): File = withContext(Dispatchers.IO) {
-        if (target.sha256.isBlank() || target.size <= 0) error("This local build has no checksum; it cannot be checked.")
+        if (target.sha256.isBlank() || target.size <= 0) error("This file has no checksum; it cannot be checked.")
         var display = target.fileName
         var declaredSize = target.size
         try {
@@ -390,7 +383,7 @@ class Downloader(private val context: Context) {
             }
             if (part.length() != target.size) error("Size mismatch: picked file is ${part.length()} bytes, expected ${target.size}.")
             val got = sha256(part)
-            if (!got.equals(target.sha256, ignoreCase = true)) error("SHA-256 mismatch: the picked file is not the expected local build.")
+            if (!got.equals(target.sha256, ignoreCase = true)) error("SHA-256 mismatch: the picked file is not the expected file.")
             if (out.exists()) out.delete()
             if (!part.renameTo(out)) error("Could not save the imported file")
             out

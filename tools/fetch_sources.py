@@ -7,8 +7,6 @@
 #   * APKMirror: its app-exists API (one request names the latest stable release
 #     and its variant pages), then the variant page -> download page -> file. The
 #     client identifies as "ClassicDroid/<ver>", not as a browser.
-#   * APKPure: the direct endpoint d.apkpure.com/b/<KIND>/<package>?versionCode=N
-#     answers with one redirect to the file.
 #   * Archive.org: plain direct URLs (and zip members) for archived APKs.
 #   * Uptodown: only used for HTML fallback (page -> data-url / download link);
 #     often blocked by a challenge, so it is last.
@@ -125,26 +123,6 @@ def apkmirror_download_url(page):
 
 
 # --------------------------------------------------------------------------- #
-# APKPure direct
-# --------------------------------------------------------------------------- #
-def apkpure_url(package, version_code=None, kind="APK"):
-    q = "?versionCode=%s" % version_code if version_code else "?version=latest"
-    return "https://d.apkpure.com/b/%s/%s%s" % (kind, package, q)
-
-
-def apkpure_resolve(package, version_code=None, kind="APK"):
-    url = apkpure_url(package, version_code, kind)
-    st, final, _, _ = http_get(url, method="HEAD")
-    if st == 200 and "winudf.com" in final:
-        return url
-    # Some endpoints reject HEAD; try a tiny ranged GET.
-    st, final, body, hdr = http_get(url, max_bytes=1024, headers={"Range": "bytes=0-1023"})
-    if st in (200, 206) and "winudf.com" in final:
-        return url
-    raise RuntimeError("APKPure direct HTTP %s" % st)
-
-
-# --------------------------------------------------------------------------- #
 # Uptodown HTML fallback
 # --------------------------------------------------------------------------- #
 def uptodown_resolve(page):
@@ -169,9 +147,6 @@ def resolve_candidate(src):
     t = src.get("type")
     if t == "apkmirror":
         return apkmirror_download_url(src["page"])
-    if t == "apkpure":
-        url = apkpure_resolve(src["package"], src.get("version_code"), src.get("kind", "APK"))
-        return url, "https://apkpure.com/"
     if t == "uptodown":
         url = uptodown_resolve(src["page"])
         return url, src["page"]
@@ -265,9 +240,7 @@ def main():
                     # still re-download when explicitly requested; skip only with --check
                     pass
                 try:
-                    if t == "apkpure":
-                        download_url, referer = resolve_candidate(src)
-                    elif t == "apkmirror":
+                    if t == "apkmirror":
                         download_url, referer = resolve_candidate(src)
                     elif t == "uptodown":
                         download_url, referer = resolve_candidate(src)

@@ -662,13 +662,56 @@ private fun hasDownload(v: GameVersion): Boolean = !v.localBuild && (
     v.url.isNotBlank() || v.sources.any { s ->
         when (s.type) {
             "apkmirror" -> s.page.isNotBlank()
-            "apkpure" -> s.`package`.isNotBlank()
             "uptodown" -> s.page.isNotBlank()
             "archive" -> s.url.isNotBlank()
             else -> false
         }
     }
     )
+
+private fun sourceNameForUrl(url: String): String {
+    val u = try { java.net.URI(url) } catch (_: Throwable) { return "direct link" }
+    val host = (u.host ?: "").lowercase()
+    val path = u.path ?: ""
+    return when {
+        host == "github.com" && path.contains("/releases/download/") -> "GitHub release"
+        host == "raw.githubusercontent.com" -> "GitHub raw"
+        host == "archive.org" || host.endsWith(".archive.org") -> "archive.org"
+        host == "f-droid.org" || host.endsWith(".f-droid.org") -> "F-Droid"
+        host.isNotBlank() -> host.removePrefix("www.")
+        else -> "direct link"
+    }
+}
+
+private fun sourceNames(v: GameVersion): List<String> {
+    val out = ArrayList<String>()
+    if (v.url.isNotBlank()) out.add(sourceNameForUrl(v.url))
+    for (s in v.sources) {
+        when (s.type) {
+            "apkmirror" -> if (s.page.isNotBlank()) out.add("APKMirror")
+            "uptodown" -> if (s.page.isNotBlank()) out.add("Uptodown")
+            "archive" -> if (s.url.isNotBlank()) out.add("archive.org")
+            else -> if (s.type.isNotBlank()) out.add(s.type)
+        }
+    }
+    return out.distinct()
+}
+
+private fun sourceText(v: GameVersion): String {
+    val names = sourceNames(v)
+    return when {
+        names.isNotEmpty() -> names.joinToString(", ")
+        v.localBuild -> "Import file (local build)"
+        v.importFallback -> "Import file only (needs file from you)"
+        else -> "No download source yet"
+    }
+}
+
+private fun catalogSourceText(game: Game): String {
+    val v = game.versions.firstOrNull { hasDownload(it) } ?: game.versions.firstOrNull()
+        ?: return if (game.compatibility.status == "needs_build") "Build from source" else "No download source yet"
+    return sourceText(v)
+}
 
 @Composable
 private fun Tag(text: String, warn: Boolean = false) {
@@ -734,6 +777,14 @@ private fun ToolCard(tool: CatalogTool, onDownload: (() -> Unit)? = null, onImpo
                     if (out.localBuild) Tag("Local only", warn = true)
                     else if (out.url.isNotBlank()) Tag("GitHub release")
                 }
+                Text(
+                    "Source: " + when {
+                        out.url.isNotBlank() -> sourceNameForUrl(out.url)
+                        out.localBuild -> "Import file (local build)"
+                        else -> "Import file only (needs file from you)"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                )
                 Text(out.file, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                 Text("Package: ${out.`package`} | Version ${out.version}${out.versionCode?.let { " (vc $it)" } ?: ""}", style = MaterialTheme.typography.bodySmall)
                 Text("ABIs: ${out.abis.joinToString(", ").ifEmpty { "none (pure Java)" }} | minSdk ${out.minSdk ?: "?"} | targetSdk ${out.targetSdk ?: "?"}", style = MaterialTheme.typography.bodySmall)
@@ -809,6 +860,7 @@ private fun GameCard(game: Game, onClick: () -> Unit) {
         Column(Modifier.padding(12.dp)) {
             Text(game.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(game.`package`, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+            Text("Source: ${catalogSourceText(game)}", style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(6.dp))
             BadgeRow(game)
             if (game.notes.isNotBlank()) {
@@ -901,6 +953,7 @@ private fun DetailScreen(
                         },
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    Text("Source: ${sourceText(v)}", style = MaterialTheme.typography.bodySmall)
                     Text(
                         "ABIs: ${v.abis.joinToString(", ").ifEmpty { "none (pure Java)" }} | minSdk ${v.minSdk ?: "?"} | targetSdk ${v.targetSdk ?: "?"}",
                         style = MaterialTheme.typography.bodySmall,
@@ -911,13 +964,14 @@ private fun DetailScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (v.localBuild) {
+                        val downloadable = hasDownload(v)
+                        if (v.localBuild || (!downloadable && v.importFallback)) {
                             Button(onClick = { onImport(v) }, enabled = !busy) { Text("Import file") }
                         } else {
-                            Button(onClick = { onInstall(v) }, enabled = !busy && hasDownload(v)) {
+                            Button(onClick = { onInstall(v) }, enabled = !busy && downloadable) {
                                 Text(
                                     when {
-                                        !hasDownload(v) -> "No download source yet"
+                                        !downloadable -> "No download source yet"
                                         game.compatibility.status == "needs_arm32_revive" -> "Download APK"
                                         game.compatibility.status == "not_arm64" -> "Try anyway"
                                         else -> "Download and install"
@@ -935,8 +989,11 @@ private fun DetailScreen(
                     if (v.localBuild || v.importFallback) {
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            if (v.importFallback) "Download from the GitHub release, or use Import file if the download fails. ClassicDroid checks SHA-256, package, version and ABI before installing."
-                            else "Pick the local APK from your phone. ClassicDroid checks its SHA-256, package, version and ABI before installing.",
+                            when {
+                                v.localBuild -> "Pick the local APK from your phone. ClassicDroid checks its SHA-256, package, version and ABI before installing."
+                                !hasDownload(v) -> "No public download source. Pick your own copy with Import file. ClassicDroid checks its SHA-256, size, package, version and ABI before saving it."
+                                else -> "Download from the source shown, or use Import file if the download fails. ClassicDroid checks SHA-256, package, version and ABI before installing."
+                            },
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }

@@ -115,11 +115,8 @@ data class GameVersion(
 /** Where a version can be downloaded from. The app resolves the real file URL at install time. */
 @Serializable
 data class DownloadSource(
-    val type: String = "",              // apkmirror | apkpure | uptodown | archive
+    val type: String = "",              // apkmirror | uptodown | archive
     val page: String = "",              // apkmirror / uptodown page
-    val `package`: String = "",         // apkpure package
-    @SerialName("version_code") val versionCode: Int? = null,
-    val kind: String = "APK",           // apkpure: APK or XAPK
     val url: String = "",               // archive
 )
 
