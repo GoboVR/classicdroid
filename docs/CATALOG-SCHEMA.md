@@ -36,7 +36,7 @@ Each `Game`:
 | `package` | string | Android package id, or `""` if not verified. |
 | `category` | 1, 2 or 3 | Preservation category: 1 = community port/open source, 2 = pure Java classic, 3 = engine/native. Shown as browsable sections in the app. |
 | `genres` | string[] | Game genres (for example `["Puzzle", "Strategy"]`), values from the top-level `genres` list. Used by search in the app. Keep the preservation `category` too. |
-| `availability` | `available` or `unavailable` | `available` = at least one version has a verified download source. `unavailable` = no working source was found. The current catalog has no unavailable entries: every game has a one-tap download. |
+| `availability` | `available` or `unavailable` | `available` = at least one version has a verified download source. `unavailable` = no working source was found. The current catalog has no unavailable entries: every game has a one-tap download. The 11 arm32-revive games use signed arm64 revive APKs on release v0.8.0 and are marked `works`; their 32-bit original entries are hidden. |
 | `port` | bool (optional, default false) | True for a community port, rebuild or source port of a classic. The app shows a **Port** or **Original** badge and has a Ports / Originals filter. |
 | `release_year` | int or null | Original release year, or `null` if not verified. |
 | `engine` | string | Framework: AndEngine, LibGDX, SDL2, pure Java, native, ... |
@@ -44,7 +44,7 @@ Each `Game`:
 | `notes` | string | Free notes, including verification status and special findings. |
 | `tags` | string[] | Short labels. |
 | `source` | object | `upstream` (repo/site), `download_page`, `license`. |
-| `compatibility` | object | `status`: `works`, `runs`, `needs_patch`, `needs_build`, `not_arm64`, `needs_arm32_revive`, `unverified` or `unavailable`; `notes`. `runs` = a ready arm64-v8a port; `needs_build` = source or builder only, no ready APK; `needs_arm32_revive` = original 32-bit APK for an arm32-revive profile (the app downloads and verifies it, then saves it in its downloads folder instead of installing it on the 64-bit-only phone). |
+| `compatibility` | object | `status`: `works`, `runs`, `needs_patch`, `needs_build`, `not_arm64`, `needs_arm32_revive`, `unverified` or `unavailable`; `notes`. `runs` = a ready arm64-v8a port; `needs_build` = source or builder only, no ready APK; `needs_arm32_revive` = original 32-bit APK for an arm32-revive profile (the app downloads and verifies it, then saves it in its downloads folder instead of installing it on the 64-bit-only phone). No current catalog entry uses `needs_arm32_revive` or `not_arm64`; the arm32-revive entries now point at signed arm64 revive APKs and use `works`. |
 | `versions` | Version[] | Known builds. May be empty. |
 | `patch` | object | `recipe` (name in `tools/recipes.json`, or `none`), `steps` (same list, for display), `note`. |
 | `verified` | bool | True when we checked the entry's files ourselves. |

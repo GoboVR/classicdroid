@@ -16,8 +16,8 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 
 ## Install the app
 
-- Latest APK: [classicdroid-release.apk v0.7.0](https://github.com/GoboVR/classicdroid/releases/download/v0.7.0/classicdroid-release.apk) (app 1.3.0, versionCode 5).
-- SHA-256: `97ca1b1bb214ac6a3d602c66574891d44ac0b1cc1cdc34f7c0e9dc158ff77f67`
+- Latest APK: [classicdroid-release.apk v0.8.0](https://github.com/GoboVR/classicdroid/releases/download/v0.8.0/classicdroid-release.apk) (app 1.4.0, versionCode 6).
+- SHA-256: `e73a6b260b4aaacefbde8dfd5a7a4b80b279f3446e3b4259ad0d5bc98107b62f`
 - Over USB: `adb install -r classicdroid-release.apk`
 - Allow "Install unknown apps" on first install. InstallerX and the normal Android installer both work.
 - All builds are on the [GitHub releases page](https://github.com/GoboVR/classicdroid/releases).
@@ -33,14 +33,14 @@ and checks the exact file before install. Made for **Gobo's Samsung Galaxy S25 U
 
 ## What is in the store
 
-The catalog has **34 games, all downloadable**. Sources are APKMirror, archive.org,
+The catalog has **23 games, all downloadable**. Sources are APKMirror, archive.org,
 GitHub releases and a few direct links (F-Droid, GitHub raw).
 
 | Category | Games | What it has |
 |---|---:|---|
-| Community ports and open source | 10 | Open source games and community ARM64 ports |
-| Pure Java classics | 3 | No native `.so` files; old Java games |
-| Engine / native libraries | 21 | AndEngine, SDL, Unity and C++ games, plus original 32-bit APKs for arm32-revive |
+| Community ports and open source | 9 | Open source games and community ARM64 ports |
+| Pure Java classics | 2 | No native `.so` files; old Java games |
+| Engine / native libraries | 12 | Engine/native classics, including 11 arm32-revive APKs |
 
 Every game card has a working **Download and install** button. The app also has a **Tools & guides**
 tab with two guides, plus search, category and Port/Original filters, and a light/dark theme.
@@ -48,23 +48,39 @@ tab with two guides, plus search, category and Port/Original filters, and a ligh
 ## arm32-revive
 
 [arm32-revive](https://github.com/ShredRum/arm32-revive) is a separate GPL-3.0 tool that runs
-unmodified 32-bit APKs on 64-bit-only phones. ClassicDroid lists it under Tools and guides and
-ships one built example, `arm32-revive-rio-2.6.13.apk`, on release `v0.3.0`. No arm32-revive
-source is in this MIT repo.
+unmodified 32-bit APKs on 64-bit-only phones. ClassicDroid lists it under Tools and guides. No
+arm32-revive source is in this MIT repo.
 
-| Game | Profiles |
+Release `v0.8.0` has **11 signed revive APKs** built on the laptop from the matching original
+32-bit APKs. Each game card now points at its revive APK, so one tap downloads a file the phone
+can install. The plain 32-bit original downloads are hidden.
+
+| Game | Revive APK asset |
 |---|---|
-| Angry Birds Classic | 8.0.3 |
-| Angry Birds Rio | 2.6.13, 1.0.0 |
-| Angry Birds Seasons | 6.6.2, 3.1.1 |
-| Angry Birds Space HD | 2.2.14 |
-| Angry Birds Star Wars HD | 1.5.13 |
-| Angry Birds Star Wars II | 1.9.25, 1.9.25 (Amazon) |
-| Angry Birds Stella | 1.1.5 |
-| Doodle Jump SpongeBob SquarePants | 1.02 |
+| Angry Birds Classic 8.0.3 | `angry-birds-classic-8.0.3-revive.apk` |
+| Angry Birds Rio 2.6.13 | `angry-birds-rio-2.6.13-revive.apk` |
+| Angry Birds Rio 1.0.0 | `angry-birds-rio-1.0.0-revive.apk` |
+| Angry Birds Seasons 6.6.2 | `angry-birds-seasons-6.6.2-revive.apk` |
+| Angry Birds Seasons 3.1.1 | `angry-birds-seasons-3.1.1-revive.apk` |
+| Angry Birds Space HD 2.2.14 | `angry-birds-space-hd-2.2.14-revive.apk` |
+| Angry Birds Star Wars HD 1.5.13 | `angry-birds-star-wars-hd-1.5.13-revive.apk` |
+| Angry Birds Star Wars II 1.9.25 | `angry-birds-star-wars-ii-1.9.25-revive.apk` |
+| Angry Birds Star Wars II 1.9.25 Amazon | `angry-birds-star-wars-ii-amz-1.9.25-revive.apk` |
+| Angry Birds Stella 1.1.5 | `angry-birds-stella-1.1.5-revive.apk` |
+| Doodle Jump SpongeBob 1.02 | `doodle-jump-spongebob-1.02-revive.apk` |
 
-Eleven matching original 32-bit APKs are downloadable in the app. Each game needs its own
-matching original APK.
+All 11 revive APKs use test key `CN=ab-port` (SHA-256
+`6c99229951e6252c620b9d174a66514f637bdeaa104a1fb5410d4b8fe61818f3`). Uninstall any
+publisher-signed original or older `v0.3.0` Rio test APK first. Rio 1.0.0 and Seasons 3.1.1
+install under their own package names, next to the newer builds. The non-Amazon Star Wars II
+1.9.25 build stops at the menu with "Asset downloading failed" because its content servers are
+dead; use the Amazon build.
+
+The other 11 32-bit-only catalog entries (older Rovio builds, Cut the Rope, Fruit Ninja,
+Jetpack Joyride, Paper Toss 2.1.1, Flappy Bird 1.3 and both Bad Piggies entries) were removed:
+they have no profile in arm32-revive and cannot be built cheaply from the existing host
+bridge set (most need missing Java-to-native exports; both Bad Piggies entries use a different
+Unity runtime layout). None were tested on the phone yet.
 
 ## Build it yourself
 
@@ -94,4 +110,5 @@ Catalog fields: [docs/CATALOG-SCHEMA.md](docs/CATALOG-SCHEMA.md). Patching detai
 ## License
 
 ClassicDroid code is MIT: see [LICENSE](LICENSE). Game files are not included and belong to
-their owners. arm32-revive is GPL-3.0 and is not part of this repo.
+their owners. Revive APKs on GitHub releases are built from the original games for personal
+use. arm32-revive is GPL-3.0 and its source is not part of this repo.
